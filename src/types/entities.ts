@@ -85,3 +85,125 @@ export interface SubscriptionSummary {
   startedAt: string;
   renewsAt: string;
 }
+
+/** A license activating a platform app for a tenant. */
+export interface License {
+  id: string;
+  tenantId: string;
+  appId: string;
+  planId?: string;
+  licenseKey: string;
+  activationCode?: string;
+  status: 'ACTIVE' | 'INACTIVE' | 'EXPIRED' | 'SUSPENDED' | 'CANCELLED' | 'PENDING';
+  billingCycle: 'MONTHLY' | 'YEARLY' | 'PRO_2YEAR';
+  startedAt: string;
+  expiresAt?: string;
+  autoRenew: boolean;
+  activatedAt?: string;
+  deactivatedAt?: string;
+  discountId?: string;
+  discountAmount: number;
+  discountPercentage: number;
+  amount: number;
+  currency: string;
+  metadata?: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** A discount code usable on licenses/invoices. */
+export interface Discount {
+  id: string;
+  code: string;
+  type: 'PERCENTAGE' | 'FIXED';
+  value: number;
+  appliesTo: 'ALL' | 'APP' | 'PLAN';
+  appId?: string;
+  planId?: string;
+  isActive: boolean;
+  startsAt: string;
+  expiresAt?: string;
+  usageLimit?: number;
+  usageCount: number;
+  minAmount?: number;
+  currency: string;
+  description?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Per-tenant, per-app API usage and cost for a billing period. */
+export interface UsageRecord {
+  id: string;
+  tenantId: string;
+  appId: string;
+  appName?: string;
+  appSlug?: string;
+  periodStart: string;
+  periodEnd: string;
+  apiCalls: number;
+  apiCost: number;
+  currency: string;
+  endpoints: Array<{ endpoint: string; method: string; calls: number; cost: number }>;
+  recordedAt: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Aggregated usage summary for a tenant. */
+export interface UsageSummary {
+  tenantId: string;
+  tenantName: string;
+  totalApiCalls: number;
+  totalApiCost: number;
+  currency: string;
+  byApp: Array<{
+    appId: string;
+    appName: string;
+    appSlug: string;
+    apiCalls: number;
+    apiCost: number;
+  }>;
+}
+
+/** An invoice linked to a tenant/license/subscription. */
+export interface Invoice {
+  id: string;
+  invoiceNo: string;
+  tenantId: string;
+  licenseId?: string;
+  subscriptionId?: string;
+  lineItems: Array<{
+    description: string;
+    appId?: string;
+    appName?: string;
+    quantity: number;
+    unitPrice: number;
+    discountPercentage: number;
+    discountAmount: number;
+    amount: number;
+  }>;
+  subtotal: number;
+  discountTotal: number;
+  taxAmount: number;
+  total: number;
+  currency: string;
+  status: 'DRAFT' | 'ISSUED' | 'PAID' | 'PENDING' | 'FAILED' | 'REFUNDED' | 'VOIDED';
+  issuedAt: string;
+  dueDate?: string;
+  paidAt?: string;
+  paymentReference?: string;
+  notes?: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+/** Result of validating a discount code. */
+export interface DiscountValidationResult {
+  valid: boolean;
+  discount?: Discount;
+  discountAmount: number;
+  discountedAmount: number;
+  message?: string;
+}
+
