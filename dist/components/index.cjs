@@ -4490,7 +4490,7 @@ var APP_TILE_VARIANTS = {
 var PRODUCTION_APP_URLS = {
   "stay-os": "https://stay.namios.app",
   "dine-os": "https://dine.namios.app",
-  "event-os": "https://event.namios.app",
+  "event-os": "https://events.namios.app",
   "inventory-os": "https://inventory.namios.app",
   "accounts-os": "https://accounts.namios.app",
   "people-hr": "https://people.namios.app",
@@ -5351,6 +5351,8 @@ function buildSsoUrl(targetUrl) {
     const tenantName = window.localStorage.getItem("hotelos.tenant_name") || window.localStorage.getItem("hotelos_tenant_name");
     const logoBase64 = window.localStorage.getItem("hotelos.logo_base64") || window.localStorage.getItem("hotelos_logo");
     const brandColor = window.localStorage.getItem("hotelos.brand_color");
+    const userRole = window.localStorage.getItem("hotelos.user_role");
+    const accessibleApps = window.localStorage.getItem("hotelos.accessible_apps");
     if (token || orgId || propId || tenantName || logoBase64) {
       const url = new URL(targetUrl, window.location.origin);
       const hashParams = new URLSearchParams(url.hash ? url.hash.substring(1) : "");
@@ -5360,6 +5362,8 @@ function buildSsoUrl(targetUrl) {
       if (tenantName) hashParams.set("tenant_name", tenantName);
       if (logoBase64) hashParams.set("logo_base64", logoBase64);
       if (brandColor) hashParams.set("brand_color", brandColor);
+      if (userRole) hashParams.set("user_role", userRole);
+      if (accessibleApps) hashParams.set("accessible_apps", accessibleApps);
       url.hash = hashParams.toString();
       return url.toString();
     }
@@ -5462,8 +5466,12 @@ var AppLauncher = ({
       } catch {
       }
     }
-    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os", "public-web", "docs"]);
+    const hiddenAppIds = /* @__PURE__ */ new Set(["nami-ai", "public-web"]);
+    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os", "docs"]);
     return apps.filter((app) => {
+      if (hiddenAppIds.has(app.id)) {
+        return false;
+      }
       if (app.id === "super-admin" && !isSuperAdmin && currentAppId !== "super-admin") {
         return false;
       }

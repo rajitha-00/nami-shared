@@ -14,7 +14,7 @@ import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 export const PRODUCTION_APP_URLS: Record<string, string> = {
   'stay-os': 'https://stay.namios.app',
   'dine-os': 'https://dine.namios.app',
-  'event-os': 'https://event.namios.app',
+  'event-os': 'https://events.namios.app',
   'inventory-os': 'https://inventory.namios.app',
   'accounts-os': 'https://accounts.namios.app',
   'people-hr': 'https://people.namios.app',

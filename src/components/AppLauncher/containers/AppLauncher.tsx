@@ -45,11 +45,16 @@ export const AppLauncher = ({
       }
     }
 
+    // Temporarily hidden modules
+    const hiddenAppIds = new Set(['nami-ai', 'public-web']);
     // Platform utilities and docs are universally accessible
-    const alwaysAllowed = new Set(['payments-os', 'public-web', 'docs']);
+    const alwaysAllowed = new Set(['payments-os', 'docs']);
 
     return apps
       .filter((app) => {
+        if (hiddenAppIds.has(app.id)) {
+          return false;
+        }
         // Hide super-admin portal from regular tenant staff if not super admin
         if (app.id === 'super-admin' && !isSuperAdmin && currentAppId !== 'super-admin') {
           return false;

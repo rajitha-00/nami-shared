@@ -1,6 +1,6 @@
 import { AppleDialogTransition } from './chunk-WIZSQCHM.js';
 import { useContextMenu, DateRangePreset, useMediaBreakpoint, useLocaleFormat } from './chunk-ETBGGCC7.js';
-import { buildSsoUrl, initialsFromName } from './chunk-XGF5AYT7.js';
+import { buildSsoUrl, initialsFromName } from './chunk-AV75H4HE.js';
 import { dateRangeDays, todayIso, addDays, differenceInDays } from './chunk-3GW7KH25.js';
 import { STATUS_COLORS } from './chunk-5GEGRNRL.js';
 import { PAGE_SIZE_OPTIONS } from './chunk-PGMOSXPC.js';
@@ -3934,7 +3934,7 @@ var APP_TILE_VARIANTS = {
 var PRODUCTION_APP_URLS = {
   "stay-os": "https://stay.namios.app",
   "dine-os": "https://dine.namios.app",
-  "event-os": "https://event.namios.app",
+  "event-os": "https://events.namios.app",
   "inventory-os": "https://inventory.namios.app",
   "accounts-os": "https://accounts.namios.app",
   "people-hr": "https://people.namios.app",
@@ -4870,8 +4870,12 @@ var AppLauncher = ({
       } catch {
       }
     }
-    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os", "public-web", "docs"]);
+    const hiddenAppIds = /* @__PURE__ */ new Set(["nami-ai", "public-web"]);
+    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os", "docs"]);
     return apps.filter((app) => {
+      if (hiddenAppIds.has(app.id)) {
+        return false;
+      }
       if (app.id === "super-admin" && !isSuperAdmin && currentAppId !== "super-admin") {
         return false;
       }
@@ -7803,5 +7807,5 @@ function PropertyDigitalTwin({
 }
 
 export { APP_TILE_VARIANTS, Accordion, AccordionDetails, AccordionSummary, AdaptiveThemeProvider, Alert, AlertTitle, AnimatedBed, AnimatedBrush, AnimatedCalendar, AnimatedCreditCard, AnimatedDashboard, AnimatedDoorOpen, AnimatedFolderOpen, AnimatedInbox, AnimatedLayers, AnimatedRadio, AnimatedSearch, AnimatedSettings, AnimatedShieldCheck, AnimatedSparkles, AnimatedTrendingUp, AnimatedUsers, AppDialog, AppDrawer, AppFolderMiniPreview, AppFolderModal, AppLauncher, AppSideNav, AppTile, AppTopBar, AuthFormHeader, AuthFormShell, AuthLayout, Avatar, AvatarGroup, BACKDROP_TRANSITION, Badge, Box3 as Box, BrandLogo, Button2 as Button, CONTAINER_VARIANTS, Card, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress2 as CircularProgress, Container, ContextMenu, CursorGrid, DEFAULT_HOTELOS_APPS, DashboardLayout, DataTable, DateRangeButton, DescriptionList, Dialog2 as Dialog, DialogActions2 as DialogActions, DialogContent2 as DialogContent, DialogTitle2 as DialogTitle, Divider, Drawer, EmptyState, ErrorState, FOLDER_LAYOUT_SPRING, FormDialog, FormSelect, FormSwitch, FormTextField, Grid, IconButton2 as IconButton, IncomeExpenseReportView, IsometricBarOverview, KanbanBoard, LanguageSwitcher, LinearProgress, LoadingOverlay, MenuCard, NamiosLoader, NamiosMarkSvg, OtpInput, PRODUCTION_APP_URLS, PageHeader, PageSkeleton, Paper2 as Paper, PasswordField, PropertyDigitalTwin, Radio, RadioGroup, Rating, SearchField, SectionCard, Select, SelectField, Skeleton, Slider, SplitPaneLayout, Stack2 as Stack, StatCard, StatusChip, StatusFilterChips, Switch, TIMELINE_DIMENSIONS, Tab, Tabs, TextField, ThemeProvider, ThreeOverviewCanvas, TimelineMatrix, Tooltip, Typography3 as Typography, UserAvatar, VERCEL_APP_URLS, WizardDialog, adjustLightness, buildColorRole, clamp, cn, createMuiCompatiblePalette, createTheme, forwardRef, generateId, getAvatarBgColor, getContrastRatio, getContrastText, getRelativeLuminance, hexToRgb, injectThemeTokens, isInteractive, isPwa, isReachableUrl, mapRange, navigateApp, resolveAppUrl, rgbToHex, useMediaQuery, useTheme2 as useTheme, useWebGlSupport };
-//# sourceMappingURL=chunk-OHYVG3HS.js.map
-//# sourceMappingURL=chunk-OHYVG3HS.js.map
+//# sourceMappingURL=chunk-ECKGWPHD.js.map
+//# sourceMappingURL=chunk-ECKGWPHD.js.map
