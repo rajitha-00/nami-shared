@@ -37,6 +37,7 @@ export { ContextMenu, type ContextMenuProps, type ContextMenuItem, } from './Con
 export { UserAvatar, type UserAvatarProps, getAvatarBgColor, } from './UserAvatar';
 export { BrandLogo, type BrandLogoProps } from './BrandLogo';
 export * from './AppLauncher';
+export * from './IncomeExpenseReport';
 export * from './animated-icons';
 export * from '@namios/motionui-react';
 export * from '../webgl';

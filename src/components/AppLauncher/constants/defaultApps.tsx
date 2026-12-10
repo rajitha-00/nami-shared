@@ -9,12 +9,14 @@ import PublicIcon from '@mui/icons-material/Public';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import PeopleIcon from '@mui/icons-material/People';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 
 export const PRODUCTION_APP_URLS: Record<string, string> = {
   'stay-os': 'https://stay.namios.app',
   'dine-os': 'https://dine.namios.app',
   'event-os': 'https://event.namios.app',
   'inventory-os': 'https://inventory.namios.app',
+  'accounts-os': 'https://accounts.namios.app',
   'people-hr': 'https://people.namios.app',
   'super-admin': 'https://admin.namios.app',
   'payments-os': 'https://payments.namios.app',
@@ -28,6 +30,7 @@ export const VERCEL_APP_URLS: Record<string, string> = {
   'dine-os': 'https://hotelos-dine-os.vercel.app',
   'event-os': 'https://nami-event.vercel.app',
   'inventory-os': 'https://nami-inventory.vercel.app',
+  'accounts-os': 'https://nami-accounts.vercel.app',
   'super-admin': 'https://hotelos-super-admin.vercel.app',
   'docs': 'https://nami-docs.vercel.app',
 };
@@ -159,6 +162,28 @@ export const DEFAULT_HOTELOS_APPS: IAppItem[] = [
     isFavorite: true,
     docUrl: 'https://docs.namios.app/inventory-os',
     lordIconSrc: '/icons/inventory.gif',
+  },
+  {
+    id: 'accounts-os',
+    name: 'Nami Accounts',
+    shortName: 'Finance & Invoices',
+    tagline: 'Centralized Income, Expenses & Invoicing',
+    description: 'Unified cross-app P&L ledger, centralized income and expense tracking across all NamiOS apps, and printable invoice creation.',
+    category: 'management',
+    status: 'OPERATIONAL',
+    port: 5180,
+    url: 'http://localhost:5180',
+    devCommand: 'cd nami-accounts && pnpm dev',
+    iconBg: 'linear-gradient(135deg, #0D9488 0%, #14B8A6 100%)',
+    iconColor: '#0D9488',
+    gradientBorder: 'from-teal-500/20 via-emerald-500/20 to-cyan-500/20',
+    icon: <AccountBalanceWalletIcon sx={{ fontSize: 26, color: '#FFFFFF' }} />,
+    badge: 'Finance',
+    badgeText: 'Port 5180',
+    badgeColor: 'success',
+    isFavorite: true,
+    docUrl: 'https://docs.namios.app/accounts-os',
+    lordIconSrc: '/icons/payments.gif',
   },
   {
     id: 'docs',

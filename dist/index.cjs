@@ -25,7 +25,7 @@ var CheckCircleRoundedIcon = require('@mui/icons-material/CheckCircleRounded');
 var ErrorRoundedIcon = require('@mui/icons-material/ErrorRounded');
 var InfoRoundedIcon = require('@mui/icons-material/InfoRounded');
 var WarningAmberRoundedIcon = require('@mui/icons-material/WarningAmberRounded');
-var Typography4 = require('@mui/material/Typography');
+var Typography16 = require('@mui/material/Typography');
 var zod = require('@hookform/resolvers/zod');
 var reactHookForm = require('react-hook-form');
 var Stack4 = require('@mui/material/Stack');
@@ -33,23 +33,23 @@ var Paper = require('@mui/material/Paper');
 var ErrorOutlineIcon = require('@mui/icons-material/ErrorOutline');
 var RefreshIcon = require('@mui/icons-material/Refresh');
 var Checkbox2 = require('@mui/material/Checkbox');
-var Table = require('@mui/material/Table');
-var TableBody = require('@mui/material/TableBody');
-var TableCell = require('@mui/material/TableCell');
-var TableContainer = require('@mui/material/TableContainer');
-var TableHead = require('@mui/material/TableHead');
+var Table2 = require('@mui/material/Table');
+var TableBody2 = require('@mui/material/TableBody');
+var TableCell2 = require('@mui/material/TableCell');
+var TableContainer2 = require('@mui/material/TableContainer');
+var TableHead2 = require('@mui/material/TableHead');
 var TablePagination = require('@mui/material/TablePagination');
-var TableRow = require('@mui/material/TableRow');
+var TableRow2 = require('@mui/material/TableRow');
 var TableSortLabel = require('@mui/material/TableSortLabel');
 var TrendingDownIcon = require('@mui/icons-material/TrendingDown');
 var TrendingFlatIcon = require('@mui/icons-material/TrendingFlat');
 var TrendingUpIcon = require('@mui/icons-material/TrendingUp');
-var Card2 = require('@mui/material/Card');
+var Card4 = require('@mui/material/Card');
 var ClearIcon = require('@mui/icons-material/Clear');
 var SearchIcon = require('@mui/icons-material/Search');
 var InputAdornment = require('@mui/material/InputAdornment');
-var TextField5 = require('@mui/material/TextField');
-var MenuItem = require('@mui/material/MenuItem');
+var TextField7 = require('@mui/material/TextField');
+var MenuItem4 = require('@mui/material/MenuItem');
 var VisibilityIcon = require('@mui/icons-material/Visibility');
 var VisibilityOffIcon = require('@mui/icons-material/VisibilityOff');
 var FormControlLabel = require('@mui/material/FormControlLabel');
@@ -87,9 +87,18 @@ var PublicIcon = require('@mui/icons-material/Public');
 var AutoAwesomeIcon = require('@mui/icons-material/AutoAwesome');
 var PaymentsIcon = require('@mui/icons-material/Payments');
 var PeopleIcon = require('@mui/icons-material/People');
+var AccountBalanceWalletIcon = require('@mui/icons-material/AccountBalanceWallet');
 var InputBase = require('@mui/material/InputBase');
-var CardContent2 = require('@mui/material/CardContent');
+var CardContent3 = require('@mui/material/CardContent');
 var CardMedia2 = require('@mui/material/CardMedia');
+var AddIcon = require('@mui/icons-material/Add');
+var DownloadIcon = require('@mui/icons-material/Download');
+var Alert2 = require('@mui/material/Alert');
+var Grid2 = require('@mui/material/Grid');
+var DeleteOutlineIcon = require('@mui/icons-material/DeleteOutline');
+var Chip2 = require('@mui/material/Chip');
+var Tab2 = require('@mui/material/Tab');
+var Tabs2 = require('@mui/material/Tabs');
 var i18n = require('i18next');
 var LanguageDetector = require('i18next-browser-languagedetector');
 
@@ -132,29 +141,29 @@ var CheckCircleRoundedIcon__default = /*#__PURE__*/_interopDefault(CheckCircleRo
 var ErrorRoundedIcon__default = /*#__PURE__*/_interopDefault(ErrorRoundedIcon);
 var InfoRoundedIcon__default = /*#__PURE__*/_interopDefault(InfoRoundedIcon);
 var WarningAmberRoundedIcon__default = /*#__PURE__*/_interopDefault(WarningAmberRoundedIcon);
-var Typography4__default = /*#__PURE__*/_interopDefault(Typography4);
+var Typography16__default = /*#__PURE__*/_interopDefault(Typography16);
 var Stack4__default = /*#__PURE__*/_interopDefault(Stack4);
 var Paper__default = /*#__PURE__*/_interopDefault(Paper);
 var ErrorOutlineIcon__default = /*#__PURE__*/_interopDefault(ErrorOutlineIcon);
 var RefreshIcon__default = /*#__PURE__*/_interopDefault(RefreshIcon);
 var Checkbox2__default = /*#__PURE__*/_interopDefault(Checkbox2);
-var Table__default = /*#__PURE__*/_interopDefault(Table);
-var TableBody__default = /*#__PURE__*/_interopDefault(TableBody);
-var TableCell__default = /*#__PURE__*/_interopDefault(TableCell);
-var TableContainer__default = /*#__PURE__*/_interopDefault(TableContainer);
-var TableHead__default = /*#__PURE__*/_interopDefault(TableHead);
+var Table2__default = /*#__PURE__*/_interopDefault(Table2);
+var TableBody2__default = /*#__PURE__*/_interopDefault(TableBody2);
+var TableCell2__default = /*#__PURE__*/_interopDefault(TableCell2);
+var TableContainer2__default = /*#__PURE__*/_interopDefault(TableContainer2);
+var TableHead2__default = /*#__PURE__*/_interopDefault(TableHead2);
 var TablePagination__default = /*#__PURE__*/_interopDefault(TablePagination);
-var TableRow__default = /*#__PURE__*/_interopDefault(TableRow);
+var TableRow2__default = /*#__PURE__*/_interopDefault(TableRow2);
 var TableSortLabel__default = /*#__PURE__*/_interopDefault(TableSortLabel);
 var TrendingDownIcon__default = /*#__PURE__*/_interopDefault(TrendingDownIcon);
 var TrendingFlatIcon__default = /*#__PURE__*/_interopDefault(TrendingFlatIcon);
 var TrendingUpIcon__default = /*#__PURE__*/_interopDefault(TrendingUpIcon);
-var Card2__default = /*#__PURE__*/_interopDefault(Card2);
+var Card4__default = /*#__PURE__*/_interopDefault(Card4);
 var ClearIcon__default = /*#__PURE__*/_interopDefault(ClearIcon);
 var SearchIcon__default = /*#__PURE__*/_interopDefault(SearchIcon);
 var InputAdornment__default = /*#__PURE__*/_interopDefault(InputAdornment);
-var TextField5__default = /*#__PURE__*/_interopDefault(TextField5);
-var MenuItem__default = /*#__PURE__*/_interopDefault(MenuItem);
+var TextField7__default = /*#__PURE__*/_interopDefault(TextField7);
+var MenuItem4__default = /*#__PURE__*/_interopDefault(MenuItem4);
 var VisibilityIcon__default = /*#__PURE__*/_interopDefault(VisibilityIcon);
 var VisibilityOffIcon__default = /*#__PURE__*/_interopDefault(VisibilityOffIcon);
 var FormControlLabel__default = /*#__PURE__*/_interopDefault(FormControlLabel);
@@ -192,9 +201,18 @@ var PublicIcon__default = /*#__PURE__*/_interopDefault(PublicIcon);
 var AutoAwesomeIcon__default = /*#__PURE__*/_interopDefault(AutoAwesomeIcon);
 var PaymentsIcon__default = /*#__PURE__*/_interopDefault(PaymentsIcon);
 var PeopleIcon__default = /*#__PURE__*/_interopDefault(PeopleIcon);
+var AccountBalanceWalletIcon__default = /*#__PURE__*/_interopDefault(AccountBalanceWalletIcon);
 var InputBase__default = /*#__PURE__*/_interopDefault(InputBase);
-var CardContent2__default = /*#__PURE__*/_interopDefault(CardContent2);
+var CardContent3__default = /*#__PURE__*/_interopDefault(CardContent3);
 var CardMedia2__default = /*#__PURE__*/_interopDefault(CardMedia2);
+var AddIcon__default = /*#__PURE__*/_interopDefault(AddIcon);
+var DownloadIcon__default = /*#__PURE__*/_interopDefault(DownloadIcon);
+var Alert2__default = /*#__PURE__*/_interopDefault(Alert2);
+var Grid2__default = /*#__PURE__*/_interopDefault(Grid2);
+var DeleteOutlineIcon__default = /*#__PURE__*/_interopDefault(DeleteOutlineIcon);
+var Chip2__default = /*#__PURE__*/_interopDefault(Chip2);
+var Tab2__default = /*#__PURE__*/_interopDefault(Tab2);
+var Tabs2__default = /*#__PURE__*/_interopDefault(Tabs2);
 var i18n__default = /*#__PURE__*/_interopDefault(i18n);
 var LanguageDetector__default = /*#__PURE__*/_interopDefault(LanguageDetector);
 
@@ -8152,7 +8170,7 @@ function NamiosLoader({
             children: [
               /* @__PURE__ */ jsxRuntime.jsx(NamiosMarkSvg, { size: 26, color: loaderColor }),
               /* @__PURE__ */ jsxRuntime.jsx(
-                Typography4__default.default,
+                Typography16__default.default,
                 {
                   variant: "subtitle2",
                   sx: {
@@ -8201,7 +8219,7 @@ function NamiosLoader({
           }
         ),
         label && /* @__PURE__ */ jsxRuntime.jsx(
-          Typography4__default.default,
+          Typography16__default.default,
           {
             variant: "caption",
             color: "text.secondary",
@@ -8478,8 +8496,8 @@ var EmptyState = ({
           children: [
             /* @__PURE__ */ jsxRuntime.jsx(IconGlowBadge, { children: icon ?? /* @__PURE__ */ jsxRuntime.jsx(AnimatedInbox, { size: 42, isAnimated: true }) }),
             /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { spacing: 0.75, alignItems: "center", sx: { maxWidth: 440, mt: 1, mb: action ? 2.5 : 0 }, children: [
-              /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "h6", fontWeight: 700, color: "text.primary", letterSpacing: "-0.2px", children: displayTitle }),
-              displayDesc ? /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", color: "text.secondary", fontWeight: 500, lineHeight: 1.5, children: displayDesc }) : null
+              /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h6", fontWeight: 700, color: "text.primary", letterSpacing: "-0.2px", children: displayTitle }),
+              displayDesc ? /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", fontWeight: 500, lineHeight: 1.5, children: displayDesc }) : null
             ] }),
             action ? /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { mt: 1 }, children: action }) : null
           ]
@@ -9823,7 +9841,7 @@ var TableToolbar = styles.styled("div")(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`
 }));
-var ClickableRow = styles.styled(TableRow__default.default, {
+var ClickableRow = styles.styled(TableRow2__default.default, {
   shouldForwardProp: (prop) => prop !== "clickable"
 })(({ theme, clickable }) => ({
   transition: "background-color 0.15s ease",
@@ -9900,9 +9918,9 @@ var DataTable = ({
         !isLoading && isError ? /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { p: 3 }, children: /* @__PURE__ */ jsxRuntime.jsx(ErrorState, { onRetry }) }) : null,
         !isLoading && !isError && rows.length === 0 ? /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { p: 2 }, children: emptyState ?? /* @__PURE__ */ jsxRuntime.jsx(EmptyState, { titleKey: "common:states.noResults" }) }) : null,
         (isLoading || rows.length > 0) && /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
-          /* @__PURE__ */ jsxRuntime.jsx(TableContainer__default.default, { children: /* @__PURE__ */ jsxRuntime.jsxs(Table__default.default, { size: "small", "aria-busy": isLoading, children: [
-            /* @__PURE__ */ jsxRuntime.jsx(TableHead__default.default, { sx: { backgroundColor: "action.hover" }, children: /* @__PURE__ */ jsxRuntime.jsxs(TableRow__default.default, { children: [
-              selectable ? /* @__PURE__ */ jsxRuntime.jsx(TableCell__default.default, { padding: "checkbox", children: /* @__PURE__ */ jsxRuntime.jsx(
+          /* @__PURE__ */ jsxRuntime.jsx(TableContainer2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsxs(Table2__default.default, { size: "small", "aria-busy": isLoading, children: [
+            /* @__PURE__ */ jsxRuntime.jsx(TableHead2__default.default, { sx: { backgroundColor: "action.hover" }, children: /* @__PURE__ */ jsxRuntime.jsxs(TableRow2__default.default, { children: [
+              selectable ? /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { padding: "checkbox", children: /* @__PURE__ */ jsxRuntime.jsx(
                 Checkbox2__default.default,
                 {
                   checked: allSelected,
@@ -9912,7 +9930,7 @@ var DataTable = ({
                 }
               ) }) : null,
               columns.map((column) => /* @__PURE__ */ jsxRuntime.jsx(
-                TableCell__default.default,
+                TableCell2__default.default,
                 {
                   align: column.align ?? "left",
                   sx: { width: column.width, fontWeight: 700 },
@@ -9931,9 +9949,9 @@ var DataTable = ({
                 },
                 String(column.key)
               )),
-              rowActions ? /* @__PURE__ */ jsxRuntime.jsx(TableCell__default.default, { align: "right", sx: { fontWeight: 700 }, children: t("common:table.actions") }) : null
+              rowActions ? /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 700 }, children: t("common:table.actions") }) : null
             ] }) }),
-            /* @__PURE__ */ jsxRuntime.jsx(TableBody__default.default, { children: isLoading ? Array.from({ length: compact ? 5 : pageSize }, (_, i) => /* @__PURE__ */ jsxRuntime.jsx(TableRow__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(TableCell__default.default, { colSpan, children: /* @__PURE__ */ jsxRuntime.jsx(Skeleton, { variant: "text", height: 28 }) }) }, i)) : rows.map((row) => /* @__PURE__ */ jsxRuntime.jsxs(
+            /* @__PURE__ */ jsxRuntime.jsx(TableBody2__default.default, { children: isLoading ? Array.from({ length: compact ? 5 : pageSize }, (_, i) => /* @__PURE__ */ jsxRuntime.jsx(TableRow2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { colSpan, children: /* @__PURE__ */ jsxRuntime.jsx(Skeleton, { variant: "text", height: 28 }) }) }, i)) : rows.map((row) => /* @__PURE__ */ jsxRuntime.jsxs(
               ClickableRow,
               {
                 clickable: Boolean(onRowClick || getContextMenuItems),
@@ -9944,7 +9962,7 @@ var DataTable = ({
                 } : void 0,
                 onContextMenu: (e) => handleRowContextMenu(e, row),
                 children: [
-                  selectable ? /* @__PURE__ */ jsxRuntime.jsx(TableCell__default.default, { padding: "checkbox", onClick: (e) => {
+                  selectable ? /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { padding: "checkbox", onClick: (e) => {
                     e.stopPropagation();
                   }, children: /* @__PURE__ */ jsxRuntime.jsx(
                     Checkbox2__default.default,
@@ -9956,8 +9974,8 @@ var DataTable = ({
                       inputProps: { "aria-label": t("common:table.selectRow") }
                     }
                   ) }) : null,
-                  columns.map((column) => /* @__PURE__ */ jsxRuntime.jsx(TableCell__default.default, { align: column.align ?? "left", children: renderCell(row, column) }, String(column.key))),
-                  rowActions ? /* @__PURE__ */ jsxRuntime.jsx(TableCell__default.default, { align: "right", onClick: (e) => {
+                  columns.map((column) => /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: column.align ?? "left", children: renderCell(row, column) }, String(column.key))),
+                  rowActions ? /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", onClick: (e) => {
                     e.stopPropagation();
                   }, children: rowActions(row) }) : null
                 ]
@@ -10003,7 +10021,7 @@ var DataTable = ({
     }
   );
 };
-var StatCardRoot = styles.styled(Card2__default.default, {
+var StatCardRoot = styles.styled(Card4__default.default, {
   shouldForwardProp: (prop) => prop !== "compactSize" && prop !== "borderless"
 })(({ theme, compactSize, borderless }) => ({
   padding: compactSize ? theme.spacing(1, 1.25) : theme.spacing(1.25, 1.75),
@@ -10078,7 +10096,7 @@ var StatCard = ({
   const { t } = reactI18next.useTranslation();
   const isCompact = size4 === "small" || size4 === "mini" || Boolean(compactSize);
   const valueNode = loading ? /* @__PURE__ */ jsxRuntime.jsx(Skeleton, { variant: "text", width: 80, height: isCompact ? 28 : 40 }) : /* @__PURE__ */ jsxRuntime.jsx(
-    Typography4__default.default,
+    Typography16__default.default,
     {
       variant: isCompact ? "h5" : "h4",
       component: "div",
@@ -10091,7 +10109,7 @@ var StatCard = ({
     delta
   ] }) : null;
   const subtitleNode = subtitleKey ? /* @__PURE__ */ jsxRuntime.jsx(
-    Typography4__default.default,
+    Typography16__default.default,
     {
       variant: "caption",
       color: "text.secondary",
@@ -10103,7 +10121,7 @@ var StatCard = ({
     return /* @__PURE__ */ jsxRuntime.jsx(StatCardRoot, { compactSize: isCompact, borderless, children: /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, width: "100%" }, children: [
       /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", flexDirection: "column", minWidth: 0, flex: 1, gap: 0.25 }, children: [
         /* @__PURE__ */ jsxRuntime.jsx(
-          Typography4__default.default,
+          Typography16__default.default,
           {
             variant: "caption",
             color: "text.secondary",
@@ -10122,7 +10140,7 @@ var StatCard = ({
           valueNode,
           deltaNode && subtitleNode ? /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "inline-flex", alignItems: "center", gap: 0.75, flexWrap: "wrap" }, children: [
             deltaNode,
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
             subtitleNode
           ] }) : deltaNode ?? subtitleNode,
           icon && badge ? badge : null
@@ -10134,7 +10152,7 @@ var StatCard = ({
   return /* @__PURE__ */ jsxRuntime.jsxs(StatCardRoot, { compactSize: isCompact, borderless, children: [
     /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, width: "100%", mb: 0.25 }, children: [
       /* @__PURE__ */ jsxRuntime.jsxs(
-        Typography4__default.default,
+        Typography16__default.default,
         {
           variant: "body2",
           color: "text.secondary",
@@ -10159,7 +10177,7 @@ var StatCard = ({
       valueNode,
       deltaNode && subtitleNode ? /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "inline-flex", alignItems: "center", gap: 0.75, flexWrap: "wrap" }, children: [
         deltaNode,
-        /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
+        /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
         subtitleNode
       ] }) : deltaNode ?? subtitleNode
     ] })
@@ -10216,7 +10234,7 @@ var SearchField = ({
 }) => {
   const { t } = reactI18next.useTranslation();
   return /* @__PURE__ */ jsxRuntime.jsx(
-    TextField5__default.default,
+    TextField7__default.default,
     {
       value,
       onChange: (e) => {
@@ -10255,7 +10273,7 @@ var SelectField = ({
 }) => {
   const { t } = reactI18next.useTranslation();
   return /* @__PURE__ */ jsxRuntime.jsxs(
-    TextField5__default.default,
+    TextField7__default.default,
     {
       select: true,
       value,
@@ -10267,8 +10285,8 @@ var SelectField = ({
       disabled: disabled2,
       sx: { minWidth: fullWidth ? void 0 : minWidth },
       children: [
-        emptyOptionKey ? /* @__PURE__ */ jsxRuntime.jsx(MenuItem__default.default, { value: "", children: t(emptyOptionKey) }) : null,
-        options.map((option) => /* @__PURE__ */ jsxRuntime.jsxs(MenuItem__default.default, { value: option.value, disabled: option.disabled, children: [
+        emptyOptionKey ? /* @__PURE__ */ jsxRuntime.jsx(MenuItem4__default.default, { value: "", children: t(emptyOptionKey) }) : null,
+        options.map((option) => /* @__PURE__ */ jsxRuntime.jsxs(MenuItem4__default.default, { value: option.value, disabled: option.disabled, children: [
           option.icon,
           option.label
         ] }, String(option.value)))
@@ -10281,7 +10299,7 @@ var PasswordField = React18.forwardRef(
     const { t } = reactI18next.useTranslation();
     const [visible, setVisible] = React18.useState(false);
     return /* @__PURE__ */ jsxRuntime.jsx(
-      TextField5__default.default,
+      TextField7__default.default,
       {
         ...props,
         inputRef: ref ?? props.inputRef,
@@ -10341,7 +10359,7 @@ var FormTextField = ({
           autoComplete,
           disabled: disabled2
         };
-        return type === "password" ? /* @__PURE__ */ jsxRuntime.jsx(PasswordField, { ...shared }) : /* @__PURE__ */ jsxRuntime.jsx(TextField5__default.default, { ...shared, type });
+        return type === "password" ? /* @__PURE__ */ jsxRuntime.jsx(PasswordField, { ...shared }) : /* @__PURE__ */ jsxRuntime.jsx(TextField7__default.default, { ...shared, type });
       }
     }
   );
@@ -10359,7 +10377,7 @@ var FormSelect = ({
       control,
       name,
       render: ({ field, fieldState }) => /* @__PURE__ */ jsxRuntime.jsx(
-        TextField5__default.default,
+        TextField7__default.default,
         {
           ...field,
           select: true,
@@ -10368,7 +10386,7 @@ var FormSelect = ({
           helperText: fieldState.error?.message ? t(fieldState.error.message) : void 0,
           fullWidth: true,
           margin: "normal",
-          children: options.map((option) => /* @__PURE__ */ jsxRuntime.jsx(MenuItem__default.default, { value: option.value, disabled: option.disabled, children: option.label }, String(option.value)))
+          children: options.map((option) => /* @__PURE__ */ jsxRuntime.jsx(MenuItem4__default.default, { value: option.value, disabled: option.disabled, children: option.label }, String(option.value)))
         }
       )
     }
@@ -10427,7 +10445,7 @@ var LanguageSwitcher = ({ variant = "text" }) => {
           setAnchorEl(null);
         },
         children: SUPPORTED_LOCALES.map((locale) => /* @__PURE__ */ jsxRuntime.jsxs(
-          MenuItem__default.default,
+          MenuItem4__default.default,
           {
             selected: locale.code === current.code,
             onClick: () => {
@@ -10678,11 +10696,11 @@ var TimelineMatrix = ({
     maxWidth: 320
   };
   return /* @__PURE__ */ jsxRuntime.jsxs("div", { children: [
-    legend ? /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { component: "div", variant: "body2", sx: { display: "flex", justifyContent: "flex-end", mb: 1 }, children: legend }) : null,
+    legend ? /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { component: "div", variant: "body2", sx: { display: "flex", justifyContent: "flex-end", mb: 1 }, children: legend }) : null,
     /* @__PURE__ */ jsxRuntime.jsx(MatrixRoot, { ref: scrollContainerRef, disableBorder, "data-testid": "timeline-matrix-scroll-container", children: /* @__PURE__ */ jsxRuntime.jsxs("div", { style: { width: resourceColWidth + days * dayColWidth }, children: [
       /* @__PURE__ */ jsxRuntime.jsxs(HeaderRow, { children: [
         /* @__PURE__ */ jsxRuntime.jsx(ResourceCell, { density, style: { width: resourceColWidth, minWidth: resourceColWidth }, children: /* @__PURE__ */ jsxRuntime.jsx(
-          Typography4__default.default,
+          Typography16__default.default,
           {
             variant: density === "compact" ? "caption" : "overline",
             color: "text.secondary",
@@ -10702,7 +10720,7 @@ var TimelineMatrix = ({
               style: { width: dayColWidth, minWidth: dayColWidth },
               children: [
                 /* @__PURE__ */ jsxRuntime.jsx(
-                  Typography4__default.default,
+                  Typography16__default.default,
                   {
                     variant: "caption",
                     color: "text.secondary",
@@ -10716,7 +10734,7 @@ var TimelineMatrix = ({
                   }
                 ),
                 isToday ? /* @__PURE__ */ jsxRuntime.jsx(TodayBubble, { density, "aria-label": t("common:timeline.today"), children: dayFormat.format(dateObj) }) : /* @__PURE__ */ jsxRuntime.jsx(
-                  Typography4__default.default,
+                  Typography16__default.default,
                   {
                     variant: density === "compact" ? "caption" : "body2",
                     sx: {
@@ -10776,8 +10794,8 @@ var TimelineMatrix = ({
               const offset4 = differenceInDays(startDate, clampedStart);
               const length = Math.max(1, differenceInDays(clampedStart, clampedEnd));
               const defaultTooltip = /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { p: 1, minWidth: 140 }, children: [
-                /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", sx: { fontWeight: 700, fontSize: "0.8125rem" }, noWrap: true, children: span.labelKey ? t(span.labelKey) : span.label }),
-                /* @__PURE__ */ jsxRuntime.jsxs(Typography4__default.default, { variant: "caption", color: "text.secondary", sx: { display: "block", mt: 0.25 }, children: [
+                /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", sx: { fontWeight: 700, fontSize: "0.8125rem" }, noWrap: true, children: span.labelKey ? t(span.labelKey) : span.label }),
+                /* @__PURE__ */ jsxRuntime.jsxs(Typography16__default.default, { variant: "caption", color: "text.secondary", sx: { display: "block", mt: 0.25 }, children: [
                   span.startDate,
                   " \u2192 ",
                   span.endDate
@@ -10934,7 +10952,7 @@ var AppDrawer = ({
       children: [
         /* @__PURE__ */ jsxRuntime.jsxs(DrawerHeader, { children: [
           /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", spacing: 1.5, alignItems: "center", sx: { flexGrow: 1, minWidth: 0 }, children: [
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "h5", fontWeight: 800, letterSpacing: "-0.3px", noWrap: true, children: title ?? (titleKey ? t(titleKey, titleParams) : null) }),
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h5", fontWeight: 800, letterSpacing: "-0.3px", noWrap: true, children: title ?? (titleKey ? t(titleKey, titleParams) : null) }),
             statusChip
           ] }),
           /* @__PURE__ */ jsxRuntime.jsx(IconButton9__default.default, { "aria-label": t("common:actions.close"), onClick: onClose, size: "small", children: /* @__PURE__ */ jsxRuntime.jsx(CloseIcon5__default.default, { fontSize: "small" }) })
@@ -10990,7 +11008,7 @@ var WizardDialog = ({
       children: [
         /* @__PURE__ */ jsxRuntime.jsxs(DialogTitle__default.default, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", pb: 2, pt: 2.5, px: 3 }, children: [
           /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", alignItems: "center", spacing: 1.5, children: [
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "h6", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: t(titleKey) }),
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h6", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: t(titleKey) }),
             /* @__PURE__ */ jsxRuntime.jsx(
               Chip,
               {
@@ -11134,7 +11152,7 @@ var DateRangeButton = ({ range }) => {
             preset
           )) }),
           /* @__PURE__ */ jsxRuntime.jsx(
-            TextField5__default.default,
+            TextField7__default.default,
             {
               type: "date",
               label: t("common:dateRange.from"),
@@ -11146,7 +11164,7 @@ var DateRangeButton = ({ range }) => {
             }
           ),
           /* @__PURE__ */ jsxRuntime.jsx(
-            TextField5__default.default,
+            TextField7__default.default,
             {
               type: "date",
               label: t("common:dateRange.to"),
@@ -11332,10 +11350,10 @@ var PageHeader = ({
             children: t(crumb.labelKey)
           },
           crumb.labelKey
-        ) : /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", color: "text.primary", children: t(crumb.labelKey) }, crumb.labelKey)
+        ) : /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.primary", children: t(crumb.labelKey) }, crumb.labelKey)
       ) }) : null,
       /* @__PURE__ */ jsxRuntime.jsx(
-        Typography4__default.default,
+        Typography16__default.default,
         {
           variant: "h5",
           component: "h1",
@@ -11343,7 +11361,7 @@ var PageHeader = ({
           children: title ?? t(titleKey, titleParams)
         }
       ),
-      subtitleKey ? /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", color: "text.secondary", sx: { mt: 0.5 }, children: t(subtitleKey, subtitleParams) }) : null
+      subtitleKey ? /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", sx: { mt: 0.5 }, children: t(subtitleKey, subtitleParams) }) : null
     ] }),
     actions ? /* @__PURE__ */ jsxRuntime.jsx("div", { children: actions }) : null
   ] });
@@ -11537,9 +11555,9 @@ var AuthLayout = ({
       /* @__PURE__ */ jsxRuntime.jsx(BrandPanelContent, { children: /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", spacing: 2, alignItems: "center", children: [
         /* @__PURE__ */ jsxRuntime.jsx(BrandMarkTile, { children: /* @__PURE__ */ jsxRuntime.jsx(NamiosMarkSvg, { size: 28, color: "#0f172a" }) }),
         /* @__PURE__ */ jsxRuntime.jsxs("div", { children: [
-          /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "h5", component: "p", sx: { fontWeight: 800, letterSpacing: "-0.01em" }, children: appName }),
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h5", component: "p", sx: { fontWeight: 800, letterSpacing: "-0.01em" }, children: appName }),
           tagline ? /* @__PURE__ */ jsxRuntime.jsx(
-            Typography4__default.default,
+            Typography16__default.default,
             {
               variant: "caption",
               sx: {
@@ -11556,7 +11574,7 @@ var AuthLayout = ({
       ] }) }),
       /* @__PURE__ */ jsxRuntime.jsxs(BrandPanelContent, { children: [
         headline ? /* @__PURE__ */ jsxRuntime.jsx(
-          Typography4__default.default,
+          Typography16__default.default,
           {
             variant: "h3",
             component: "h1",
@@ -11570,7 +11588,7 @@ var AuthLayout = ({
           }
         ) : null,
         description ? /* @__PURE__ */ jsxRuntime.jsx(
-          Typography4__default.default,
+          Typography16__default.default,
           {
             variant: "body1",
             sx: {
@@ -11588,11 +11606,11 @@ var AuthLayout = ({
           const icon = typeof feature === "object" && feature.icon ? feature.icon : /* @__PURE__ */ jsxRuntime.jsx(CheckCircleRoundedIcon__default.default, { sx: { fontSize: 20, color: "#38bdf8" } });
           return /* @__PURE__ */ jsxRuntime.jsxs(FeatureItem, { children: [
             icon,
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", color: "inherit", sx: { fontWeight: 500, fontSize: "0.9rem" }, children: text })
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "inherit", sx: { fontWeight: 500, fontSize: "0.9rem" }, children: text })
           ] }, idx);
         }) }) : null
       ] }),
-      /* @__PURE__ */ jsxRuntime.jsx(BrandPanelContent, { children: /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "caption", sx: { opacity: 0.6, fontSize: "0.75rem" }, children: footer || "Hotel operations, thoughtfully connected." }) })
+      /* @__PURE__ */ jsxRuntime.jsx(BrandPanelContent, { children: /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { opacity: 0.6, fontSize: "0.75rem" }, children: footer || "Hotel operations, thoughtfully connected." }) })
     ] }) : null,
     /* @__PURE__ */ jsxRuntime.jsxs(AuthFormPanel, { children: [
       /* @__PURE__ */ jsxRuntime.jsxs(AuthTopBar, { children: [
@@ -11606,8 +11624,8 @@ var AuthLayout = ({
 var AuthFormHeader = ({ title, subtitle, badge }) => {
   return /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { spacing: 0.75, sx: { mb: 1 }, children: [
     badge ? /* @__PURE__ */ jsxRuntime.jsx("div", { children: badge }) : null,
-    /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "h4", component: "h1", sx: { fontWeight: 700, letterSpacing: "-0.02em" }, children: title }),
-    subtitle ? /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", color: "text.secondary", sx: { fontSize: "0.875rem" }, children: subtitle }) : null
+    /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h4", component: "h1", sx: { fontWeight: 700, letterSpacing: "-0.02em" }, children: title }),
+    subtitle ? /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", sx: { fontSize: "0.875rem" }, children: subtitle }) : null
   ] });
 };
 var FALLOFF_CURVES = {
@@ -11934,6 +11952,7 @@ var PRODUCTION_APP_URLS = {
   "dine-os": "https://dine.namios.app",
   "event-os": "https://event.namios.app",
   "inventory-os": "https://inventory.namios.app",
+  "accounts-os": "https://accounts.namios.app",
   "people-hr": "https://people.namios.app",
   "super-admin": "https://admin.namios.app",
   "payments-os": "https://payments.namios.app",
@@ -11946,6 +11965,7 @@ var VERCEL_APP_URLS = {
   "dine-os": "https://hotelos-dine-os.vercel.app",
   "event-os": "https://nami-event.vercel.app",
   "inventory-os": "https://nami-inventory.vercel.app",
+  "accounts-os": "https://nami-accounts.vercel.app",
   "super-admin": "https://hotelos-super-admin.vercel.app",
   "docs": "https://nami-docs.vercel.app"
 };
@@ -12060,6 +12080,28 @@ var DEFAULT_HOTELOS_APPS = [
     isFavorite: true,
     docUrl: "https://docs.namios.app/inventory-os",
     lordIconSrc: "/icons/inventory.gif"
+  },
+  {
+    id: "accounts-os",
+    name: "Nami Accounts",
+    shortName: "Finance & Invoices",
+    tagline: "Centralized Income, Expenses & Invoicing",
+    description: "Unified cross-app P&L ledger, centralized income and expense tracking across all NamiOS apps, and printable invoice creation.",
+    category: "management",
+    status: "OPERATIONAL",
+    port: 5180,
+    url: "http://localhost:5180",
+    devCommand: "cd nami-accounts && pnpm dev",
+    iconBg: "linear-gradient(135deg, #0D9488 0%, #14B8A6 100%)",
+    iconColor: "#0D9488",
+    gradientBorder: "from-teal-500/20 via-emerald-500/20 to-cyan-500/20",
+    icon: /* @__PURE__ */ jsxRuntime.jsx(AccountBalanceWalletIcon__default.default, { sx: { fontSize: 26, color: "#FFFFFF" } }),
+    badge: "Finance",
+    badgeText: "Port 5180",
+    badgeColor: "success",
+    isFavorite: true,
+    docUrl: "https://docs.namios.app/accounts-os",
+    lordIconSrc: "/icons/payments.gif"
   },
   {
     id: "docs",
@@ -12385,7 +12427,7 @@ var AppTile = ({
           }
         ),
         /* @__PURE__ */ jsxRuntime.jsx(
-          Typography4__default.default,
+          Typography16__default.default,
           {
             variant: "caption",
             sx: {
@@ -12552,7 +12594,7 @@ var AppFolderModal = ({
                 /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", mb: 2 }, children: [
                   /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { pr: 2 }, children: [
                     /* @__PURE__ */ jsxRuntime.jsx(
-                      Typography4__default.default,
+                      Typography16__default.default,
                       {
                         variant: "h6",
                         sx: {
@@ -12566,7 +12608,7 @@ var AppFolderModal = ({
                       }
                     ),
                     subtitle && /* @__PURE__ */ jsxRuntime.jsx(
-                      Typography4__default.default,
+                      Typography16__default.default,
                       {
                         variant: "caption",
                         sx: { color: "#64748B", fontWeight: 500, display: "block", mt: 0.5, fontSize: "0.8rem" },
@@ -12686,7 +12728,7 @@ var AppFolderModal = ({
                         borderRadius: 2
                       }
                     },
-                    children: filteredApps.length === 0 ? /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { py: 6, textAlign: "center" }, children: /* @__PURE__ */ jsxRuntime.jsxs(Typography4__default.default, { variant: "body2", color: "text.secondary", fontWeight: 600, children: [
+                    children: filteredApps.length === 0 ? /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { py: 6, textAlign: "center" }, children: /* @__PURE__ */ jsxRuntime.jsxs(Typography16__default.default, { variant: "body2", color: "text.secondary", fontWeight: 600, children: [
                       "No apps found matching \u201C",
                       search,
                       "\u201D"
@@ -12730,8 +12772,8 @@ var AppFolderModal = ({
                       justifyContent: "space-between"
                     },
                     children: [
-                      /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "caption", sx: { color: "#94A3B8", fontWeight: 600 }, children: "NamiOS Suite" }),
-                      /* @__PURE__ */ jsxRuntime.jsxs(Typography4__default.default, { variant: "caption", sx: { color: "#94A3B8", fontSize: "0.7rem" }, children: [
+                      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { color: "#94A3B8", fontWeight: 600 }, children: "NamiOS Suite" }),
+                      /* @__PURE__ */ jsxRuntime.jsxs(Typography16__default.default, { variant: "caption", sx: { color: "#94A3B8", fontSize: "0.7rem" }, children: [
                         "Press ",
                         /* @__PURE__ */ jsxRuntime.jsx("kbd", { style: { background: "rgba(0,0,0,0.06)", padding: "2px 4px", borderRadius: 4, fontWeight: 700 }, children: "Esc" }),
                         " to close"
@@ -13049,7 +13091,7 @@ var KanbanBoard = ({
                   }
                 }
               ),
-              /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "subtitle2", sx: { fontWeight: 700, letterSpacing: "0.05em" }, children: column.title })
+              /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "subtitle2", sx: { fontWeight: 700, letterSpacing: "0.05em" }, children: column.title })
             ] }),
             /* @__PURE__ */ jsxRuntime.jsx(
               Chip,
@@ -13117,7 +13159,7 @@ var SplitPaneLayout = ({
     }
   );
 };
-var StyledCard = styles.styled(Card2__default.default, {
+var StyledCard = styles.styled(Card4__default.default, {
   shouldForwardProp: (prop) => prop !== "activeBorderColor" && prop !== "hasAction"
 })(({ theme, activeBorderColor, hasAction }) => ({
   position: "relative",
@@ -13207,18 +13249,18 @@ var MenuCard = ({
                 justifyContent: "center",
                 bgcolor: "action.hover"
               },
-              children: /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", color: "text.secondary", sx: { fontWeight: 600 }, children: "No Image" })
+              children: /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", sx: { fontWeight: 600 }, children: "No Image" })
             }
           ),
           actionOverlay && /* @__PURE__ */ jsxRuntime.jsx(MediaOverlay, { children: actionOverlay })
         ] }),
-        /* @__PURE__ */ jsxRuntime.jsxs(CardContent2__default.default, { sx: { p: 2, flexGrow: 1, display: "flex", flexDirection: "column", gap: 1 }, children: [
+        /* @__PURE__ */ jsxRuntime.jsxs(CardContent3__default.default, { sx: { p: 2, flexGrow: 1, display: "flex", flexDirection: "column", gap: 1 }, children: [
           /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", justifyContent: "space-between", alignItems: "flex-start", spacing: 1, children: [
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "subtitle1", sx: { fontWeight: 700, lineHeight: 1.2 }, noWrap: true, children: name }),
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "subtitle1", color: "primary", sx: { fontWeight: 700 }, children: formattedPrice })
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "subtitle1", sx: { fontWeight: 700, lineHeight: 1.2 }, noWrap: true, children: name }),
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "subtitle1", color: "primary", sx: { fontWeight: 700 }, children: formattedPrice })
           ] }),
           description && /* @__PURE__ */ jsxRuntime.jsx(
-            Typography4__default.default,
+            Typography16__default.default,
             {
               variant: "body2",
               color: "text.secondary",
@@ -13431,7 +13473,7 @@ function BrandLogo({
         ) : /* @__PURE__ */ jsxRuntime.jsx(NamiosMarkSvg2, { size: 28 }) }),
         /* @__PURE__ */ jsxRuntime.jsxs("div", { children: [
           /* @__PURE__ */ jsxRuntime.jsx(
-            Typography4__default.default,
+            Typography16__default.default,
             {
               variant: "subtitle1",
               sx: {
@@ -13444,7 +13486,7 @@ function BrandLogo({
             }
           ),
           /* @__PURE__ */ jsxRuntime.jsx(
-            Typography4__default.default,
+            Typography16__default.default,
             {
               variant: "caption",
               sx: {
@@ -13464,6 +13506,484 @@ function BrandLogo({
     }
   );
 }
+
+// src/components/IncomeExpenseReport/constants/incomeExpenseConstants.ts
+var EXPENSE_CATEGORIES = [
+  "Utilities & Electricity",
+  "Staff & Payroll",
+  "Kitchen & Ingredients",
+  "Inventory Purchase",
+  "Decor & Event Supplies",
+  "Maintenance & Damages",
+  "Marketing & Commissions",
+  "Transport & Fuel",
+  "Other"
+];
+var SOURCE_APP_OPTIONS = [
+  { value: "GENERAL", label: "General Property" },
+  { value: "EVENT", label: "Event OS (Weddings & Banquets)" },
+  { value: "STAY", label: "Stay OS (Cabanas & Rooms)" },
+  { value: "DINE", label: "Dine OS (Restaurant & Bar)" },
+  { value: "INVENTORY", label: "Inventory OS (Stock & Suppliers)" },
+  { value: "PEOPLE", label: "People HR (Staff & Payroll)" }
+];
+var SOURCE_APP_CHIP_COLOR = {
+  EVENT: "secondary",
+  STAY: "primary",
+  DINE: "warning",
+  INVENTORY: "info",
+  PEOPLE: "success",
+  GENERAL: "default"
+};
+var PAYMENT_METHOD_OPTIONS = [
+  { value: "CASH", label: "Cash" },
+  { value: "CARD", label: "Card" },
+  { value: "BANK_TRANSFER", label: "Bank Transfer" },
+  { value: "OTHER", label: "Other" }
+];
+var PERIOD_OPTIONS = [
+  { value: "7d", label: "Last 7 Days" },
+  { value: "30d", label: "Last 30 Days" },
+  { value: "90d", label: "Last 90 Days" },
+  { value: "ytd", label: "Year to Date" }
+];
+var AddExpenseDialog = ({
+  open,
+  submitting,
+  formError,
+  form,
+  currency,
+  onClose,
+  onChange,
+  onSubmit
+}) => /* @__PURE__ */ jsxRuntime.jsxs(Dialog__default.default, { open, onClose, maxWidth: "sm", fullWidth: true, children: [
+  /* @__PURE__ */ jsxRuntime.jsx(DialogTitle__default.default, { sx: { fontWeight: 700 }, children: "Record Expense (Viyadam)" }),
+  /* @__PURE__ */ jsxRuntime.jsx(DialogContent__default.default, { dividers: true, children: /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { spacing: 2, sx: { mt: 0.5 }, children: [
+    formError && /* @__PURE__ */ jsxRuntime.jsx(Alert2__default.default, { severity: "error", children: formError }),
+    /* @__PURE__ */ jsxRuntime.jsxs(Grid2__default.default, { container: true, spacing: 2, children: [
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          select: true,
+          label: "Department / App",
+          fullWidth: true,
+          size: "small",
+          value: form.sourceApp,
+          onChange: (e) => onChange("sourceApp", e.target.value),
+          children: SOURCE_APP_OPTIONS.map((opt) => /* @__PURE__ */ jsxRuntime.jsx(MenuItem4__default.default, { value: opt.value, children: opt.label }, opt.value))
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          select: true,
+          label: "Expense Category",
+          fullWidth: true,
+          size: "small",
+          value: form.category,
+          onChange: (e) => onChange("category", e.target.value),
+          children: EXPENSE_CATEGORIES.map((cat) => /* @__PURE__ */ jsxRuntime.jsx(MenuItem4__default.default, { value: cat, children: cat }, cat))
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          label: "Description *",
+          fullWidth: true,
+          size: "small",
+          value: form.description,
+          onChange: (e) => onChange("description", e.target.value),
+          placeholder: "e.g. Generator fuel, Catering ingredients, Staff overtime"
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 4, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          label: `Amount (${currency}) *`,
+          type: "number",
+          fullWidth: true,
+          size: "small",
+          value: form.amount || "",
+          onChange: (e) => onChange("amount", parseFloat(e.target.value) || 0)
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 4, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          label: "Date *",
+          type: "date",
+          fullWidth: true,
+          size: "small",
+          InputLabelProps: { shrink: true },
+          value: form.date,
+          onChange: (e) => onChange("date", e.target.value)
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 4, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          select: true,
+          label: "Payment Method",
+          fullWidth: true,
+          size: "small",
+          value: form.paymentMethod,
+          onChange: (e) => onChange("paymentMethod", e.target.value),
+          children: PAYMENT_METHOD_OPTIONS.map((opt) => /* @__PURE__ */ jsxRuntime.jsx(MenuItem4__default.default, { value: opt.value, children: opt.label }, opt.value))
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          label: "Receipt / Reference #",
+          fullWidth: true,
+          size: "small",
+          value: form.reference || "",
+          onChange: (e) => onChange("reference", e.target.value)
+        }
+      ) }),
+      /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsxRuntime.jsx(
+        TextField7__default.default,
+        {
+          label: "Notes",
+          fullWidth: true,
+          size: "small",
+          value: form.notes || "",
+          onChange: (e) => onChange("notes", e.target.value)
+        }
+      ) })
+    ] })
+  ] }) }),
+  /* @__PURE__ */ jsxRuntime.jsxs(DialogActions__default.default, { sx: { px: 3, py: 2 }, children: [
+    /* @__PURE__ */ jsxRuntime.jsx(Button5__default.default, { onClick: onClose, disabled: submitting, color: "inherit", children: "Cancel" }),
+    /* @__PURE__ */ jsxRuntime.jsx(Button5__default.default, { onClick: () => void onSubmit(), variant: "contained", disabled: submitting, children: submitting ? "Saving..." : "Save Expense" })
+  ] })
+] });
+
+// src/components/IncomeExpenseReport/functions/formatCurrency.ts
+var formatMoney = (amount, currency = "LKR") => {
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+  return `${currency} ${safeAmount.toLocaleString(void 0, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })}`;
+};
+var exportIncomeExpenseCsv = (report, currency = "LKR") => {
+  const lines = [
+    ["Type", "Source App", "Reference / Category", "Title / Description", "Date", `Amount (${currency})`].join(",")
+  ];
+  for (const entry of report.incomeEntries) {
+    lines.push(
+      [
+        "INCOME",
+        entry.sourceApp,
+        `"${(entry.reference || "").replace(/"/g, '""')}"`,
+        `"${(entry.title || "").replace(/"/g, '""')}"`,
+        entry.date ? entry.date.slice(0, 10) : "",
+        entry.amount.toFixed(2)
+      ].join(",")
+    );
+  }
+  for (const exp of report.expenses) {
+    lines.push(
+      [
+        "EXPENSE",
+        exp.sourceApp,
+        `"${(exp.category || "").replace(/"/g, '""')}"`,
+        `"${(exp.description || "").replace(/"/g, '""')}"`,
+        exp.date ? exp.date.slice(0, 10) : "",
+        (-Math.abs(exp.amount)).toFixed(2)
+      ].join(",")
+    );
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `adavam-viyadam-${report.period}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+};
+var IncomeBreakdownCards = ({ report, currency }) => {
+  const isProfit = report.netProfit >= 0;
+  return /* @__PURE__ */ jsxRuntime.jsxs(Grid2__default.default, { container: true, spacing: 2, children: [
+    /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, md: 4, children: /* @__PURE__ */ jsxRuntime.jsx(Card4__default.default, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%" }, children: /* @__PURE__ */ jsxRuntime.jsxs(CardContent3__default.default, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "overline", color: "text.secondary", sx: { fontWeight: 700 }, children: "Total Income (Adayam)" }),
+      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h5", sx: { fontWeight: 800, color: "success.main", mt: 0.5 }, children: formatMoney(report.income.totalIncome, currency) }),
+      /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { spacing: 0.5, sx: { mt: 1.5 }, children: [
+        /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", color: "text.secondary", children: "Events & Weddings" }),
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { fontWeight: 700 }, children: formatMoney(report.income.events, currency) })
+        ] }),
+        /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", color: "text.secondary", children: "Cabanas & Rooms (Stay)" }),
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { fontWeight: 700 }, children: formatMoney(report.income.stay, currency) })
+        ] }),
+        /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", color: "text.secondary", children: "Restaurant & Bar (Dine)" }),
+          /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { fontWeight: 700 }, children: formatMoney(report.income.dine, currency) })
+        ] })
+      ] })
+    ] }) }) }),
+    /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, md: 4, children: /* @__PURE__ */ jsxRuntime.jsx(Card4__default.default, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%" }, children: /* @__PURE__ */ jsxRuntime.jsxs(CardContent3__default.default, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "overline", color: "text.secondary", sx: { fontWeight: 700 }, children: "Total Expenses (Viyadam)" }),
+      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h5", sx: { fontWeight: 800, color: "error.main", mt: 0.5 }, children: formatMoney(report.totalExpenses, currency) }),
+      /* @__PURE__ */ jsxRuntime.jsxs(Typography16__default.default, { variant: "body2", color: "text.secondary", sx: { mt: 1.5 }, children: [
+        report.expenses.length,
+        " recorded expense",
+        report.expenses.length === 1 ? "" : "s",
+        " in selected period"
+      ] })
+    ] }) }) }),
+    /* @__PURE__ */ jsxRuntime.jsx(Grid2__default.default, { item: true, xs: 12, md: 4, children: /* @__PURE__ */ jsxRuntime.jsx(Card4__default.default, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%" }, children: /* @__PURE__ */ jsxRuntime.jsxs(CardContent3__default.default, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "overline", color: "text.secondary", sx: { fontWeight: 700 }, children: "Net Profit / Balance" }),
+      /* @__PURE__ */ jsxRuntime.jsx(
+        Typography16__default.default,
+        {
+          variant: "h5",
+          sx: { fontWeight: 800, color: isProfit ? "primary.main" : "error.main", mt: 0.5 },
+          children: formatMoney(report.netProfit, currency)
+        }
+      ),
+      /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", sx: { mt: 1.5 }, children: "Auto-synced from Weddings, Cabanas, Rooms & Dine minus recorded expenses" })
+    ] }) }) })
+  ] });
+};
+var IncomeExpenseTables = ({
+  report,
+  currency,
+  onDeleteExpense
+}) => {
+  const [tab, setTab] = React18.useState("income");
+  return /* @__PURE__ */ jsxRuntime.jsxs(Paper__default.default, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", overflow: "hidden" }, children: [
+    /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { borderBottom: "1px solid", borderColor: "divider", px: 2 }, children: /* @__PURE__ */ jsxRuntime.jsxs(Tabs2__default.default, { value: tab, onChange: (_, val) => setTab(val), children: [
+      /* @__PURE__ */ jsxRuntime.jsx(Tab2__default.default, { label: `Auto-Synced Income (${report.incomeEntries.length})`, value: "income" }),
+      /* @__PURE__ */ jsxRuntime.jsx(Tab2__default.default, { label: `Recorded Expenses (${report.expenses.length})`, value: "expenses" })
+    ] }) }),
+    tab === "income" ? /* @__PURE__ */ jsxRuntime.jsx(TableContainer2__default.default, { sx: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntime.jsxs(Table2__default.default, { size: "small", children: [
+      /* @__PURE__ */ jsxRuntime.jsx(TableHead2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsxs(TableRow2__default.default, { children: [
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "App" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Reference" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Details" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Date" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 700 }, children: "Total" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 700 }, children: "Paid" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 700 }, children: "Balance" })
+      ] }) }),
+      /* @__PURE__ */ jsxRuntime.jsx(TableBody2__default.default, { children: report.incomeEntries.length === 0 ? /* @__PURE__ */ jsxRuntime.jsx(TableRow2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { colSpan: 7, align: "center", sx: { py: 4 }, children: /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", children: "No income entries recorded for this period." }) }) }) : report.incomeEntries.map((row) => /* @__PURE__ */ jsxRuntime.jsxs(TableRow2__default.default, { hover: true, children: [
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(
+          Chip2__default.default,
+          {
+            size: "small",
+            label: row.sourceApp,
+            color: SOURCE_APP_CHIP_COLOR[row.sourceApp],
+            sx: { fontWeight: 600 }
+          }
+        ) }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: row.reference }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: row.title }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: row.date ? row.date.slice(0, 10) : "-" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 600 }, children: formatMoney(row.amount, currency) }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { color: "success.main", fontWeight: 600 }, children: formatMoney(row.paidAmount, currency) }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { color: row.balance > 0 ? "warning.main" : "text.secondary" }, children: formatMoney(row.balance, currency) })
+      ] }, row.id)) })
+    ] }) }) : /* @__PURE__ */ jsxRuntime.jsx(TableContainer2__default.default, { sx: { overflowX: "auto" }, children: /* @__PURE__ */ jsxRuntime.jsxs(Table2__default.default, { size: "small", children: [
+      /* @__PURE__ */ jsxRuntime.jsx(TableHead2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsxs(TableRow2__default.default, { children: [
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Department" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Category" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Description" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Date" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { sx: { fontWeight: 700 }, children: "Method" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 700 }, children: "Amount" }),
+        onDeleteExpense && /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { fontWeight: 700 }, children: "Action" })
+      ] }) }),
+      /* @__PURE__ */ jsxRuntime.jsx(TableBody2__default.default, { children: report.expenses.length === 0 ? /* @__PURE__ */ jsxRuntime.jsx(TableRow2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { colSpan: onDeleteExpense ? 7 : 6, align: "center", sx: { py: 4 }, children: /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", children: "No expenses recorded for this period." }) }) }) : report.expenses.map((exp) => /* @__PURE__ */ jsxRuntime.jsxs(TableRow2__default.default, { hover: true, children: [
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(
+          Chip2__default.default,
+          {
+            size: "small",
+            label: exp.sourceApp,
+            color: SOURCE_APP_CHIP_COLOR[exp.sourceApp],
+            sx: { fontWeight: 600 }
+          }
+        ) }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: exp.category }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: exp.description }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: exp.date ? exp.date.slice(0, 10) : "-" }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { children: exp.paymentMethod }),
+        /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", sx: { color: "error.main", fontWeight: 700 }, children: formatMoney(exp.amount, currency) }),
+        onDeleteExpense && /* @__PURE__ */ jsxRuntime.jsx(TableCell2__default.default, { align: "right", children: /* @__PURE__ */ jsxRuntime.jsx(
+          IconButton9__default.default,
+          {
+            size: "small",
+            color: "error",
+            onClick: () => void onDeleteExpense(exp.id),
+            "aria-label": "Delete expense",
+            children: /* @__PURE__ */ jsxRuntime.jsx(DeleteOutlineIcon__default.default, { fontSize: "small" })
+          }
+        ) })
+      ] }, exp.id)) })
+    ] }) })
+  ] });
+};
+var createInitialForm = (defaultSourceApp) => ({
+  sourceApp: defaultSourceApp,
+  category: EXPENSE_CATEGORIES[0] ?? "Utilities & Electricity",
+  description: "",
+  amount: 0,
+  date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
+  paymentMethod: "CASH",
+  reference: "",
+  notes: ""
+});
+var useExpenseForm = (defaultSourceApp, onAddExpense) => {
+  const [open, setOpen] = React18.useState(false);
+  const [submitting, setSubmitting] = React18.useState(false);
+  const [formError, setFormError] = React18.useState(null);
+  const [form, setForm] = React18.useState(() => createInitialForm(defaultSourceApp));
+  const openDialog = React18.useCallback(() => {
+    setForm(createInitialForm(defaultSourceApp));
+    setFormError(null);
+    setOpen(true);
+  }, [defaultSourceApp]);
+  const closeDialog = React18.useCallback(() => {
+    if (!submitting) {
+      setOpen(false);
+    }
+  }, [submitting]);
+  const updateField = React18.useCallback(
+    (field, value) => {
+      setForm((prev) => ({ ...prev, [field]: value }));
+    },
+    []
+  );
+  const submit = React18.useCallback(async () => {
+    if (!form.description.trim()) {
+      setFormError("Description is required.");
+      return;
+    }
+    if (!Number.isFinite(form.amount) || form.amount <= 0) {
+      setFormError("Amount must be greater than 0.");
+      return;
+    }
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      await onAddExpense({
+        ...form,
+        description: form.description.trim(),
+        amount: Number(form.amount)
+      });
+      setOpen(false);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Failed to save expense.");
+    } finally {
+      setSubmitting(false);
+    }
+  }, [form, onAddExpense]);
+  return {
+    open,
+    submitting,
+    formError,
+    form,
+    openDialog,
+    closeDialog,
+    updateField,
+    submit
+  };
+};
+var IncomeExpenseReportView = ({
+  data,
+  loading = false,
+  error: error2 = null,
+  currency = "LKR",
+  defaultSourceApp = "GENERAL",
+  period,
+  onPeriodChange,
+  onAddExpense,
+  onDeleteExpense,
+  title = "Income & Expense Report (Adayam Viyadam)",
+  subtitle = "Auto-synced revenue from Events, Cabanas, Rooms & Dine alongside recorded property expenses."
+}) => {
+  const expenseForm = useExpenseForm(defaultSourceApp, onAddExpense);
+  return /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { spacing: 3, children: [
+    /* @__PURE__ */ jsxRuntime.jsxs(
+      Box6__default.default,
+      {
+        sx: {
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 2
+        },
+        children: [
+          /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { children: [
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h5", sx: { fontWeight: 800 }, children: title }),
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", color: "text.secondary", children: subtitle })
+          ] }),
+          /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", spacing: 1.5, alignItems: "center", children: [
+            /* @__PURE__ */ jsxRuntime.jsx(
+              TextField7__default.default,
+              {
+                select: true,
+                size: "small",
+                value: period,
+                onChange: (e) => onPeriodChange(e.target.value),
+                sx: { minWidth: 160 },
+                children: PERIOD_OPTIONS.map((opt) => /* @__PURE__ */ jsxRuntime.jsx(MenuItem4__default.default, { value: opt.value, children: opt.label }, opt.value))
+              }
+            ),
+            data && /* @__PURE__ */ jsxRuntime.jsx(
+              Button5__default.default,
+              {
+                variant: "outlined",
+                startIcon: /* @__PURE__ */ jsxRuntime.jsx(DownloadIcon__default.default, {}),
+                onClick: () => exportIncomeExpenseCsv(data, currency),
+                children: "Export CSV"
+              }
+            ),
+            /* @__PURE__ */ jsxRuntime.jsx(
+              Button5__default.default,
+              {
+                variant: "contained",
+                startIcon: /* @__PURE__ */ jsxRuntime.jsx(AddIcon__default.default, {}),
+                onClick: expenseForm.openDialog,
+                children: "Add Expense"
+              }
+            )
+          ] })
+        ]
+      }
+    ),
+    error2 && /* @__PURE__ */ jsxRuntime.jsx(Alert2__default.default, { severity: "error", children: error2 }),
+    loading && !data ? /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { display: "flex", justifyContent: "center", py: 6 }, children: /* @__PURE__ */ jsxRuntime.jsx(CircularProgress__default.default, {}) }) : data ? /* @__PURE__ */ jsxRuntime.jsxs(jsxRuntime.Fragment, { children: [
+      /* @__PURE__ */ jsxRuntime.jsx(IncomeBreakdownCards, { report: data, currency }),
+      /* @__PURE__ */ jsxRuntime.jsx(
+        IncomeExpenseTables,
+        {
+          report: data,
+          currency,
+          onDeleteExpense
+        }
+      )
+    ] }) : null,
+    /* @__PURE__ */ jsxRuntime.jsx(
+      AddExpenseDialog,
+      {
+        open: expenseForm.open,
+        submitting: expenseForm.submitting,
+        formError: expenseForm.formError,
+        form: expenseForm.form,
+        currency,
+        onClose: expenseForm.closeDialog,
+        onChange: expenseForm.updateField,
+        onSubmit: expenseForm.submit
+      }
+    )
+  ] });
+};
 var AnimatedBed = ({
   size: size4 = 48,
   color = "currentColor",
@@ -14582,8 +15102,8 @@ function ThreeOverviewCanvas({
               pointerEvents: "none"
             },
             children: [
-              title && /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "caption", sx: { fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: isDark ? "#94A3B8" : "#64748B", display: "block", fontSize: "0.68rem" }, children: title }),
-              subtitle && /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "body2", sx: { fontWeight: 600, fontSize: "0.8rem", color: isDark ? "#F8FAFC" : "#0F172A" }, children: subtitle })
+              title && /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: isDark ? "#94A3B8" : "#64748B", display: "block", fontSize: "0.68rem" }, children: title }),
+              subtitle && /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "body2", sx: { fontWeight: 600, fontSize: "0.8rem", color: isDark ? "#F8FAFC" : "#0F172A" }, children: subtitle })
             ]
           }
         ),
@@ -14939,7 +15459,7 @@ function IsometricBarOverview({
                 }
               }
             ),
-            /* @__PURE__ */ jsxRuntime.jsxs(Typography4__default.default, { variant: "caption", sx: { fontSize: "0.7rem", fontWeight: 600, color: "text.secondary" }, children: [
+            /* @__PURE__ */ jsxRuntime.jsxs(Typography16__default.default, { variant: "caption", sx: { fontSize: "0.7rem", fontWeight: 600, color: "text.secondary" }, children: [
               d.label,
               ": ",
               /* @__PURE__ */ jsxRuntime.jsx("strong", { children: d.formattedValue || d.value })
@@ -15290,7 +15810,7 @@ function PropertyDigitalTwin({
           },
           children: Object.entries(STATUS_HEX).map(([status, color]) => /* @__PURE__ */ jsxRuntime.jsxs(Box6__default.default, { sx: { display: "flex", alignItems: "center", gap: 0.5 }, children: [
             /* @__PURE__ */ jsxRuntime.jsx(Box6__default.default, { sx: { width: 8, height: 8, borderRadius: "1.5px", bgcolor: color } }),
-            /* @__PURE__ */ jsxRuntime.jsx(Typography4__default.default, { variant: "caption", sx: { fontSize: "0.68rem", fontWeight: 600, color: "text.secondary", textTransform: "capitalize" }, children: status })
+            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "caption", sx: { fontSize: "0.68rem", fontWeight: 600, color: "text.secondary", textTransform: "capitalize" }, children: status })
           ] }, status))
         }
       )
@@ -16260,6 +16780,7 @@ exports.FormTextField = FormTextField;
 exports.GREY = GREY;
 exports.Grid = Grid;
 exports.IconButton = IconButton3;
+exports.IncomeExpenseReportView = IncomeExpenseReportView;
 exports.IsometricBarOverview = IsometricBarOverview;
 exports.KanbanBoard = KanbanBoard;
 exports.LanguageSwitcher = LanguageSwitcher;

@@ -90,6 +90,7 @@ export {
 } from './UserAvatar';
 export { BrandLogo, type BrandLogoProps } from './BrandLogo';
 export * from './AppLauncher';
+export * from './IncomeExpenseReport';
 export * from './animated-icons';
 
 // MotionUI design system & components powered by @namios/motionui-react

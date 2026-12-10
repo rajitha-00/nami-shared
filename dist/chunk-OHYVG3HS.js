@@ -14,7 +14,7 @@ import IconButton8 from '@mui/material/IconButton';
 import { useTranslation } from 'react-i18next';
 import { styled, alpha, useTheme, keyframes } from '@mui/material/styles';
 import Box5 from '@mui/material/Box';
-import Typography4 from '@mui/material/Typography';
+import Typography16 from '@mui/material/Typography';
 import { jsxs, jsx, Fragment } from 'react/jsx-runtime';
 import React17, { useRef, useState, useCallback, useId, createContext, forwardRef as forwardRef$1, useEffect, useContext, useMemo, Fragment as Fragment$1 } from 'react';
 import Button4 from '@mui/material/Button';
@@ -27,23 +27,23 @@ import { motion, AnimatePresence, MotionConfig } from 'framer-motion';
 import ErrorOutlineIcon from '@mui/icons-material/ErrorOutline';
 import RefreshIcon from '@mui/icons-material/Refresh';
 import Checkbox2 from '@mui/material/Checkbox';
-import Table from '@mui/material/Table';
-import TableBody from '@mui/material/TableBody';
-import TableCell from '@mui/material/TableCell';
-import TableContainer from '@mui/material/TableContainer';
-import TableHead from '@mui/material/TableHead';
+import Table2 from '@mui/material/Table';
+import TableBody2 from '@mui/material/TableBody';
+import TableCell2 from '@mui/material/TableCell';
+import TableContainer2 from '@mui/material/TableContainer';
+import TableHead2 from '@mui/material/TableHead';
 import TablePagination from '@mui/material/TablePagination';
-import TableRow from '@mui/material/TableRow';
+import TableRow2 from '@mui/material/TableRow';
 import TableSortLabel from '@mui/material/TableSortLabel';
 import TrendingDownIcon from '@mui/icons-material/TrendingDown';
 import TrendingFlatIcon from '@mui/icons-material/TrendingFlat';
 import TrendingUpIcon from '@mui/icons-material/TrendingUp';
-import Card2 from '@mui/material/Card';
+import Card4 from '@mui/material/Card';
 import ClearIcon from '@mui/icons-material/Clear';
 import SearchIcon from '@mui/icons-material/Search';
 import InputAdornment from '@mui/material/InputAdornment';
-import TextField5 from '@mui/material/TextField';
-import MenuItem from '@mui/material/MenuItem';
+import TextField7 from '@mui/material/TextField';
+import MenuItem4 from '@mui/material/MenuItem';
 import VisibilityIcon from '@mui/icons-material/Visibility';
 import VisibilityOffIcon from '@mui/icons-material/VisibilityOff';
 import FormControlLabel from '@mui/material/FormControlLabel';
@@ -83,10 +83,19 @@ import PublicIcon from '@mui/icons-material/Public';
 import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import PaymentsIcon from '@mui/icons-material/Payments';
 import PeopleIcon from '@mui/icons-material/People';
+import AccountBalanceWalletIcon from '@mui/icons-material/AccountBalanceWallet';
 import { createPortal } from 'react-dom';
 import InputBase from '@mui/material/InputBase';
-import CardContent2 from '@mui/material/CardContent';
+import CardContent3 from '@mui/material/CardContent';
 import CardMedia2 from '@mui/material/CardMedia';
+import AddIcon from '@mui/icons-material/Add';
+import DownloadIcon from '@mui/icons-material/Download';
+import Alert2 from '@mui/material/Alert';
+import Grid2 from '@mui/material/Grid';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import Chip2 from '@mui/material/Chip';
+import Tab2 from '@mui/material/Tab';
+import Tabs2 from '@mui/material/Tabs';
 
 function NamiosMarkSvg({ size = 28, color }) {
   return /* @__PURE__ */ jsx("svg", { width: size, height: size, viewBox: "65.4 0 357 357", role: "img", "aria-label": "Namios Logo", children: /* @__PURE__ */ jsx(
@@ -145,7 +154,7 @@ function NamiosLoader({
             children: [
               /* @__PURE__ */ jsx(NamiosMarkSvg, { size: 26, color: loaderColor }),
               /* @__PURE__ */ jsx(
-                Typography4,
+                Typography16,
                 {
                   variant: "subtitle2",
                   sx: {
@@ -194,7 +203,7 @@ function NamiosLoader({
           }
         ),
         label && /* @__PURE__ */ jsx(
-          Typography4,
+          Typography16,
           {
             variant: "caption",
             color: "text.secondary",
@@ -471,8 +480,8 @@ var EmptyState = ({
           children: [
             /* @__PURE__ */ jsx(IconGlowBadge, { children: icon ?? /* @__PURE__ */ jsx(AnimatedInbox, { size: 42, isAnimated: true }) }),
             /* @__PURE__ */ jsxs(Stack4, { spacing: 0.75, alignItems: "center", sx: { maxWidth: 440, mt: 1, mb: action ? 2.5 : 0 }, children: [
-              /* @__PURE__ */ jsx(Typography4, { variant: "h6", fontWeight: 700, color: "text.primary", letterSpacing: "-0.2px", children: displayTitle }),
-              displayDesc ? /* @__PURE__ */ jsx(Typography4, { variant: "body2", color: "text.secondary", fontWeight: 500, lineHeight: 1.5, children: displayDesc }) : null
+              /* @__PURE__ */ jsx(Typography16, { variant: "h6", fontWeight: 700, color: "text.primary", letterSpacing: "-0.2px", children: displayTitle }),
+              displayDesc ? /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", fontWeight: 500, lineHeight: 1.5, children: displayDesc }) : null
             ] }),
             action ? /* @__PURE__ */ jsx(Box5, { sx: { mt: 1 }, children: action }) : null
           ]
@@ -1816,7 +1825,7 @@ var TableToolbar = styled("div")(({ theme }) => ({
   backgroundColor: theme.palette.background.paper,
   borderBottom: `1px solid ${theme.palette.divider}`
 }));
-var ClickableRow = styled(TableRow, {
+var ClickableRow = styled(TableRow2, {
   shouldForwardProp: (prop) => prop !== "clickable"
 })(({ theme, clickable }) => ({
   transition: "background-color 0.15s ease",
@@ -1893,9 +1902,9 @@ var DataTable = ({
         !isLoading && isError ? /* @__PURE__ */ jsx(Box5, { sx: { p: 3 }, children: /* @__PURE__ */ jsx(ErrorState, { onRetry }) }) : null,
         !isLoading && !isError && rows.length === 0 ? /* @__PURE__ */ jsx(Box5, { sx: { p: 2 }, children: emptyState ?? /* @__PURE__ */ jsx(EmptyState, { titleKey: "common:states.noResults" }) }) : null,
         (isLoading || rows.length > 0) && /* @__PURE__ */ jsxs(Fragment, { children: [
-          /* @__PURE__ */ jsx(TableContainer, { children: /* @__PURE__ */ jsxs(Table, { size: "small", "aria-busy": isLoading, children: [
-            /* @__PURE__ */ jsx(TableHead, { sx: { backgroundColor: "action.hover" }, children: /* @__PURE__ */ jsxs(TableRow, { children: [
-              selectable ? /* @__PURE__ */ jsx(TableCell, { padding: "checkbox", children: /* @__PURE__ */ jsx(
+          /* @__PURE__ */ jsx(TableContainer2, { children: /* @__PURE__ */ jsxs(Table2, { size: "small", "aria-busy": isLoading, children: [
+            /* @__PURE__ */ jsx(TableHead2, { sx: { backgroundColor: "action.hover" }, children: /* @__PURE__ */ jsxs(TableRow2, { children: [
+              selectable ? /* @__PURE__ */ jsx(TableCell2, { padding: "checkbox", children: /* @__PURE__ */ jsx(
                 Checkbox2,
                 {
                   checked: allSelected,
@@ -1905,7 +1914,7 @@ var DataTable = ({
                 }
               ) }) : null,
               columns.map((column) => /* @__PURE__ */ jsx(
-                TableCell,
+                TableCell2,
                 {
                   align: column.align ?? "left",
                   sx: { width: column.width, fontWeight: 700 },
@@ -1924,9 +1933,9 @@ var DataTable = ({
                 },
                 String(column.key)
               )),
-              rowActions ? /* @__PURE__ */ jsx(TableCell, { align: "right", sx: { fontWeight: 700 }, children: t("common:table.actions") }) : null
+              rowActions ? /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 700 }, children: t("common:table.actions") }) : null
             ] }) }),
-            /* @__PURE__ */ jsx(TableBody, { children: isLoading ? Array.from({ length: compact ? 5 : pageSize }, (_, i) => /* @__PURE__ */ jsx(TableRow, { children: /* @__PURE__ */ jsx(TableCell, { colSpan, children: /* @__PURE__ */ jsx(Skeleton, { variant: "text", height: 28 }) }) }, i)) : rows.map((row) => /* @__PURE__ */ jsxs(
+            /* @__PURE__ */ jsx(TableBody2, { children: isLoading ? Array.from({ length: compact ? 5 : pageSize }, (_, i) => /* @__PURE__ */ jsx(TableRow2, { children: /* @__PURE__ */ jsx(TableCell2, { colSpan, children: /* @__PURE__ */ jsx(Skeleton, { variant: "text", height: 28 }) }) }, i)) : rows.map((row) => /* @__PURE__ */ jsxs(
               ClickableRow,
               {
                 clickable: Boolean(onRowClick || getContextMenuItems),
@@ -1937,7 +1946,7 @@ var DataTable = ({
                 } : void 0,
                 onContextMenu: (e) => handleRowContextMenu(e, row),
                 children: [
-                  selectable ? /* @__PURE__ */ jsx(TableCell, { padding: "checkbox", onClick: (e) => {
+                  selectable ? /* @__PURE__ */ jsx(TableCell2, { padding: "checkbox", onClick: (e) => {
                     e.stopPropagation();
                   }, children: /* @__PURE__ */ jsx(
                     Checkbox2,
@@ -1949,8 +1958,8 @@ var DataTable = ({
                       inputProps: { "aria-label": t("common:table.selectRow") }
                     }
                   ) }) : null,
-                  columns.map((column) => /* @__PURE__ */ jsx(TableCell, { align: column.align ?? "left", children: renderCell(row, column) }, String(column.key))),
-                  rowActions ? /* @__PURE__ */ jsx(TableCell, { align: "right", onClick: (e) => {
+                  columns.map((column) => /* @__PURE__ */ jsx(TableCell2, { align: column.align ?? "left", children: renderCell(row, column) }, String(column.key))),
+                  rowActions ? /* @__PURE__ */ jsx(TableCell2, { align: "right", onClick: (e) => {
                     e.stopPropagation();
                   }, children: rowActions(row) }) : null
                 ]
@@ -1996,7 +2005,7 @@ var DataTable = ({
     }
   );
 };
-var StatCardRoot = styled(Card2, {
+var StatCardRoot = styled(Card4, {
   shouldForwardProp: (prop) => prop !== "compactSize" && prop !== "borderless"
 })(({ theme, compactSize, borderless }) => ({
   padding: compactSize ? theme.spacing(1, 1.25) : theme.spacing(1.25, 1.75),
@@ -2071,7 +2080,7 @@ var StatCard = ({
   const { t } = useTranslation();
   const isCompact = size === "small" || size === "mini" || Boolean(compactSize);
   const valueNode = loading ? /* @__PURE__ */ jsx(Skeleton, { variant: "text", width: 80, height: isCompact ? 28 : 40 }) : /* @__PURE__ */ jsx(
-    Typography4,
+    Typography16,
     {
       variant: isCompact ? "h5" : "h4",
       component: "div",
@@ -2084,7 +2093,7 @@ var StatCard = ({
     delta
   ] }) : null;
   const subtitleNode = subtitleKey ? /* @__PURE__ */ jsx(
-    Typography4,
+    Typography16,
     {
       variant: "caption",
       color: "text.secondary",
@@ -2096,7 +2105,7 @@ var StatCard = ({
     return /* @__PURE__ */ jsx(StatCardRoot, { compactSize: isCompact, borderless, children: /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1.5, width: "100%" }, children: [
       /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", flexDirection: "column", minWidth: 0, flex: 1, gap: 0.25 }, children: [
         /* @__PURE__ */ jsx(
-          Typography4,
+          Typography16,
           {
             variant: "caption",
             color: "text.secondary",
@@ -2115,7 +2124,7 @@ var StatCard = ({
           valueNode,
           deltaNode && subtitleNode ? /* @__PURE__ */ jsxs(Box5, { sx: { display: "inline-flex", alignItems: "center", gap: 0.75, flexWrap: "wrap" }, children: [
             deltaNode,
-            /* @__PURE__ */ jsx(Typography4, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
+            /* @__PURE__ */ jsx(Typography16, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
             subtitleNode
           ] }) : deltaNode ?? subtitleNode,
           icon && badge ? badge : null
@@ -2127,7 +2136,7 @@ var StatCard = ({
   return /* @__PURE__ */ jsxs(StatCardRoot, { compactSize: isCompact, borderless, children: [
     /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: 1, width: "100%", mb: 0.25 }, children: [
       /* @__PURE__ */ jsxs(
-        Typography4,
+        Typography16,
         {
           variant: "body2",
           color: "text.secondary",
@@ -2152,7 +2161,7 @@ var StatCard = ({
       valueNode,
       deltaNode && subtitleNode ? /* @__PURE__ */ jsxs(Box5, { sx: { display: "inline-flex", alignItems: "center", gap: 0.75, flexWrap: "wrap" }, children: [
         deltaNode,
-        /* @__PURE__ */ jsx(Typography4, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
+        /* @__PURE__ */ jsx(Typography16, { component: "span", variant: "caption", color: "text.disabled", sx: { fontSize: "0.65rem" }, children: "\u2022" }),
         subtitleNode
       ] }) : deltaNode ?? subtitleNode
     ] })
@@ -2209,7 +2218,7 @@ var SearchField = ({
 }) => {
   const { t } = useTranslation();
   return /* @__PURE__ */ jsx(
-    TextField5,
+    TextField7,
     {
       value,
       onChange: (e) => {
@@ -2248,7 +2257,7 @@ var SelectField = ({
 }) => {
   const { t } = useTranslation();
   return /* @__PURE__ */ jsxs(
-    TextField5,
+    TextField7,
     {
       select: true,
       value,
@@ -2260,8 +2269,8 @@ var SelectField = ({
       disabled,
       sx: { minWidth: fullWidth ? void 0 : minWidth },
       children: [
-        emptyOptionKey ? /* @__PURE__ */ jsx(MenuItem, { value: "", children: t(emptyOptionKey) }) : null,
-        options.map((option) => /* @__PURE__ */ jsxs(MenuItem, { value: option.value, disabled: option.disabled, children: [
+        emptyOptionKey ? /* @__PURE__ */ jsx(MenuItem4, { value: "", children: t(emptyOptionKey) }) : null,
+        options.map((option) => /* @__PURE__ */ jsxs(MenuItem4, { value: option.value, disabled: option.disabled, children: [
           option.icon,
           option.label
         ] }, String(option.value)))
@@ -2274,7 +2283,7 @@ var PasswordField = forwardRef$1(
     const { t } = useTranslation();
     const [visible, setVisible] = useState(false);
     return /* @__PURE__ */ jsx(
-      TextField5,
+      TextField7,
       {
         ...props,
         inputRef: ref ?? props.inputRef,
@@ -2334,7 +2343,7 @@ var FormTextField = ({
           autoComplete,
           disabled
         };
-        return type === "password" ? /* @__PURE__ */ jsx(PasswordField, { ...shared }) : /* @__PURE__ */ jsx(TextField5, { ...shared, type });
+        return type === "password" ? /* @__PURE__ */ jsx(PasswordField, { ...shared }) : /* @__PURE__ */ jsx(TextField7, { ...shared, type });
       }
     }
   );
@@ -2352,7 +2361,7 @@ var FormSelect = ({
       control,
       name,
       render: ({ field, fieldState }) => /* @__PURE__ */ jsx(
-        TextField5,
+        TextField7,
         {
           ...field,
           select: true,
@@ -2361,7 +2370,7 @@ var FormSelect = ({
           helperText: fieldState.error?.message ? t(fieldState.error.message) : void 0,
           fullWidth: true,
           margin: "normal",
-          children: options.map((option) => /* @__PURE__ */ jsx(MenuItem, { value: option.value, disabled: option.disabled, children: option.label }, String(option.value)))
+          children: options.map((option) => /* @__PURE__ */ jsx(MenuItem4, { value: option.value, disabled: option.disabled, children: option.label }, String(option.value)))
         }
       )
     }
@@ -2420,7 +2429,7 @@ var LanguageSwitcher = ({ variant = "text" }) => {
           setAnchorEl(null);
         },
         children: SUPPORTED_LOCALES.map((locale) => /* @__PURE__ */ jsxs(
-          MenuItem,
+          MenuItem4,
           {
             selected: locale.code === current.code,
             onClick: () => {
@@ -2671,11 +2680,11 @@ var TimelineMatrix = ({
     maxWidth: 320
   };
   return /* @__PURE__ */ jsxs("div", { children: [
-    legend ? /* @__PURE__ */ jsx(Typography4, { component: "div", variant: "body2", sx: { display: "flex", justifyContent: "flex-end", mb: 1 }, children: legend }) : null,
+    legend ? /* @__PURE__ */ jsx(Typography16, { component: "div", variant: "body2", sx: { display: "flex", justifyContent: "flex-end", mb: 1 }, children: legend }) : null,
     /* @__PURE__ */ jsx(MatrixRoot, { ref: scrollContainerRef, disableBorder, "data-testid": "timeline-matrix-scroll-container", children: /* @__PURE__ */ jsxs("div", { style: { width: resourceColWidth + days * dayColWidth }, children: [
       /* @__PURE__ */ jsxs(HeaderRow, { children: [
         /* @__PURE__ */ jsx(ResourceCell, { density, style: { width: resourceColWidth, minWidth: resourceColWidth }, children: /* @__PURE__ */ jsx(
-          Typography4,
+          Typography16,
           {
             variant: density === "compact" ? "caption" : "overline",
             color: "text.secondary",
@@ -2695,7 +2704,7 @@ var TimelineMatrix = ({
               style: { width: dayColWidth, minWidth: dayColWidth },
               children: [
                 /* @__PURE__ */ jsx(
-                  Typography4,
+                  Typography16,
                   {
                     variant: "caption",
                     color: "text.secondary",
@@ -2709,7 +2718,7 @@ var TimelineMatrix = ({
                   }
                 ),
                 isToday ? /* @__PURE__ */ jsx(TodayBubble, { density, "aria-label": t("common:timeline.today"), children: dayFormat.format(dateObj) }) : /* @__PURE__ */ jsx(
-                  Typography4,
+                  Typography16,
                   {
                     variant: density === "compact" ? "caption" : "body2",
                     sx: {
@@ -2769,8 +2778,8 @@ var TimelineMatrix = ({
               const offset = differenceInDays(startDate, clampedStart);
               const length = Math.max(1, differenceInDays(clampedStart, clampedEnd));
               const defaultTooltip = /* @__PURE__ */ jsxs(Box5, { sx: { p: 1, minWidth: 140 }, children: [
-                /* @__PURE__ */ jsx(Typography4, { variant: "body2", sx: { fontWeight: 700, fontSize: "0.8125rem" }, noWrap: true, children: span.labelKey ? t(span.labelKey) : span.label }),
-                /* @__PURE__ */ jsxs(Typography4, { variant: "caption", color: "text.secondary", sx: { display: "block", mt: 0.25 }, children: [
+                /* @__PURE__ */ jsx(Typography16, { variant: "body2", sx: { fontWeight: 700, fontSize: "0.8125rem" }, noWrap: true, children: span.labelKey ? t(span.labelKey) : span.label }),
+                /* @__PURE__ */ jsxs(Typography16, { variant: "caption", color: "text.secondary", sx: { display: "block", mt: 0.25 }, children: [
                   span.startDate,
                   " \u2192 ",
                   span.endDate
@@ -2927,7 +2936,7 @@ var AppDrawer = ({
       children: [
         /* @__PURE__ */ jsxs(DrawerHeader, { children: [
           /* @__PURE__ */ jsxs(Stack4, { direction: "row", spacing: 1.5, alignItems: "center", sx: { flexGrow: 1, minWidth: 0 }, children: [
-            /* @__PURE__ */ jsx(Typography4, { variant: "h5", fontWeight: 800, letterSpacing: "-0.3px", noWrap: true, children: title ?? (titleKey ? t(titleKey, titleParams) : null) }),
+            /* @__PURE__ */ jsx(Typography16, { variant: "h5", fontWeight: 800, letterSpacing: "-0.3px", noWrap: true, children: title ?? (titleKey ? t(titleKey, titleParams) : null) }),
             statusChip
           ] }),
           /* @__PURE__ */ jsx(IconButton8, { "aria-label": t("common:actions.close"), onClick: onClose, size: "small", children: /* @__PURE__ */ jsx(CloseIcon4, { fontSize: "small" }) })
@@ -2983,7 +2992,7 @@ var WizardDialog = ({
       children: [
         /* @__PURE__ */ jsxs(DialogTitle, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", pb: 2, pt: 2.5, px: 3 }, children: [
           /* @__PURE__ */ jsxs(Stack4, { direction: "row", alignItems: "center", spacing: 1.5, children: [
-            /* @__PURE__ */ jsx(Typography4, { variant: "h6", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: t(titleKey) }),
+            /* @__PURE__ */ jsx(Typography16, { variant: "h6", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: t(titleKey) }),
             /* @__PURE__ */ jsx(
               Chip,
               {
@@ -3127,7 +3136,7 @@ var DateRangeButton = ({ range }) => {
             preset
           )) }),
           /* @__PURE__ */ jsx(
-            TextField5,
+            TextField7,
             {
               type: "date",
               label: t("common:dateRange.from"),
@@ -3139,7 +3148,7 @@ var DateRangeButton = ({ range }) => {
             }
           ),
           /* @__PURE__ */ jsx(
-            TextField5,
+            TextField7,
             {
               type: "date",
               label: t("common:dateRange.to"),
@@ -3325,10 +3334,10 @@ var PageHeader = ({
             children: t(crumb.labelKey)
           },
           crumb.labelKey
-        ) : /* @__PURE__ */ jsx(Typography4, { variant: "body2", color: "text.primary", children: t(crumb.labelKey) }, crumb.labelKey)
+        ) : /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.primary", children: t(crumb.labelKey) }, crumb.labelKey)
       ) }) : null,
       /* @__PURE__ */ jsx(
-        Typography4,
+        Typography16,
         {
           variant: "h5",
           component: "h1",
@@ -3336,7 +3345,7 @@ var PageHeader = ({
           children: title ?? t(titleKey, titleParams)
         }
       ),
-      subtitleKey ? /* @__PURE__ */ jsx(Typography4, { variant: "body2", color: "text.secondary", sx: { mt: 0.5 }, children: t(subtitleKey, subtitleParams) }) : null
+      subtitleKey ? /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", sx: { mt: 0.5 }, children: t(subtitleKey, subtitleParams) }) : null
     ] }),
     actions ? /* @__PURE__ */ jsx("div", { children: actions }) : null
   ] });
@@ -3530,9 +3539,9 @@ var AuthLayout = ({
       /* @__PURE__ */ jsx(BrandPanelContent, { children: /* @__PURE__ */ jsxs(Stack4, { direction: "row", spacing: 2, alignItems: "center", children: [
         /* @__PURE__ */ jsx(BrandMarkTile, { children: /* @__PURE__ */ jsx(NamiosMarkSvg, { size: 28, color: "#0f172a" }) }),
         /* @__PURE__ */ jsxs("div", { children: [
-          /* @__PURE__ */ jsx(Typography4, { variant: "h5", component: "p", sx: { fontWeight: 800, letterSpacing: "-0.01em" }, children: appName }),
+          /* @__PURE__ */ jsx(Typography16, { variant: "h5", component: "p", sx: { fontWeight: 800, letterSpacing: "-0.01em" }, children: appName }),
           tagline ? /* @__PURE__ */ jsx(
-            Typography4,
+            Typography16,
             {
               variant: "caption",
               sx: {
@@ -3549,7 +3558,7 @@ var AuthLayout = ({
       ] }) }),
       /* @__PURE__ */ jsxs(BrandPanelContent, { children: [
         headline ? /* @__PURE__ */ jsx(
-          Typography4,
+          Typography16,
           {
             variant: "h3",
             component: "h1",
@@ -3563,7 +3572,7 @@ var AuthLayout = ({
           }
         ) : null,
         description ? /* @__PURE__ */ jsx(
-          Typography4,
+          Typography16,
           {
             variant: "body1",
             sx: {
@@ -3581,11 +3590,11 @@ var AuthLayout = ({
           const icon = typeof feature === "object" && feature.icon ? feature.icon : /* @__PURE__ */ jsx(CheckCircleRoundedIcon, { sx: { fontSize: 20, color: "#38bdf8" } });
           return /* @__PURE__ */ jsxs(FeatureItem, { children: [
             icon,
-            /* @__PURE__ */ jsx(Typography4, { variant: "body2", color: "inherit", sx: { fontWeight: 500, fontSize: "0.9rem" }, children: text })
+            /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "inherit", sx: { fontWeight: 500, fontSize: "0.9rem" }, children: text })
           ] }, idx);
         }) }) : null
       ] }),
-      /* @__PURE__ */ jsx(BrandPanelContent, { children: /* @__PURE__ */ jsx(Typography4, { variant: "caption", sx: { opacity: 0.6, fontSize: "0.75rem" }, children: footer || "Hotel operations, thoughtfully connected." }) })
+      /* @__PURE__ */ jsx(BrandPanelContent, { children: /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { opacity: 0.6, fontSize: "0.75rem" }, children: footer || "Hotel operations, thoughtfully connected." }) })
     ] }) : null,
     /* @__PURE__ */ jsxs(AuthFormPanel, { children: [
       /* @__PURE__ */ jsxs(AuthTopBar, { children: [
@@ -3599,8 +3608,8 @@ var AuthLayout = ({
 var AuthFormHeader = ({ title, subtitle, badge }) => {
   return /* @__PURE__ */ jsxs(Stack4, { spacing: 0.75, sx: { mb: 1 }, children: [
     badge ? /* @__PURE__ */ jsx("div", { children: badge }) : null,
-    /* @__PURE__ */ jsx(Typography4, { variant: "h4", component: "h1", sx: { fontWeight: 700, letterSpacing: "-0.02em" }, children: title }),
-    subtitle ? /* @__PURE__ */ jsx(Typography4, { variant: "body2", color: "text.secondary", sx: { fontSize: "0.875rem" }, children: subtitle }) : null
+    /* @__PURE__ */ jsx(Typography16, { variant: "h4", component: "h1", sx: { fontWeight: 700, letterSpacing: "-0.02em" }, children: title }),
+    subtitle ? /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", sx: { fontSize: "0.875rem" }, children: subtitle }) : null
   ] });
 };
 var FALLOFF_CURVES = {
@@ -3927,6 +3936,7 @@ var PRODUCTION_APP_URLS = {
   "dine-os": "https://dine.namios.app",
   "event-os": "https://event.namios.app",
   "inventory-os": "https://inventory.namios.app",
+  "accounts-os": "https://accounts.namios.app",
   "people-hr": "https://people.namios.app",
   "super-admin": "https://admin.namios.app",
   "payments-os": "https://payments.namios.app",
@@ -3939,6 +3949,7 @@ var VERCEL_APP_URLS = {
   "dine-os": "https://hotelos-dine-os.vercel.app",
   "event-os": "https://nami-event.vercel.app",
   "inventory-os": "https://nami-inventory.vercel.app",
+  "accounts-os": "https://nami-accounts.vercel.app",
   "super-admin": "https://hotelos-super-admin.vercel.app",
   "docs": "https://nami-docs.vercel.app"
 };
@@ -4053,6 +4064,28 @@ var DEFAULT_HOTELOS_APPS = [
     isFavorite: true,
     docUrl: "https://docs.namios.app/inventory-os",
     lordIconSrc: "/icons/inventory.gif"
+  },
+  {
+    id: "accounts-os",
+    name: "Nami Accounts",
+    shortName: "Finance & Invoices",
+    tagline: "Centralized Income, Expenses & Invoicing",
+    description: "Unified cross-app P&L ledger, centralized income and expense tracking across all NamiOS apps, and printable invoice creation.",
+    category: "management",
+    status: "OPERATIONAL",
+    port: 5180,
+    url: "http://localhost:5180",
+    devCommand: "cd nami-accounts && pnpm dev",
+    iconBg: "linear-gradient(135deg, #0D9488 0%, #14B8A6 100%)",
+    iconColor: "#0D9488",
+    gradientBorder: "from-teal-500/20 via-emerald-500/20 to-cyan-500/20",
+    icon: /* @__PURE__ */ jsx(AccountBalanceWalletIcon, { sx: { fontSize: 26, color: "#FFFFFF" } }),
+    badge: "Finance",
+    badgeText: "Port 5180",
+    badgeColor: "success",
+    isFavorite: true,
+    docUrl: "https://docs.namios.app/accounts-os",
+    lordIconSrc: "/icons/payments.gif"
   },
   {
     id: "docs",
@@ -4378,7 +4411,7 @@ var AppTile = ({
           }
         ),
         /* @__PURE__ */ jsx(
-          Typography4,
+          Typography16,
           {
             variant: "caption",
             sx: {
@@ -4545,7 +4578,7 @@ var AppFolderModal = ({
                 /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", alignItems: "flex-start", justifyContent: "space-between", mb: 2 }, children: [
                   /* @__PURE__ */ jsxs(Box5, { sx: { pr: 2 }, children: [
                     /* @__PURE__ */ jsx(
-                      Typography4,
+                      Typography16,
                       {
                         variant: "h6",
                         sx: {
@@ -4559,7 +4592,7 @@ var AppFolderModal = ({
                       }
                     ),
                     subtitle && /* @__PURE__ */ jsx(
-                      Typography4,
+                      Typography16,
                       {
                         variant: "caption",
                         sx: { color: "#64748B", fontWeight: 500, display: "block", mt: 0.5, fontSize: "0.8rem" },
@@ -4679,7 +4712,7 @@ var AppFolderModal = ({
                         borderRadius: 2
                       }
                     },
-                    children: filteredApps.length === 0 ? /* @__PURE__ */ jsx(Box5, { sx: { py: 6, textAlign: "center" }, children: /* @__PURE__ */ jsxs(Typography4, { variant: "body2", color: "text.secondary", fontWeight: 600, children: [
+                    children: filteredApps.length === 0 ? /* @__PURE__ */ jsx(Box5, { sx: { py: 6, textAlign: "center" }, children: /* @__PURE__ */ jsxs(Typography16, { variant: "body2", color: "text.secondary", fontWeight: 600, children: [
                       "No apps found matching \u201C",
                       search,
                       "\u201D"
@@ -4723,8 +4756,8 @@ var AppFolderModal = ({
                       justifyContent: "space-between"
                     },
                     children: [
-                      /* @__PURE__ */ jsx(Typography4, { variant: "caption", sx: { color: "#94A3B8", fontWeight: 600 }, children: "NamiOS Suite" }),
-                      /* @__PURE__ */ jsxs(Typography4, { variant: "caption", sx: { color: "#94A3B8", fontSize: "0.7rem" }, children: [
+                      /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { color: "#94A3B8", fontWeight: 600 }, children: "NamiOS Suite" }),
+                      /* @__PURE__ */ jsxs(Typography16, { variant: "caption", sx: { color: "#94A3B8", fontSize: "0.7rem" }, children: [
                         "Press ",
                         /* @__PURE__ */ jsx("kbd", { style: { background: "rgba(0,0,0,0.06)", padding: "2px 4px", borderRadius: 4, fontWeight: 700 }, children: "Esc" }),
                         " to close"
@@ -5042,7 +5075,7 @@ var KanbanBoard = ({
                   }
                 }
               ),
-              /* @__PURE__ */ jsx(Typography4, { variant: "subtitle2", sx: { fontWeight: 700, letterSpacing: "0.05em" }, children: column.title })
+              /* @__PURE__ */ jsx(Typography16, { variant: "subtitle2", sx: { fontWeight: 700, letterSpacing: "0.05em" }, children: column.title })
             ] }),
             /* @__PURE__ */ jsx(
               Chip,
@@ -5110,7 +5143,7 @@ var SplitPaneLayout = ({
     }
   );
 };
-var StyledCard = styled(Card2, {
+var StyledCard = styled(Card4, {
   shouldForwardProp: (prop) => prop !== "activeBorderColor" && prop !== "hasAction"
 })(({ theme, activeBorderColor, hasAction }) => ({
   position: "relative",
@@ -5200,18 +5233,18 @@ var MenuCard = ({
                 justifyContent: "center",
                 bgcolor: "action.hover"
               },
-              children: /* @__PURE__ */ jsx(Typography4, { variant: "body2", color: "text.secondary", sx: { fontWeight: 600 }, children: "No Image" })
+              children: /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", sx: { fontWeight: 600 }, children: "No Image" })
             }
           ),
           actionOverlay && /* @__PURE__ */ jsx(MediaOverlay, { children: actionOverlay })
         ] }),
-        /* @__PURE__ */ jsxs(CardContent2, { sx: { p: 2, flexGrow: 1, display: "flex", flexDirection: "column", gap: 1 }, children: [
+        /* @__PURE__ */ jsxs(CardContent3, { sx: { p: 2, flexGrow: 1, display: "flex", flexDirection: "column", gap: 1 }, children: [
           /* @__PURE__ */ jsxs(Stack4, { direction: "row", justifyContent: "space-between", alignItems: "flex-start", spacing: 1, children: [
-            /* @__PURE__ */ jsx(Typography4, { variant: "subtitle1", sx: { fontWeight: 700, lineHeight: 1.2 }, noWrap: true, children: name }),
-            /* @__PURE__ */ jsx(Typography4, { variant: "subtitle1", color: "primary", sx: { fontWeight: 700 }, children: formattedPrice })
+            /* @__PURE__ */ jsx(Typography16, { variant: "subtitle1", sx: { fontWeight: 700, lineHeight: 1.2 }, noWrap: true, children: name }),
+            /* @__PURE__ */ jsx(Typography16, { variant: "subtitle1", color: "primary", sx: { fontWeight: 700 }, children: formattedPrice })
           ] }),
           description && /* @__PURE__ */ jsx(
-            Typography4,
+            Typography16,
             {
               variant: "body2",
               color: "text.secondary",
@@ -5424,7 +5457,7 @@ function BrandLogo({
         ) : /* @__PURE__ */ jsx(NamiosMarkSvg2, { size: 28 }) }),
         /* @__PURE__ */ jsxs("div", { children: [
           /* @__PURE__ */ jsx(
-            Typography4,
+            Typography16,
             {
               variant: "subtitle1",
               sx: {
@@ -5437,7 +5470,7 @@ function BrandLogo({
             }
           ),
           /* @__PURE__ */ jsx(
-            Typography4,
+            Typography16,
             {
               variant: "caption",
               sx: {
@@ -5457,6 +5490,484 @@ function BrandLogo({
     }
   );
 }
+
+// src/components/IncomeExpenseReport/constants/incomeExpenseConstants.ts
+var EXPENSE_CATEGORIES = [
+  "Utilities & Electricity",
+  "Staff & Payroll",
+  "Kitchen & Ingredients",
+  "Inventory Purchase",
+  "Decor & Event Supplies",
+  "Maintenance & Damages",
+  "Marketing & Commissions",
+  "Transport & Fuel",
+  "Other"
+];
+var SOURCE_APP_OPTIONS = [
+  { value: "GENERAL", label: "General Property" },
+  { value: "EVENT", label: "Event OS (Weddings & Banquets)" },
+  { value: "STAY", label: "Stay OS (Cabanas & Rooms)" },
+  { value: "DINE", label: "Dine OS (Restaurant & Bar)" },
+  { value: "INVENTORY", label: "Inventory OS (Stock & Suppliers)" },
+  { value: "PEOPLE", label: "People HR (Staff & Payroll)" }
+];
+var SOURCE_APP_CHIP_COLOR = {
+  EVENT: "secondary",
+  STAY: "primary",
+  DINE: "warning",
+  INVENTORY: "info",
+  PEOPLE: "success",
+  GENERAL: "default"
+};
+var PAYMENT_METHOD_OPTIONS = [
+  { value: "CASH", label: "Cash" },
+  { value: "CARD", label: "Card" },
+  { value: "BANK_TRANSFER", label: "Bank Transfer" },
+  { value: "OTHER", label: "Other" }
+];
+var PERIOD_OPTIONS = [
+  { value: "7d", label: "Last 7 Days" },
+  { value: "30d", label: "Last 30 Days" },
+  { value: "90d", label: "Last 90 Days" },
+  { value: "ytd", label: "Year to Date" }
+];
+var AddExpenseDialog = ({
+  open,
+  submitting,
+  formError,
+  form,
+  currency,
+  onClose,
+  onChange,
+  onSubmit
+}) => /* @__PURE__ */ jsxs(Dialog, { open, onClose, maxWidth: "sm", fullWidth: true, children: [
+  /* @__PURE__ */ jsx(DialogTitle, { sx: { fontWeight: 700 }, children: "Record Expense (Viyadam)" }),
+  /* @__PURE__ */ jsx(DialogContent, { dividers: true, children: /* @__PURE__ */ jsxs(Stack4, { spacing: 2, sx: { mt: 0.5 }, children: [
+    formError && /* @__PURE__ */ jsx(Alert2, { severity: "error", children: formError }),
+    /* @__PURE__ */ jsxs(Grid2, { container: true, spacing: 2, children: [
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          select: true,
+          label: "Department / App",
+          fullWidth: true,
+          size: "small",
+          value: form.sourceApp,
+          onChange: (e) => onChange("sourceApp", e.target.value),
+          children: SOURCE_APP_OPTIONS.map((opt) => /* @__PURE__ */ jsx(MenuItem4, { value: opt.value, children: opt.label }, opt.value))
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          select: true,
+          label: "Expense Category",
+          fullWidth: true,
+          size: "small",
+          value: form.category,
+          onChange: (e) => onChange("category", e.target.value),
+          children: EXPENSE_CATEGORIES.map((cat) => /* @__PURE__ */ jsx(MenuItem4, { value: cat, children: cat }, cat))
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          label: "Description *",
+          fullWidth: true,
+          size: "small",
+          value: form.description,
+          onChange: (e) => onChange("description", e.target.value),
+          placeholder: "e.g. Generator fuel, Catering ingredients, Staff overtime"
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 4, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          label: `Amount (${currency}) *`,
+          type: "number",
+          fullWidth: true,
+          size: "small",
+          value: form.amount || "",
+          onChange: (e) => onChange("amount", parseFloat(e.target.value) || 0)
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 4, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          label: "Date *",
+          type: "date",
+          fullWidth: true,
+          size: "small",
+          InputLabelProps: { shrink: true },
+          value: form.date,
+          onChange: (e) => onChange("date", e.target.value)
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 4, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          select: true,
+          label: "Payment Method",
+          fullWidth: true,
+          size: "small",
+          value: form.paymentMethod,
+          onChange: (e) => onChange("paymentMethod", e.target.value),
+          children: PAYMENT_METHOD_OPTIONS.map((opt) => /* @__PURE__ */ jsx(MenuItem4, { value: opt.value, children: opt.label }, opt.value))
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          label: "Receipt / Reference #",
+          fullWidth: true,
+          size: "small",
+          value: form.reference || "",
+          onChange: (e) => onChange("reference", e.target.value)
+        }
+      ) }),
+      /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, sm: 6, children: /* @__PURE__ */ jsx(
+        TextField7,
+        {
+          label: "Notes",
+          fullWidth: true,
+          size: "small",
+          value: form.notes || "",
+          onChange: (e) => onChange("notes", e.target.value)
+        }
+      ) })
+    ] })
+  ] }) }),
+  /* @__PURE__ */ jsxs(DialogActions, { sx: { px: 3, py: 2 }, children: [
+    /* @__PURE__ */ jsx(Button4, { onClick: onClose, disabled: submitting, color: "inherit", children: "Cancel" }),
+    /* @__PURE__ */ jsx(Button4, { onClick: () => void onSubmit(), variant: "contained", disabled: submitting, children: submitting ? "Saving..." : "Save Expense" })
+  ] })
+] });
+
+// src/components/IncomeExpenseReport/functions/formatCurrency.ts
+var formatMoney = (amount, currency = "LKR") => {
+  const safeAmount = Number.isFinite(amount) ? amount : 0;
+  return `${currency} ${safeAmount.toLocaleString(void 0, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  })}`;
+};
+var exportIncomeExpenseCsv = (report, currency = "LKR") => {
+  const lines = [
+    ["Type", "Source App", "Reference / Category", "Title / Description", "Date", `Amount (${currency})`].join(",")
+  ];
+  for (const entry of report.incomeEntries) {
+    lines.push(
+      [
+        "INCOME",
+        entry.sourceApp,
+        `"${(entry.reference || "").replace(/"/g, '""')}"`,
+        `"${(entry.title || "").replace(/"/g, '""')}"`,
+        entry.date ? entry.date.slice(0, 10) : "",
+        entry.amount.toFixed(2)
+      ].join(",")
+    );
+  }
+  for (const exp of report.expenses) {
+    lines.push(
+      [
+        "EXPENSE",
+        exp.sourceApp,
+        `"${(exp.category || "").replace(/"/g, '""')}"`,
+        `"${(exp.description || "").replace(/"/g, '""')}"`,
+        exp.date ? exp.date.slice(0, 10) : "",
+        (-Math.abs(exp.amount)).toFixed(2)
+      ].join(",")
+    );
+  }
+  const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `adavam-viyadam-${report.period}-${(/* @__PURE__ */ new Date()).toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  URL.revokeObjectURL(url);
+};
+var IncomeBreakdownCards = ({ report, currency }) => {
+  const isProfit = report.netProfit >= 0;
+  return /* @__PURE__ */ jsxs(Grid2, { container: true, spacing: 2, children: [
+    /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, md: 4, children: /* @__PURE__ */ jsx(Card4, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%" }, children: /* @__PURE__ */ jsxs(CardContent3, { children: [
+      /* @__PURE__ */ jsx(Typography16, { variant: "overline", color: "text.secondary", sx: { fontWeight: 700 }, children: "Total Income (Adayam)" }),
+      /* @__PURE__ */ jsx(Typography16, { variant: "h5", sx: { fontWeight: 800, color: "success.main", mt: 0.5 }, children: formatMoney(report.income.totalIncome, currency) }),
+      /* @__PURE__ */ jsxs(Stack4, { spacing: 0.5, sx: { mt: 1.5 }, children: [
+        /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ jsx(Typography16, { variant: "caption", color: "text.secondary", children: "Events & Weddings" }),
+          /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { fontWeight: 700 }, children: formatMoney(report.income.events, currency) })
+        ] }),
+        /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ jsx(Typography16, { variant: "caption", color: "text.secondary", children: "Cabanas & Rooms (Stay)" }),
+          /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { fontWeight: 700 }, children: formatMoney(report.income.stay, currency) })
+        ] }),
+        /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", justifyContent: "space-between" }, children: [
+          /* @__PURE__ */ jsx(Typography16, { variant: "caption", color: "text.secondary", children: "Restaurant & Bar (Dine)" }),
+          /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { fontWeight: 700 }, children: formatMoney(report.income.dine, currency) })
+        ] })
+      ] })
+    ] }) }) }),
+    /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, md: 4, children: /* @__PURE__ */ jsx(Card4, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%" }, children: /* @__PURE__ */ jsxs(CardContent3, { children: [
+      /* @__PURE__ */ jsx(Typography16, { variant: "overline", color: "text.secondary", sx: { fontWeight: 700 }, children: "Total Expenses (Viyadam)" }),
+      /* @__PURE__ */ jsx(Typography16, { variant: "h5", sx: { fontWeight: 800, color: "error.main", mt: 0.5 }, children: formatMoney(report.totalExpenses, currency) }),
+      /* @__PURE__ */ jsxs(Typography16, { variant: "body2", color: "text.secondary", sx: { mt: 1.5 }, children: [
+        report.expenses.length,
+        " recorded expense",
+        report.expenses.length === 1 ? "" : "s",
+        " in selected period"
+      ] })
+    ] }) }) }),
+    /* @__PURE__ */ jsx(Grid2, { item: true, xs: 12, md: 4, children: /* @__PURE__ */ jsx(Card4, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", height: "100%" }, children: /* @__PURE__ */ jsxs(CardContent3, { children: [
+      /* @__PURE__ */ jsx(Typography16, { variant: "overline", color: "text.secondary", sx: { fontWeight: 700 }, children: "Net Profit / Balance" }),
+      /* @__PURE__ */ jsx(
+        Typography16,
+        {
+          variant: "h5",
+          sx: { fontWeight: 800, color: isProfit ? "primary.main" : "error.main", mt: 0.5 },
+          children: formatMoney(report.netProfit, currency)
+        }
+      ),
+      /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", sx: { mt: 1.5 }, children: "Auto-synced from Weddings, Cabanas, Rooms & Dine minus recorded expenses" })
+    ] }) }) })
+  ] });
+};
+var IncomeExpenseTables = ({
+  report,
+  currency,
+  onDeleteExpense
+}) => {
+  const [tab, setTab] = useState("income");
+  return /* @__PURE__ */ jsxs(Paper, { sx: { borderRadius: 3, border: "1px solid", borderColor: "divider", overflow: "hidden" }, children: [
+    /* @__PURE__ */ jsx(Box5, { sx: { borderBottom: "1px solid", borderColor: "divider", px: 2 }, children: /* @__PURE__ */ jsxs(Tabs2, { value: tab, onChange: (_, val) => setTab(val), children: [
+      /* @__PURE__ */ jsx(Tab2, { label: `Auto-Synced Income (${report.incomeEntries.length})`, value: "income" }),
+      /* @__PURE__ */ jsx(Tab2, { label: `Recorded Expenses (${report.expenses.length})`, value: "expenses" })
+    ] }) }),
+    tab === "income" ? /* @__PURE__ */ jsx(TableContainer2, { sx: { overflowX: "auto" }, children: /* @__PURE__ */ jsxs(Table2, { size: "small", children: [
+      /* @__PURE__ */ jsx(TableHead2, { children: /* @__PURE__ */ jsxs(TableRow2, { children: [
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "App" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Reference" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Details" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Date" }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 700 }, children: "Total" }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 700 }, children: "Paid" }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 700 }, children: "Balance" })
+      ] }) }),
+      /* @__PURE__ */ jsx(TableBody2, { children: report.incomeEntries.length === 0 ? /* @__PURE__ */ jsx(TableRow2, { children: /* @__PURE__ */ jsx(TableCell2, { colSpan: 7, align: "center", sx: { py: 4 }, children: /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", children: "No income entries recorded for this period." }) }) }) : report.incomeEntries.map((row) => /* @__PURE__ */ jsxs(TableRow2, { hover: true, children: [
+        /* @__PURE__ */ jsx(TableCell2, { children: /* @__PURE__ */ jsx(
+          Chip2,
+          {
+            size: "small",
+            label: row.sourceApp,
+            color: SOURCE_APP_CHIP_COLOR[row.sourceApp],
+            sx: { fontWeight: 600 }
+          }
+        ) }),
+        /* @__PURE__ */ jsx(TableCell2, { children: row.reference }),
+        /* @__PURE__ */ jsx(TableCell2, { children: row.title }),
+        /* @__PURE__ */ jsx(TableCell2, { children: row.date ? row.date.slice(0, 10) : "-" }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 600 }, children: formatMoney(row.amount, currency) }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { color: "success.main", fontWeight: 600 }, children: formatMoney(row.paidAmount, currency) }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { color: row.balance > 0 ? "warning.main" : "text.secondary" }, children: formatMoney(row.balance, currency) })
+      ] }, row.id)) })
+    ] }) }) : /* @__PURE__ */ jsx(TableContainer2, { sx: { overflowX: "auto" }, children: /* @__PURE__ */ jsxs(Table2, { size: "small", children: [
+      /* @__PURE__ */ jsx(TableHead2, { children: /* @__PURE__ */ jsxs(TableRow2, { children: [
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Department" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Category" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Description" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Date" }),
+        /* @__PURE__ */ jsx(TableCell2, { sx: { fontWeight: 700 }, children: "Method" }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 700 }, children: "Amount" }),
+        onDeleteExpense && /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { fontWeight: 700 }, children: "Action" })
+      ] }) }),
+      /* @__PURE__ */ jsx(TableBody2, { children: report.expenses.length === 0 ? /* @__PURE__ */ jsx(TableRow2, { children: /* @__PURE__ */ jsx(TableCell2, { colSpan: onDeleteExpense ? 7 : 6, align: "center", sx: { py: 4 }, children: /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", children: "No expenses recorded for this period." }) }) }) : report.expenses.map((exp) => /* @__PURE__ */ jsxs(TableRow2, { hover: true, children: [
+        /* @__PURE__ */ jsx(TableCell2, { children: /* @__PURE__ */ jsx(
+          Chip2,
+          {
+            size: "small",
+            label: exp.sourceApp,
+            color: SOURCE_APP_CHIP_COLOR[exp.sourceApp],
+            sx: { fontWeight: 600 }
+          }
+        ) }),
+        /* @__PURE__ */ jsx(TableCell2, { children: exp.category }),
+        /* @__PURE__ */ jsx(TableCell2, { children: exp.description }),
+        /* @__PURE__ */ jsx(TableCell2, { children: exp.date ? exp.date.slice(0, 10) : "-" }),
+        /* @__PURE__ */ jsx(TableCell2, { children: exp.paymentMethod }),
+        /* @__PURE__ */ jsx(TableCell2, { align: "right", sx: { color: "error.main", fontWeight: 700 }, children: formatMoney(exp.amount, currency) }),
+        onDeleteExpense && /* @__PURE__ */ jsx(TableCell2, { align: "right", children: /* @__PURE__ */ jsx(
+          IconButton8,
+          {
+            size: "small",
+            color: "error",
+            onClick: () => void onDeleteExpense(exp.id),
+            "aria-label": "Delete expense",
+            children: /* @__PURE__ */ jsx(DeleteOutlineIcon, { fontSize: "small" })
+          }
+        ) })
+      ] }, exp.id)) })
+    ] }) })
+  ] });
+};
+var createInitialForm = (defaultSourceApp) => ({
+  sourceApp: defaultSourceApp,
+  category: EXPENSE_CATEGORIES[0] ?? "Utilities & Electricity",
+  description: "",
+  amount: 0,
+  date: (/* @__PURE__ */ new Date()).toISOString().slice(0, 10),
+  paymentMethod: "CASH",
+  reference: "",
+  notes: ""
+});
+var useExpenseForm = (defaultSourceApp, onAddExpense) => {
+  const [open, setOpen] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [formError, setFormError] = useState(null);
+  const [form, setForm] = useState(() => createInitialForm(defaultSourceApp));
+  const openDialog = useCallback(() => {
+    setForm(createInitialForm(defaultSourceApp));
+    setFormError(null);
+    setOpen(true);
+  }, [defaultSourceApp]);
+  const closeDialog = useCallback(() => {
+    if (!submitting) {
+      setOpen(false);
+    }
+  }, [submitting]);
+  const updateField = useCallback(
+    (field, value) => {
+      setForm((prev) => ({ ...prev, [field]: value }));
+    },
+    []
+  );
+  const submit = useCallback(async () => {
+    if (!form.description.trim()) {
+      setFormError("Description is required.");
+      return;
+    }
+    if (!Number.isFinite(form.amount) || form.amount <= 0) {
+      setFormError("Amount must be greater than 0.");
+      return;
+    }
+    setSubmitting(true);
+    setFormError(null);
+    try {
+      await onAddExpense({
+        ...form,
+        description: form.description.trim(),
+        amount: Number(form.amount)
+      });
+      setOpen(false);
+    } catch (err) {
+      setFormError(err instanceof Error ? err.message : "Failed to save expense.");
+    } finally {
+      setSubmitting(false);
+    }
+  }, [form, onAddExpense]);
+  return {
+    open,
+    submitting,
+    formError,
+    form,
+    openDialog,
+    closeDialog,
+    updateField,
+    submit
+  };
+};
+var IncomeExpenseReportView = ({
+  data,
+  loading = false,
+  error = null,
+  currency = "LKR",
+  defaultSourceApp = "GENERAL",
+  period,
+  onPeriodChange,
+  onAddExpense,
+  onDeleteExpense,
+  title = "Income & Expense Report (Adayam Viyadam)",
+  subtitle = "Auto-synced revenue from Events, Cabanas, Rooms & Dine alongside recorded property expenses."
+}) => {
+  const expenseForm = useExpenseForm(defaultSourceApp, onAddExpense);
+  return /* @__PURE__ */ jsxs(Stack4, { spacing: 3, children: [
+    /* @__PURE__ */ jsxs(
+      Box5,
+      {
+        sx: {
+          display: "flex",
+          flexWrap: "wrap",
+          justifyContent: "space-between",
+          alignItems: "center",
+          gap: 2
+        },
+        children: [
+          /* @__PURE__ */ jsxs(Box5, { children: [
+            /* @__PURE__ */ jsx(Typography16, { variant: "h5", sx: { fontWeight: 800 }, children: title }),
+            /* @__PURE__ */ jsx(Typography16, { variant: "body2", color: "text.secondary", children: subtitle })
+          ] }),
+          /* @__PURE__ */ jsxs(Stack4, { direction: "row", spacing: 1.5, alignItems: "center", children: [
+            /* @__PURE__ */ jsx(
+              TextField7,
+              {
+                select: true,
+                size: "small",
+                value: period,
+                onChange: (e) => onPeriodChange(e.target.value),
+                sx: { minWidth: 160 },
+                children: PERIOD_OPTIONS.map((opt) => /* @__PURE__ */ jsx(MenuItem4, { value: opt.value, children: opt.label }, opt.value))
+              }
+            ),
+            data && /* @__PURE__ */ jsx(
+              Button4,
+              {
+                variant: "outlined",
+                startIcon: /* @__PURE__ */ jsx(DownloadIcon, {}),
+                onClick: () => exportIncomeExpenseCsv(data, currency),
+                children: "Export CSV"
+              }
+            ),
+            /* @__PURE__ */ jsx(
+              Button4,
+              {
+                variant: "contained",
+                startIcon: /* @__PURE__ */ jsx(AddIcon, {}),
+                onClick: expenseForm.openDialog,
+                children: "Add Expense"
+              }
+            )
+          ] })
+        ]
+      }
+    ),
+    error && /* @__PURE__ */ jsx(Alert2, { severity: "error", children: error }),
+    loading && !data ? /* @__PURE__ */ jsx(Box5, { sx: { display: "flex", justifyContent: "center", py: 6 }, children: /* @__PURE__ */ jsx(CircularProgress, {}) }) : data ? /* @__PURE__ */ jsxs(Fragment, { children: [
+      /* @__PURE__ */ jsx(IncomeBreakdownCards, { report: data, currency }),
+      /* @__PURE__ */ jsx(
+        IncomeExpenseTables,
+        {
+          report: data,
+          currency,
+          onDeleteExpense
+        }
+      )
+    ] }) : null,
+    /* @__PURE__ */ jsx(
+      AddExpenseDialog,
+      {
+        open: expenseForm.open,
+        submitting: expenseForm.submitting,
+        formError: expenseForm.formError,
+        form: expenseForm.form,
+        currency,
+        onClose: expenseForm.closeDialog,
+        onChange: expenseForm.updateField,
+        onSubmit: expenseForm.submit
+      }
+    )
+  ] });
+};
 var AnimatedBed = ({
   size = 48,
   color = "currentColor",
@@ -6575,8 +7086,8 @@ function ThreeOverviewCanvas({
               pointerEvents: "none"
             },
             children: [
-              title && /* @__PURE__ */ jsx(Typography4, { variant: "caption", sx: { fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: isDark ? "#94A3B8" : "#64748B", display: "block", fontSize: "0.68rem" }, children: title }),
-              subtitle && /* @__PURE__ */ jsx(Typography4, { variant: "body2", sx: { fontWeight: 600, fontSize: "0.8rem", color: isDark ? "#F8FAFC" : "#0F172A" }, children: subtitle })
+              title && /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { fontWeight: 700, letterSpacing: "0.04em", textTransform: "uppercase", color: isDark ? "#94A3B8" : "#64748B", display: "block", fontSize: "0.68rem" }, children: title }),
+              subtitle && /* @__PURE__ */ jsx(Typography16, { variant: "body2", sx: { fontWeight: 600, fontSize: "0.8rem", color: isDark ? "#F8FAFC" : "#0F172A" }, children: subtitle })
             ]
           }
         ),
@@ -6932,7 +7443,7 @@ function IsometricBarOverview({
                 }
               }
             ),
-            /* @__PURE__ */ jsxs(Typography4, { variant: "caption", sx: { fontSize: "0.7rem", fontWeight: 600, color: "text.secondary" }, children: [
+            /* @__PURE__ */ jsxs(Typography16, { variant: "caption", sx: { fontSize: "0.7rem", fontWeight: 600, color: "text.secondary" }, children: [
               d.label,
               ": ",
               /* @__PURE__ */ jsx("strong", { children: d.formattedValue || d.value })
@@ -7283,7 +7794,7 @@ function PropertyDigitalTwin({
           },
           children: Object.entries(STATUS_HEX).map(([status, color]) => /* @__PURE__ */ jsxs(Box5, { sx: { display: "flex", alignItems: "center", gap: 0.5 }, children: [
             /* @__PURE__ */ jsx(Box5, { sx: { width: 8, height: 8, borderRadius: "1.5px", bgcolor: color } }),
-            /* @__PURE__ */ jsx(Typography4, { variant: "caption", sx: { fontSize: "0.68rem", fontWeight: 600, color: "text.secondary", textTransform: "capitalize" }, children: status })
+            /* @__PURE__ */ jsx(Typography16, { variant: "caption", sx: { fontSize: "0.68rem", fontWeight: 600, color: "text.secondary", textTransform: "capitalize" }, children: status })
           ] }, status))
         }
       )
@@ -7291,6 +7802,6 @@ function PropertyDigitalTwin({
   ) });
 }
 
-export { APP_TILE_VARIANTS, Accordion, AccordionDetails, AccordionSummary, AdaptiveThemeProvider, Alert, AlertTitle, AnimatedBed, AnimatedBrush, AnimatedCalendar, AnimatedCreditCard, AnimatedDashboard, AnimatedDoorOpen, AnimatedFolderOpen, AnimatedInbox, AnimatedLayers, AnimatedRadio, AnimatedSearch, AnimatedSettings, AnimatedShieldCheck, AnimatedSparkles, AnimatedTrendingUp, AnimatedUsers, AppDialog, AppDrawer, AppFolderMiniPreview, AppFolderModal, AppLauncher, AppSideNav, AppTile, AppTopBar, AuthFormHeader, AuthFormShell, AuthLayout, Avatar, AvatarGroup, BACKDROP_TRANSITION, Badge, Box3 as Box, BrandLogo, Button2 as Button, CONTAINER_VARIANTS, Card, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress2 as CircularProgress, Container, ContextMenu, CursorGrid, DEFAULT_HOTELOS_APPS, DashboardLayout, DataTable, DateRangeButton, DescriptionList, Dialog2 as Dialog, DialogActions2 as DialogActions, DialogContent2 as DialogContent, DialogTitle2 as DialogTitle, Divider, Drawer, EmptyState, ErrorState, FOLDER_LAYOUT_SPRING, FormDialog, FormSelect, FormSwitch, FormTextField, Grid, IconButton2 as IconButton, IsometricBarOverview, KanbanBoard, LanguageSwitcher, LinearProgress, LoadingOverlay, MenuCard, NamiosLoader, NamiosMarkSvg, OtpInput, PRODUCTION_APP_URLS, PageHeader, PageSkeleton, Paper2 as Paper, PasswordField, PropertyDigitalTwin, Radio, RadioGroup, Rating, SearchField, SectionCard, Select, SelectField, Skeleton, Slider, SplitPaneLayout, Stack2 as Stack, StatCard, StatusChip, StatusFilterChips, Switch, TIMELINE_DIMENSIONS, Tab, Tabs, TextField, ThemeProvider, ThreeOverviewCanvas, TimelineMatrix, Tooltip, Typography3 as Typography, UserAvatar, VERCEL_APP_URLS, WizardDialog, adjustLightness, buildColorRole, clamp, cn, createMuiCompatiblePalette, createTheme, forwardRef, generateId, getAvatarBgColor, getContrastRatio, getContrastText, getRelativeLuminance, hexToRgb, injectThemeTokens, isInteractive, isPwa, isReachableUrl, mapRange, navigateApp, resolveAppUrl, rgbToHex, useMediaQuery, useTheme2 as useTheme, useWebGlSupport };
-//# sourceMappingURL=chunk-F5Z3HX6A.js.map
-//# sourceMappingURL=chunk-F5Z3HX6A.js.map
+export { APP_TILE_VARIANTS, Accordion, AccordionDetails, AccordionSummary, AdaptiveThemeProvider, Alert, AlertTitle, AnimatedBed, AnimatedBrush, AnimatedCalendar, AnimatedCreditCard, AnimatedDashboard, AnimatedDoorOpen, AnimatedFolderOpen, AnimatedInbox, AnimatedLayers, AnimatedRadio, AnimatedSearch, AnimatedSettings, AnimatedShieldCheck, AnimatedSparkles, AnimatedTrendingUp, AnimatedUsers, AppDialog, AppDrawer, AppFolderMiniPreview, AppFolderModal, AppLauncher, AppSideNav, AppTile, AppTopBar, AuthFormHeader, AuthFormShell, AuthLayout, Avatar, AvatarGroup, BACKDROP_TRANSITION, Badge, Box3 as Box, BrandLogo, Button2 as Button, CONTAINER_VARIANTS, Card, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress2 as CircularProgress, Container, ContextMenu, CursorGrid, DEFAULT_HOTELOS_APPS, DashboardLayout, DataTable, DateRangeButton, DescriptionList, Dialog2 as Dialog, DialogActions2 as DialogActions, DialogContent2 as DialogContent, DialogTitle2 as DialogTitle, Divider, Drawer, EmptyState, ErrorState, FOLDER_LAYOUT_SPRING, FormDialog, FormSelect, FormSwitch, FormTextField, Grid, IconButton2 as IconButton, IncomeExpenseReportView, IsometricBarOverview, KanbanBoard, LanguageSwitcher, LinearProgress, LoadingOverlay, MenuCard, NamiosLoader, NamiosMarkSvg, OtpInput, PRODUCTION_APP_URLS, PageHeader, PageSkeleton, Paper2 as Paper, PasswordField, PropertyDigitalTwin, Radio, RadioGroup, Rating, SearchField, SectionCard, Select, SelectField, Skeleton, Slider, SplitPaneLayout, Stack2 as Stack, StatCard, StatusChip, StatusFilterChips, Switch, TIMELINE_DIMENSIONS, Tab, Tabs, TextField, ThemeProvider, ThreeOverviewCanvas, TimelineMatrix, Tooltip, Typography3 as Typography, UserAvatar, VERCEL_APP_URLS, WizardDialog, adjustLightness, buildColorRole, clamp, cn, createMuiCompatiblePalette, createTheme, forwardRef, generateId, getAvatarBgColor, getContrastRatio, getContrastText, getRelativeLuminance, hexToRgb, injectThemeTokens, isInteractive, isPwa, isReachableUrl, mapRange, navigateApp, resolveAppUrl, rgbToHex, useMediaQuery, useTheme2 as useTheme, useWebGlSupport };
+//# sourceMappingURL=chunk-OHYVG3HS.js.map
+//# sourceMappingURL=chunk-OHYVG3HS.js.map
