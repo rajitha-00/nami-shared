@@ -22,7 +22,7 @@ export const PRODUCTION_APP_URLS: Record<string, string> = {
   'payments-os': 'https://payments.namios.app',
   'nami-ai': 'https://ai.namios.app',
   'public-web': 'https://booking.namios.app',
-  'docs': 'https://docs.namios.app',
+  'docs-os': 'https://docs.namios.app',
 };
 
 export const VERCEL_APP_URLS: Record<string, string> = {
@@ -32,7 +32,7 @@ export const VERCEL_APP_URLS: Record<string, string> = {
   'inventory-os': 'https://nami-inventory.vercel.app',
   'accounts-os': 'https://nami-accounts.vercel.app',
   'super-admin': 'https://hotelos-super-admin.vercel.app',
-  'docs': 'https://nami-docs.vercel.app',
+  'docs-os': 'https://nami-docs.vercel.app',
 };
 
 /**
@@ -186,7 +186,7 @@ export const DEFAULT_HOTELOS_APPS: IAppItem[] = [
     lordIconSrc: '/icons/payments.gif',
   },
   {
-    id: 'docs',
+    id: 'docs-os',
     name: 'Nami Docs',
     shortName: 'Docs & Cloud',
     tagline: 'Document Cloud & Developer Manuals',

@@ -47,8 +47,8 @@ export const AppLauncher = ({
 
     // Temporarily hidden modules
     const hiddenAppIds = new Set(['nami-ai', 'public-web']);
-    // Platform utilities and docs are universally accessible
-    const alwaysAllowed = new Set(['payments-os', 'docs']);
+    // Platform utilities are universally accessible
+    const alwaysAllowed = new Set(['payments-os']);
 
     return apps
       .filter((app) => {

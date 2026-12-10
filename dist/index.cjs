@@ -1087,6 +1087,12 @@ function createHotelOsTheme(mode, overrides) {
     overrides ?? {}
   );
 }
+var HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+var readStoredBrandColor = () => {
+  if (typeof window === "undefined") return null;
+  const val = window.localStorage.getItem("hotelos.brand_color");
+  return val && HEX_COLOR_PATTERN.test(val) ? val : null;
+};
 var ThemeModeContext = React18.createContext(null);
 var readInitialMode = () => {
   if (typeof window === "undefined") return "light";
@@ -1096,6 +1102,16 @@ var readInitialMode = () => {
 };
 var ThemeModeProvider = ({ children, overrides }) => {
   const [mode, setModeState] = React18.useState(readInitialMode);
+  const [brandColor, setBrandColor] = React18.useState(readStoredBrandColor);
+  React18.useEffect(() => {
+    const syncBrand = () => setBrandColor(readStoredBrandColor());
+    window.addEventListener("storage", syncBrand);
+    window.addEventListener("hotelos:brand-updated", syncBrand);
+    return () => {
+      window.removeEventListener("storage", syncBrand);
+      window.removeEventListener("hotelos:brand-updated", syncBrand);
+    };
+  }, []);
   React18.useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("data-theme", mode);
@@ -1118,10 +1134,22 @@ var ThemeModeProvider = ({ children, overrides }) => {
     });
   }, []);
   const value = React18.useMemo(() => ({ mode, toggleMode, setMode }), [mode, toggleMode, setMode]);
-  const theme = React18.useMemo(
-    () => createHotelOsTheme(mode, typeof overrides === "function" ? overrides(mode) : overrides),
-    [mode, overrides]
-  );
+  const theme = React18.useMemo(() => {
+    const baseOverrides = typeof overrides === "function" ? overrides(mode) : overrides;
+    const mergedOverrides = brandColor && !baseOverrides?.palette?.primary ? {
+      ...baseOverrides,
+      palette: {
+        ...baseOverrides?.palette,
+        primary: {
+          main: brandColor,
+          dark: styles.darken(brandColor, mode === "light" ? 0.18 : 0.28),
+          light: styles.lighten(brandColor, mode === "light" ? 0.28 : 0.18),
+          contrastText: styles.getContrastRatio(brandColor, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#0B0D12"
+        }
+      }
+    } : baseOverrides;
+    return createHotelOsTheme(mode, mergedOverrides);
+  }, [mode, overrides, brandColor]);
   return /* @__PURE__ */ jsxRuntime.jsx(ThemeModeContext.Provider, { value, children: /* @__PURE__ */ jsxRuntime.jsx(styles.ThemeProvider, { theme, children }) });
 };
 var useThemeMode = () => {
@@ -9087,7 +9115,7 @@ function getRelativeLuminance(r, g, b) {
   });
   return 0.2126 * rl + 0.7152 * gl + 0.0722 * bl;
 }
-function getContrastRatio(lumA, lumB) {
+function getContrastRatio2(lumA, lumB) {
   const lighter = Math.max(lumA, lumB);
   const darker = Math.min(lumA, lumB);
   return (lighter + 0.05) / (darker + 0.05);
@@ -16878,7 +16906,7 @@ exports.formatBytes = formatBytes;
 exports.forwardRef = forwardRef17;
 exports.generateId = generateId2;
 exports.getAvatarBgColor = getAvatarBgColor;
-exports.getContrastRatio = getContrastRatio;
+exports.getContrastRatio = getContrastRatio2;
 exports.getContrastText = getContrastText;
 exports.getRelativeLuminance = getRelativeLuminance;
 exports.groupBy = groupBy;

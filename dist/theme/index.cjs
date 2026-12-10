@@ -505,6 +505,12 @@ function createHotelOsTheme(mode, overrides) {
 // src/constants/storage-keys.ts
 var STORAGE_KEYS = {
   THEME_MODE: "hotelos.themeMode"};
+var HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+var readStoredBrandColor = () => {
+  if (typeof window === "undefined") return null;
+  const val = window.localStorage.getItem("hotelos.brand_color");
+  return val && HEX_COLOR_PATTERN.test(val) ? val : null;
+};
 var ThemeModeContext = react.createContext(null);
 var readInitialMode = () => {
   if (typeof window === "undefined") return "light";
@@ -514,6 +520,16 @@ var readInitialMode = () => {
 };
 var ThemeModeProvider = ({ children, overrides }) => {
   const [mode, setModeState] = react.useState(readInitialMode);
+  const [brandColor, setBrandColor] = react.useState(readStoredBrandColor);
+  react.useEffect(() => {
+    const syncBrand = () => setBrandColor(readStoredBrandColor());
+    window.addEventListener("storage", syncBrand);
+    window.addEventListener("hotelos:brand-updated", syncBrand);
+    return () => {
+      window.removeEventListener("storage", syncBrand);
+      window.removeEventListener("hotelos:brand-updated", syncBrand);
+    };
+  }, []);
   react.useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("data-theme", mode);
@@ -536,10 +552,22 @@ var ThemeModeProvider = ({ children, overrides }) => {
     });
   }, []);
   const value = react.useMemo(() => ({ mode, toggleMode, setMode }), [mode, toggleMode, setMode]);
-  const theme = react.useMemo(
-    () => createHotelOsTheme(mode, typeof overrides === "function" ? overrides(mode) : overrides),
-    [mode, overrides]
-  );
+  const theme = react.useMemo(() => {
+    const baseOverrides = typeof overrides === "function" ? overrides(mode) : overrides;
+    const mergedOverrides = brandColor && !baseOverrides?.palette?.primary ? {
+      ...baseOverrides,
+      palette: {
+        ...baseOverrides?.palette,
+        primary: {
+          main: brandColor,
+          dark: styles.darken(brandColor, mode === "light" ? 0.18 : 0.28),
+          light: styles.lighten(brandColor, mode === "light" ? 0.28 : 0.18),
+          contrastText: styles.getContrastRatio(brandColor, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#0B0D12"
+        }
+      }
+    } : baseOverrides;
+    return createHotelOsTheme(mode, mergedOverrides);
+  }, [mode, overrides, brandColor]);
   return /* @__PURE__ */ jsxRuntime.jsx(ThemeModeContext.Provider, { value, children: /* @__PURE__ */ jsxRuntime.jsx(styles.ThemeProvider, { theme, children }) });
 };
 var useThemeMode = () => {

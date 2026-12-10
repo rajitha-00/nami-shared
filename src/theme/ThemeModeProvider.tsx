@@ -1,8 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { ThemeProvider } from '@mui/material/styles';
+import { ThemeProvider, darken, getContrastRatio, lighten } from '@mui/material/styles';
 import type { ThemeOptions } from '@mui/material/styles';
 import { STORAGE_KEYS } from '../constants/storage-keys';
 import { createHotelOsTheme, type ThemeMode } from './createHotelOsTheme';
+
+const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+
+const readStoredBrandColor = (): string | null => {
+  if (typeof window === 'undefined') return null;
+  const val = window.localStorage.getItem('hotelos.brand_color');
+  return val && HEX_COLOR_PATTERN.test(val) ? val : null;
+};
 
 export interface ThemeModeContextValue {
   mode: ThemeMode;
@@ -36,6 +44,17 @@ export interface ThemeModeProviderProps {
  */
 export const ThemeModeProvider = ({ children, overrides }: ThemeModeProviderProps) => {
   const [mode, setModeState] = useState<ThemeMode>(readInitialMode);
+  const [brandColor, setBrandColor] = useState<string | null>(readStoredBrandColor);
+
+  useEffect(() => {
+    const syncBrand = () => setBrandColor(readStoredBrandColor());
+    window.addEventListener('storage', syncBrand);
+    window.addEventListener('hotelos:brand-updated', syncBrand);
+    return () => {
+      window.removeEventListener('storage', syncBrand);
+      window.removeEventListener('hotelos:brand-updated', syncBrand);
+    };
+  }, []);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
@@ -62,10 +81,25 @@ export const ThemeModeProvider = ({ children, overrides }: ThemeModeProviderProp
   }, []);
 
   const value = useMemo(() => ({ mode, toggleMode, setMode }), [mode, toggleMode, setMode]);
-  const theme = useMemo(
-    () => createHotelOsTheme(mode, typeof overrides === 'function' ? overrides(mode) : overrides),
-    [mode, overrides],
-  );
+  const theme = useMemo(() => {
+    const baseOverrides = typeof overrides === 'function' ? overrides(mode) : overrides;
+    const mergedOverrides: ThemeOptions | undefined =
+      brandColor && !baseOverrides?.palette?.primary
+        ? {
+            ...baseOverrides,
+            palette: {
+              ...baseOverrides?.palette,
+              primary: {
+                main: brandColor,
+                dark: darken(brandColor, mode === 'light' ? 0.18 : 0.28),
+                light: lighten(brandColor, mode === 'light' ? 0.28 : 0.18),
+                contrastText: getContrastRatio(brandColor, '#FFFFFF') >= 4.5 ? '#FFFFFF' : '#0B0D12',
+              },
+            },
+          }
+        : baseOverrides;
+    return createHotelOsTheme(mode, mergedOverrides);
+  }, [mode, overrides, brandColor]);
 
   return (
     <ThemeModeContext.Provider value={value}>

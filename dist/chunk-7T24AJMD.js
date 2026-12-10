@@ -1,6 +1,6 @@
 import { AppleDialogTransition } from './chunk-WIZSQCHM.js';
 import { STORAGE_KEYS } from './chunk-3XYH3GIR.js';
-import { createTheme, ThemeProvider } from '@mui/material/styles';
+import { createTheme, getContrastRatio, lighten, darken, ThemeProvider } from '@mui/material/styles';
 import { createContext, useState, useEffect, useCallback, useMemo, useContext } from 'react';
 import { jsx } from 'react/jsx-runtime';
 
@@ -418,6 +418,12 @@ function createHotelOsTheme(mode, overrides) {
     overrides ?? {}
   );
 }
+var HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
+var readStoredBrandColor = () => {
+  if (typeof window === "undefined") return null;
+  const val = window.localStorage.getItem("hotelos.brand_color");
+  return val && HEX_COLOR_PATTERN.test(val) ? val : null;
+};
 var ThemeModeContext = createContext(null);
 var readInitialMode = () => {
   if (typeof window === "undefined") return "light";
@@ -427,6 +433,16 @@ var readInitialMode = () => {
 };
 var ThemeModeProvider = ({ children, overrides }) => {
   const [mode, setModeState] = useState(readInitialMode);
+  const [brandColor, setBrandColor] = useState(readStoredBrandColor);
+  useEffect(() => {
+    const syncBrand = () => setBrandColor(readStoredBrandColor());
+    window.addEventListener("storage", syncBrand);
+    window.addEventListener("hotelos:brand-updated", syncBrand);
+    return () => {
+      window.removeEventListener("storage", syncBrand);
+      window.removeEventListener("hotelos:brand-updated", syncBrand);
+    };
+  }, []);
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("data-theme", mode);
@@ -449,10 +465,22 @@ var ThemeModeProvider = ({ children, overrides }) => {
     });
   }, []);
   const value = useMemo(() => ({ mode, toggleMode, setMode }), [mode, toggleMode, setMode]);
-  const theme = useMemo(
-    () => createHotelOsTheme(mode, typeof overrides === "function" ? overrides(mode) : overrides),
-    [mode, overrides]
-  );
+  const theme = useMemo(() => {
+    const baseOverrides = typeof overrides === "function" ? overrides(mode) : overrides;
+    const mergedOverrides = brandColor && !baseOverrides?.palette?.primary ? {
+      ...baseOverrides,
+      palette: {
+        ...baseOverrides?.palette,
+        primary: {
+          main: brandColor,
+          dark: darken(brandColor, mode === "light" ? 0.18 : 0.28),
+          light: lighten(brandColor, mode === "light" ? 0.28 : 0.18),
+          contrastText: getContrastRatio(brandColor, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#0B0D12"
+        }
+      }
+    } : baseOverrides;
+    return createHotelOsTheme(mode, mergedOverrides);
+  }, [mode, overrides, brandColor]);
   return /* @__PURE__ */ jsx(ThemeModeContext.Provider, { value, children: /* @__PURE__ */ jsx(ThemeProvider, { theme, children }) });
 };
 var useThemeMode = () => {
@@ -464,5 +492,5 @@ var useThemeMode = () => {
 };
 
 export { BORDERS, BRAND, FONT_FAMILY, GREY, MOTION, OUTLINES, RADII, SEMANTIC, SHADOWS, SPACING_UNIT, ThemeModeProvider, createHotelOsTheme, useThemeMode };
-//# sourceMappingURL=chunk-PLUOB72D.js.map
-//# sourceMappingURL=chunk-PLUOB72D.js.map
+//# sourceMappingURL=chunk-7T24AJMD.js.map
+//# sourceMappingURL=chunk-7T24AJMD.js.map
