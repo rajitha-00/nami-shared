@@ -17,7 +17,7 @@ export const PRODUCTION_APP_URLS: Record<string, string> = {
   'event-os': 'https://events.namios.app',
   'inventory-os': 'https://inventory.namios.app',
   'accounts-os': 'https://accounts.namios.app',
-  'people-hr': 'https://people.namios.app',
+  'people-os': 'https://people.namios.app',
   'super-admin': 'https://admin.namios.app',
   'payments-os': 'https://payments.namios.app',
   'nami-ai': 'https://ai.namios.app',
@@ -209,7 +209,7 @@ export const DEFAULT_HOTELOS_APPS: IAppItem[] = [
     lordIconSrc: '/icons/admin.gif',
   },
   {
-    id: 'people-hr',
+    id: 'people-os',
     name: 'People (HR)',
     shortName: 'Staff & HR',
     tagline: 'Staff Roster, Attendance & Payroll',
@@ -227,7 +227,7 @@ export const DEFAULT_HOTELOS_APPS: IAppItem[] = [
     badgeText: 'Staff & HR',
     badgeColor: 'info',
     isFavorite: true,
-    docUrl: 'https://docs.namios.app/people-hr',
+    docUrl: 'https://docs.namios.app/people-os',
     lordIconSrc: '/icons/people.gif',
   },
   {
