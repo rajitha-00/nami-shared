@@ -151,6 +151,9 @@ var common_default2 = {
     edit: "Edit",
     view: "View",
     create: "Create",
+    add: "Add",
+    activate: "Activate",
+    deactivate: "Deactivate",
     search: "Search",
     filter: "Filter",
     export: "Export",
@@ -180,7 +183,8 @@ var common_default2 = {
     success: {
       saved: "Saved successfully",
       deleted: "Deleted successfully"
-    }
+    },
+    info: "Information"
   },
   table: {
     rowsPerPage: "Rows per page",

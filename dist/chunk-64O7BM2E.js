@@ -1,4 +1,4 @@
-import { Status } from './chunk-FPVWWQJM.js';
+import { Status } from './chunk-FCXHC6BW.js';
 
 // src/constants/regex.ts
 var EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -24,5 +24,5 @@ var SHARED_ROUTES = {
 };
 
 export { EMAIL_REGEX, PASSWORD_REGEX, PHONE_REGEX, SHARED_ROUTES, STATUS_COLORS };
-//# sourceMappingURL=chunk-5GEGRNRL.js.map
-//# sourceMappingURL=chunk-5GEGRNRL.js.map
+//# sourceMappingURL=chunk-64O7BM2E.js.map
+//# sourceMappingURL=chunk-64O7BM2E.js.map

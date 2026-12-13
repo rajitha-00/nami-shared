@@ -225,8 +225,8 @@ var buildComponents = (mode) => ({
         borderRadius: `${RADII.sm}px`,
         fontWeight: 600,
         fontSize: "0.8125rem",
-        padding: "5px 12px",
-        minHeight: 32,
+        padding: "8px 16px",
+        minHeight: 40,
         transition: "all 0.15s cubic-bezier(0.16, 1, 0.3, 1)"
       },
       containedPrimary: {

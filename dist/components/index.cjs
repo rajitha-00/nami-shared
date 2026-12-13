@@ -4493,12 +4493,12 @@ var PRODUCTION_APP_URLS = {
   "event-os": "https://events.namios.app",
   "inventory-os": "https://inventory.namios.app",
   "accounts-os": "https://accounts.namios.app",
-  "people-hr": "https://people.namios.app",
+  "people-os": "https://people.namios.app",
   "super-admin": "https://admin.namios.app",
   "payments-os": "https://payments.namios.app",
   "nami-ai": "https://ai.namios.app",
   "public-web": "https://booking.namios.app",
-  "docs": "https://docs.namios.app"
+  "docs-os": "https://docs.namios.app"
 };
 var VERCEL_APP_URLS = {
   "stay-os": "https://hotelos-stay-os.vercel.app",
@@ -4507,7 +4507,7 @@ var VERCEL_APP_URLS = {
   "inventory-os": "https://nami-inventory.vercel.app",
   "accounts-os": "https://nami-accounts.vercel.app",
   "super-admin": "https://hotelos-super-admin.vercel.app",
-  "docs": "https://nami-docs.vercel.app"
+  "docs-os": "https://nami-docs.vercel.app"
 };
 function resolveAppUrl(app) {
   if (typeof window === "undefined") {
@@ -4644,7 +4644,7 @@ var DEFAULT_HOTELOS_APPS = [
     lordIconSrc: "/icons/payments.gif"
   },
   {
-    id: "docs",
+    id: "docs-os",
     name: "Nami Docs",
     shortName: "Docs & Cloud",
     tagline: "Document Cloud & Developer Manuals",
@@ -4667,7 +4667,7 @@ var DEFAULT_HOTELOS_APPS = [
     lordIconSrc: "/icons/admin.gif"
   },
   {
-    id: "people-hr",
+    id: "people-os",
     name: "People (HR)",
     shortName: "Staff & HR",
     tagline: "Staff Roster, Attendance & Payroll",
@@ -4685,7 +4685,7 @@ var DEFAULT_HOTELOS_APPS = [
     badgeText: "Staff & HR",
     badgeColor: "info",
     isFavorite: true,
-    docUrl: "https://docs.namios.app/people-hr",
+    docUrl: "https://docs.namios.app/people-os",
     lordIconSrc: "/icons/people.gif"
   },
   {
@@ -5467,7 +5467,7 @@ var AppLauncher = ({
       }
     }
     const hiddenAppIds = /* @__PURE__ */ new Set(["nami-ai", "public-web"]);
-    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os", "docs"]);
+    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os"]);
     return apps.filter((app) => {
       if (hiddenAppIds.has(app.id)) {
         return false;

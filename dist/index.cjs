@@ -811,8 +811,8 @@ var buildComponents = (mode) => ({
         borderRadius: `${RADII.sm}px`,
         fontWeight: 600,
         fontSize: "0.8125rem",
-        padding: "5px 12px",
-        minHeight: 32,
+        padding: "8px 16px",
+        minHeight: 40,
         transition: "all 0.15s cubic-bezier(0.16, 1, 0.3, 1)"
       },
       containedPrimary: {
@@ -11989,12 +11989,12 @@ var PRODUCTION_APP_URLS = {
   "event-os": "https://events.namios.app",
   "inventory-os": "https://inventory.namios.app",
   "accounts-os": "https://accounts.namios.app",
-  "people-hr": "https://people.namios.app",
+  "people-os": "https://people.namios.app",
   "super-admin": "https://admin.namios.app",
   "payments-os": "https://payments.namios.app",
   "nami-ai": "https://ai.namios.app",
   "public-web": "https://booking.namios.app",
-  "docs": "https://docs.namios.app"
+  "docs-os": "https://docs.namios.app"
 };
 var VERCEL_APP_URLS = {
   "stay-os": "https://hotelos-stay-os.vercel.app",
@@ -12003,7 +12003,7 @@ var VERCEL_APP_URLS = {
   "inventory-os": "https://nami-inventory.vercel.app",
   "accounts-os": "https://nami-accounts.vercel.app",
   "super-admin": "https://hotelos-super-admin.vercel.app",
-  "docs": "https://nami-docs.vercel.app"
+  "docs-os": "https://nami-docs.vercel.app"
 };
 function resolveAppUrl(app) {
   if (typeof window === "undefined") {
@@ -12140,7 +12140,7 @@ var DEFAULT_HOTELOS_APPS = [
     lordIconSrc: "/icons/payments.gif"
   },
   {
-    id: "docs",
+    id: "docs-os",
     name: "Nami Docs",
     shortName: "Docs & Cloud",
     tagline: "Document Cloud & Developer Manuals",
@@ -12163,7 +12163,7 @@ var DEFAULT_HOTELOS_APPS = [
     lordIconSrc: "/icons/admin.gif"
   },
   {
-    id: "people-hr",
+    id: "people-os",
     name: "People (HR)",
     shortName: "Staff & HR",
     tagline: "Staff Roster, Attendance & Payroll",
@@ -12181,7 +12181,7 @@ var DEFAULT_HOTELOS_APPS = [
     badgeText: "Staff & HR",
     badgeColor: "info",
     isFavorite: true,
-    docUrl: "https://docs.namios.app/people-hr",
+    docUrl: "https://docs.namios.app/people-os",
     lordIconSrc: "/icons/people.gif"
   },
   {
@@ -12923,7 +12923,7 @@ var AppLauncher = ({
       }
     }
     const hiddenAppIds = /* @__PURE__ */ new Set(["nami-ai", "public-web"]);
-    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os", "docs"]);
+    const alwaysAllowed = /* @__PURE__ */ new Set(["payments-os"]);
     return apps.filter((app) => {
       if (hiddenAppIds.has(app.id)) {
         return false;
@@ -15982,6 +15982,9 @@ var common_default2 = {
     edit: "Edit",
     view: "View",
     create: "Create",
+    add: "Add",
+    activate: "Activate",
+    deactivate: "Deactivate",
     search: "Search",
     filter: "Filter",
     export: "Export",
@@ -16011,7 +16014,8 @@ var common_default2 = {
     success: {
       saved: "Saved successfully",
       deleted: "Deleted successfully"
-    }
+    },
+    info: "Information"
   },
   table: {
     rowsPerPage: "Rows per page",
@@ -16730,6 +16734,42 @@ function diffTranslationKeys(reference, candidate) {
   };
 }
 
+// src/auth/permissions.ts
+var APP_KEYS = {
+  ACCOUNTS: "accounts-os",
+  DINE: "dine-os",
+  EVENT: "event-os",
+  INVENTORY: "inventory-os",
+  PEOPLE: "people-os",
+  STAY: "stay-os",
+  SUPER_ADMIN: "super-admin"
+};
+var PERMISSION_ACTIONS = {
+  VIEW: "view",
+  CREATE: "create",
+  EDIT: "edit",
+  DELETE: "delete",
+  EXPORT: "export",
+  APPROVE: "approve"
+};
+var PERMISSION_MODULES = {
+  DASHBOARD: "dashboard",
+  BOOKINGS: "bookings",
+  GUESTS: "guests",
+  ROOMS: "rooms",
+  HOUSEKEEPING: "housekeeping",
+  PAYMENTS: "payments",
+  REPORTS: "reports",
+  SETTINGS: "settings",
+  USERS: "users",
+  INVENTORY: "inventory",
+  MENU: "menu",
+  RESERVATIONS: "reservations",
+  EVENTS: "events"
+};
+var permissionKey = (module, action) => `${module}.${action}`;
+
+exports.APP_KEYS = APP_KEYS;
 exports.APP_TILE_VARIANTS = APP_TILE_VARIANTS;
 exports.Accordion = Accordion;
 exports.AccordionDetails = AccordionDetails;
@@ -16837,6 +16877,8 @@ exports.OUTLINES = OUTLINES;
 exports.OtpInput = OtpInput;
 exports.PAGE_SIZE_OPTIONS = PAGE_SIZE_OPTIONS;
 exports.PASSWORD_REGEX = PASSWORD_REGEX;
+exports.PERMISSION_ACTIONS = PERMISSION_ACTIONS;
+exports.PERMISSION_MODULES = PERMISSION_MODULES;
 exports.PHONE_REGEX = PHONE_REGEX;
 exports.PRODUCTION_APP_URLS = PRODUCTION_APP_URLS;
 exports.PageHeader = PageHeader;
@@ -16922,6 +16964,7 @@ exports.isoDate = isoDate;
 exports.mapRange = mapRange;
 exports.navigateApp = navigateApp;
 exports.omit = omit;
+exports.permissionKey = permissionKey;
 exports.pick = pick;
 exports.resolveAppUrl = resolveAppUrl;
 exports.rgbToHex = rgbToHex;
