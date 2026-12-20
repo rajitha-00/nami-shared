@@ -5431,8 +5431,7 @@ function BrandLogo({
     setImageError(false);
     setSvgFallbackFailed(false);
   }, [logoSrc]);
-  const storedTenantName = typeof window !== "undefined" ? localStorage.getItem("hotelos.tenant_name") || localStorage.getItem("hotelos_tenant_name") : null;
-  const displayName = propertyName || storedTenantName || "Grand Lavender Hotel & Suites";
+  const displayName = propertyName?.trim() || "NamiOS";
   const showCustomLogo = Boolean(logoSrc && !imageError);
   return /* @__PURE__ */ jsxs(
     LogoRoot,
@@ -5486,7 +5485,7 @@ function BrandLogo({
                 opacity: subtitleColor ? 0.85 : 1,
                 whiteSpace: "nowrap"
               },
-              children: "Powered by NamiOS" 
+              children: fallbackSubtitle
             }
           )
         ] })
@@ -7807,5 +7806,5 @@ function PropertyDigitalTwin({
 }
 
 export { APP_TILE_VARIANTS, Accordion, AccordionDetails, AccordionSummary, AdaptiveThemeProvider, Alert, AlertTitle, AnimatedBed, AnimatedBrush, AnimatedCalendar, AnimatedCreditCard, AnimatedDashboard, AnimatedDoorOpen, AnimatedFolderOpen, AnimatedInbox, AnimatedLayers, AnimatedRadio, AnimatedSearch, AnimatedSettings, AnimatedShieldCheck, AnimatedSparkles, AnimatedTrendingUp, AnimatedUsers, AppDialog, AppDrawer, AppFolderMiniPreview, AppFolderModal, AppLauncher, AppSideNav, AppTile, AppTopBar, AuthFormHeader, AuthFormShell, AuthLayout, Avatar, AvatarGroup, BACKDROP_TRANSITION, Badge, Box3 as Box, BrandLogo, Button2 as Button, CONTAINER_VARIANTS, Card, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress2 as CircularProgress, Container, ContextMenu, CursorGrid, DEFAULT_HOTELOS_APPS, DashboardLayout, DataTable, DateRangeButton, DescriptionList, Dialog2 as Dialog, DialogActions2 as DialogActions, DialogContent2 as DialogContent, DialogTitle2 as DialogTitle, Divider, Drawer, EmptyState, ErrorState, FOLDER_LAYOUT_SPRING, FormDialog, FormSelect, FormSwitch, FormTextField, Grid, IconButton2 as IconButton, IncomeExpenseReportView, IsometricBarOverview, KanbanBoard, LanguageSwitcher, LinearProgress, LoadingOverlay, MenuCard, NamiosLoader, NamiosMarkSvg, OtpInput, PRODUCTION_APP_URLS, PageHeader, PageSkeleton, Paper2 as Paper, PasswordField, PropertyDigitalTwin, Radio, RadioGroup, Rating, SearchField, SectionCard, Select, SelectField, Skeleton, Slider, SplitPaneLayout, Stack2 as Stack, StatCard, StatusChip, StatusFilterChips, Switch, TIMELINE_DIMENSIONS, Tab, Tabs, TextField, ThemeProvider, ThreeOverviewCanvas, TimelineMatrix, Tooltip, Typography3 as Typography, UserAvatar, VERCEL_APP_URLS, WizardDialog, adjustLightness, buildColorRole, clamp, cn, createMuiCompatiblePalette, createTheme, forwardRef, generateId, getAvatarBgColor, getContrastRatio, getContrastText, getRelativeLuminance, hexToRgb, injectThemeTokens, isInteractive, isPwa, isReachableUrl, mapRange, navigateApp, resolveAppUrl, rgbToHex, useMediaQuery, useTheme2 as useTheme, useWebGlSupport };
-//# sourceMappingURL=chunk-LTJNKASJ.js.map
-//# sourceMappingURL=chunk-LTJNKASJ.js.map
+//# sourceMappingURL=chunk-QYJQKWDI.js.map
+//# sourceMappingURL=chunk-QYJQKWDI.js.map

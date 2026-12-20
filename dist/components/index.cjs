@@ -6060,8 +6060,7 @@ function BrandLogo({
     setImageError(false);
     setSvgFallbackFailed(false);
   }, [logoSrc]);
-  const storedTenantName = typeof window !== "undefined" ? localStorage.getItem("hotelos.tenant_name") || localStorage.getItem("hotelos_tenant_name") : null;
-  const displayName = propertyName || storedTenantName || "Grand Lavender Hotel & Suites";
+  const displayName = propertyName?.trim() || "NamiOS";
   const showCustomLogo = Boolean(logoSrc && !imageError);
   return /* @__PURE__ */ jsxRuntime.jsxs(
     LogoRoot,
@@ -6115,7 +6114,7 @@ function BrandLogo({
                 opacity: subtitleColor ? 0.85 : 1,
                 whiteSpace: "nowrap"
               },
-              children: "Powered by NamiOS" 
+              children: fallbackSubtitle
             }
           )
         ] })

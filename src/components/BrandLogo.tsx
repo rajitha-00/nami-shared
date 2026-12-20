@@ -77,12 +77,7 @@ export function BrandLogo({
     setSvgFallbackFailed(false);
   }, [logoSrc]);
 
-  // Priority: explicit prop -> localStorage tenant_name -> default Grand Lavender
-  const storedTenantName =
-    typeof window !== 'undefined'
-      ? localStorage.getItem('hotelos.tenant_name') || localStorage.getItem('hotelos_tenant_name')
-      : null;
-  const displayName = propertyName || storedTenantName || 'Grand Lavender Hotel & Suites';
+  const displayName = propertyName?.trim() || 'NamiOS';
 
   // Check if we should render a custom uploaded image or fall back to official Nami mark
   const showCustomLogo = Boolean(logoSrc && !imageError);
@@ -137,7 +132,7 @@ export function BrandLogo({
             whiteSpace: 'nowrap',
           }}
         >
-          {displayName ? 'Powered by NamiOS' : fallbackSubtitle}
+          {fallbackSubtitle}
         </Typography>
       </div>
     </LogoRoot>
