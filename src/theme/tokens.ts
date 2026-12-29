@@ -76,16 +76,15 @@ export const MOTION = {
   overlay: '240ms cubic-bezier(0.16, 1, 0.3, 1)',
 } as const;
 
-/** San Francisco first, with Inter & Noto fallbacks for Sinhala, Tamil, and Chinese. */
+/** Quicksand primary UI font, with Noto fallbacks for Sinhala, Tamil, and Chinese. */
 export const FONT_FAMILY = [
-  '-apple-system',
-  'BlinkMacSystemFont',
-  '"SF Pro Display"',
-  '"SF Pro Text"',
+  '"Quicksand"',
   'Inter',
   '"Noto Sans Sinhala"',
   '"Noto Sans Tamil"',
   '"Noto Sans SC"',
+  '-apple-system',
+  'BlinkMacSystemFont',
   '"Segoe UI"',
   'Roboto',
   'sans-serif',
