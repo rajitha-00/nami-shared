@@ -80,5 +80,5 @@ export declare const MOTION: {
     readonly surface: "200ms cubic-bezier(0.16, 1, 0.3, 1)";
     readonly overlay: "240ms cubic-bezier(0.16, 1, 0.3, 1)";
 };
-/** San Francisco first, with Inter & Noto fallbacks for Sinhala, Tamil, and Chinese. */
+/** Quicksand primary UI font, with Noto fallbacks for Sinhala, Tamil, and Chinese. */
 export declare const FONT_FAMILY: string;

@@ -8,7 +8,7 @@ import ListItemButton from '@mui/material/ListItemButton';
 import ListItemIcon from '@mui/material/ListItemIcon';
 import ListItemText from '@mui/material/ListItemText';
 import Toolbar from '@mui/material/Toolbar';
-import { styled } from '@mui/material/styles';
+import { alpha, styled } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 
 export interface SideNavItem {
@@ -28,22 +28,22 @@ const NavItemButton = styled(ListItemButton)(({ theme }) => ({
   paddingBottom: 8,
   transition: 'all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)',
   '&.Mui-selected': {
-    backgroundColor: theme.palette.mode === 'light'
-      ? 'rgba(0, 122, 255, 0.10)'
-      : 'rgba(10, 132, 255, 0.18)',
-    color: theme.palette.mode === 'light' ? '#0A2540' : '#E8F0FE',
+    backgroundColor: alpha(
+      theme.palette.primary.main,
+      theme.palette.mode === 'light' ? 0.1 : 0.18,
+    ),
+    color: theme.palette.mode === 'light' ? theme.palette.primary.dark : theme.palette.primary.light,
     fontWeight: 700,
-    boxShadow: theme.palette.mode === 'light'
-      ? '0 2px 8px rgba(0, 122, 255, 0.12), inset 0 0 0 1px rgba(0, 122, 255, 0.15)'
-      : '0 2px 8px rgba(10, 132, 255, 0.20)',
+    boxShadow: `0 2px 8px ${alpha(theme.palette.primary.main, 0.15)}, inset 0 0 0 1px ${alpha(theme.palette.primary.main, 0.18)}`,
     '& .MuiListItemIcon-root': {
-      color: theme.palette.mode === 'light' ? '#005EC4' : '#90CAFF',
+      color: theme.palette.mode === 'light' ? theme.palette.primary.main : theme.palette.primary.light,
     },
     '& .MuiTypography-root': { fontWeight: 700 },
     '&:hover': {
-      backgroundColor: theme.palette.mode === 'light'
-        ? 'rgba(0, 122, 255, 0.15)'
-        : 'rgba(10, 132, 255, 0.25)',
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        theme.palette.mode === 'light' ? 0.15 : 0.25,
+      ),
     },
   },
 }));

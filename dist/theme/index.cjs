@@ -95,14 +95,13 @@ var MOTION = {
   overlay: "240ms cubic-bezier(0.16, 1, 0.3, 1)"
 };
 var FONT_FAMILY = [
-  "-apple-system",
-  "BlinkMacSystemFont",
-  '"SF Pro Display"',
-  '"SF Pro Text"',
+  '"Quicksand"',
   "Inter",
   '"Noto Sans Sinhala"',
   '"Noto Sans Tamil"',
   '"Noto Sans SC"',
+  "-apple-system",
+  "BlinkMacSystemFont",
   '"Segoe UI"',
   "Roboto",
   "sans-serif"
@@ -229,29 +228,30 @@ var buildComponents = (mode) => ({
         minHeight: 40,
         transition: "all 0.15s cubic-bezier(0.16, 1, 0.3, 1)"
       },
-      containedPrimary: {
-        backgroundColor: BRAND.primary,
-        color: "#FFFFFF",
+      containedPrimary: ({ theme }) => ({
+        backgroundColor: theme.palette.primary.main,
+        color: theme.palette.primary.contrastText || "#FFFFFF",
         boxShadow: "none",
         "&:hover": {
-          backgroundColor: BRAND.primaryDark,
+          backgroundColor: theme.palette.primary.dark,
           boxShadow: "none"
         }
-      },
-      outlinedPrimary: {
+      }),
+      outlinedPrimary: ({ theme }) => ({
         borderRadius: `${RADII.sm}px`,
         borderWidth: "0.5px",
-        borderColor: mode === "light" ? "rgba(0, 122, 255, 0.35)" : BRAND.primaryLight,
+        borderColor: styles.alpha(theme.palette.primary.main, mode === "light" ? 0.35 : 0.6),
         fontWeight: 600,
         "&:hover": {
-          borderWidth: "0.5px"
+          borderWidth: "0.5px",
+          borderColor: theme.palette.primary.main
         }
-      }
+      })
     }
   },
   MuiListItemButton: {
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         borderRadius: `${RADII.sm}px`,
         margin: "2px 4px",
         paddingTop: 6,
@@ -260,24 +260,24 @@ var buildComponents = (mode) => ({
         paddingRight: 10,
         transition: "all 0.15s cubic-bezier(0.16, 1, 0.3, 1)",
         "&.Mui-selected": {
-          backgroundColor: mode === "light" ? "rgba(0, 122, 255, 0.10)" : "rgba(0, 122, 255, 0.18)",
-          color: mode === "light" ? BRAND.primaryDark : "#38BDF8",
+          backgroundColor: styles.alpha(theme.palette.primary.main, mode === "light" ? 0.1 : 0.18),
+          color: mode === "light" ? theme.palette.primary.dark : theme.palette.primary.light,
           fontWeight: 600,
           boxShadow: "none",
           "& .MuiListItemIcon-root": {
-            color: mode === "light" ? BRAND.primaryDark : "#38BDF8"
+            color: mode === "light" ? theme.palette.primary.dark : theme.palette.primary.light
           },
           "&:hover": {
-            backgroundColor: mode === "light" ? "rgba(0, 122, 255, 0.16)" : "rgba(0, 122, 255, 0.24)"
+            backgroundColor: styles.alpha(theme.palette.primary.main, mode === "light" ? 0.16 : 0.24)
           }
         }
-      }
+      })
     }
   },
   MuiTextField: {
     defaultProps: { size: "small", variant: "outlined" },
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         "& .MuiOutlinedInput-root": {
           borderRadius: `${RADII.sm}px`,
           backgroundColor: mode === "light" ? "#FFFFFF" : GREY[800],
@@ -294,12 +294,12 @@ var buildComponents = (mode) => ({
           "&.Mui-focused": {
             boxShadow: mode === "light" ? "0 0 0 2px rgba(15, 23, 42, 0.08)" : "0 0 0 2px rgba(255, 255, 255, 0.12)",
             "& fieldset": {
-              borderColor: BRAND.primary,
+              borderColor: theme.palette.primary.main,
               borderWidth: "1px"
             }
           }
         }
-      }
+      })
     }
   },
   MuiSelect: {
@@ -325,18 +325,18 @@ var buildComponents = (mode) => ({
   },
   MuiMenuItem: {
     styleOverrides: {
-      root: {
+      root: ({ theme }) => ({
         borderRadius: `${RADII.xs}px`,
         margin: "1px 4px",
         padding: "5px 10px",
         fontSize: "0.8125rem",
         fontWeight: 500,
         "&.Mui-selected": {
-          backgroundColor: mode === "light" ? "rgba(0, 122, 255, 0.10)" : "rgba(0, 122, 255, 0.20)",
-          color: BRAND.primary,
+          backgroundColor: styles.alpha(theme.palette.primary.main, mode === "light" ? 0.1 : 0.2),
+          color: mode === "light" ? theme.palette.primary.main : theme.palette.primary.light,
           fontWeight: 600
         }
-      }
+      })
     }
   },
   MuiCard: {

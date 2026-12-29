@@ -3183,16 +3183,22 @@ var NavItemButton = styled(ListItemButton)(({ theme }) => ({
   paddingBottom: 8,
   transition: "all 0.15s cubic-bezier(0.34, 1.56, 0.64, 1)",
   "&.Mui-selected": {
-    backgroundColor: theme.palette.mode === "light" ? "rgba(0, 122, 255, 0.10)" : "rgba(10, 132, 255, 0.18)",
-    color: theme.palette.mode === "light" ? "#0A2540" : "#E8F0FE",
+    backgroundColor: alpha(
+      theme.palette.primary.main,
+      theme.palette.mode === "light" ? 0.1 : 0.18
+    ),
+    color: theme.palette.mode === "light" ? theme.palette.primary.dark : theme.palette.primary.light,
     fontWeight: 700,
-    boxShadow: theme.palette.mode === "light" ? "0 2px 8px rgba(0, 122, 255, 0.12), inset 0 0 0 1px rgba(0, 122, 255, 0.15)" : "0 2px 8px rgba(10, 132, 255, 0.20)",
+    boxShadow: `0 2px 8px ${alpha(theme.palette.primary.main, 0.15)}, inset 0 0 0 1px ${alpha(theme.palette.primary.main, 0.18)}`,
     "& .MuiListItemIcon-root": {
-      color: theme.palette.mode === "light" ? "#005EC4" : "#90CAFF"
+      color: theme.palette.mode === "light" ? theme.palette.primary.main : theme.palette.primary.light
     },
     "& .MuiTypography-root": { fontWeight: 700 },
     "&:hover": {
-      backgroundColor: theme.palette.mode === "light" ? "rgba(0, 122, 255, 0.15)" : "rgba(10, 132, 255, 0.25)"
+      backgroundColor: alpha(
+        theme.palette.primary.main,
+        theme.palette.mode === "light" ? 0.15 : 0.25
+      )
     }
   }
 }));
@@ -7806,5 +7812,5 @@ function PropertyDigitalTwin({
 }
 
 export { APP_TILE_VARIANTS, Accordion, AccordionDetails, AccordionSummary, AdaptiveThemeProvider, Alert, AlertTitle, AnimatedBed, AnimatedBrush, AnimatedCalendar, AnimatedCreditCard, AnimatedDashboard, AnimatedDoorOpen, AnimatedFolderOpen, AnimatedInbox, AnimatedLayers, AnimatedRadio, AnimatedSearch, AnimatedSettings, AnimatedShieldCheck, AnimatedSparkles, AnimatedTrendingUp, AnimatedUsers, AppDialog, AppDrawer, AppFolderMiniPreview, AppFolderModal, AppLauncher, AppSideNav, AppTile, AppTopBar, AuthFormHeader, AuthFormShell, AuthLayout, Avatar, AvatarGroup, BACKDROP_TRANSITION, Badge, Box3 as Box, BrandLogo, Button2 as Button, CONTAINER_VARIANTS, Card, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress2 as CircularProgress, Container, ContextMenu, CursorGrid, DEFAULT_HOTELOS_APPS, DashboardLayout, DataTable, DateRangeButton, DescriptionList, Dialog2 as Dialog, DialogActions2 as DialogActions, DialogContent2 as DialogContent, DialogTitle2 as DialogTitle, Divider, Drawer, EmptyState, ErrorState, FOLDER_LAYOUT_SPRING, FormDialog, FormSelect, FormSwitch, FormTextField, Grid, IconButton2 as IconButton, IncomeExpenseReportView, IsometricBarOverview, KanbanBoard, LanguageSwitcher, LinearProgress, LoadingOverlay, MenuCard, NamiosLoader, NamiosMarkSvg, OtpInput, PRODUCTION_APP_URLS, PageHeader, PageSkeleton, Paper2 as Paper, PasswordField, PropertyDigitalTwin, Radio, RadioGroup, Rating, SearchField, SectionCard, Select, SelectField, Skeleton, Slider, SplitPaneLayout, Stack2 as Stack, StatCard, StatusChip, StatusFilterChips, Switch, TIMELINE_DIMENSIONS, Tab, Tabs, TextField, ThemeProvider, ThreeOverviewCanvas, TimelineMatrix, Tooltip, Typography3 as Typography, UserAvatar, VERCEL_APP_URLS, WizardDialog, adjustLightness, buildColorRole, clamp, cn, createMuiCompatiblePalette, createTheme, forwardRef, generateId, getAvatarBgColor, getContrastRatio, getContrastText, getRelativeLuminance, hexToRgb, injectThemeTokens, isInteractive, isPwa, isReachableUrl, mapRange, navigateApp, resolveAppUrl, rgbToHex, useMediaQuery, useTheme2 as useTheme, useWebGlSupport };
-//# sourceMappingURL=chunk-QYJQKWDI.js.map
-//# sourceMappingURL=chunk-QYJQKWDI.js.map
+//# sourceMappingURL=chunk-4SCBREFC.js.map
+//# sourceMappingURL=chunk-4SCBREFC.js.map
