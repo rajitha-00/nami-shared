@@ -195,12 +195,66 @@ const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
           backdropFilter: 'blur(4px)',
           WebkitBackdropFilter: 'blur(4px)',
         },
+        'html[data-keyboard-open="true"] & .MuiDialog-container, html[data-compact-height="true"] & .MuiDialog-container': {
+          alignItems: 'flex-start',
+          paddingTop: 'max(4px, var(--app-vvk-offset-top, 0px))',
+          overflowY: 'auto',
+        },
+        '@media (max-height: 540px)': {
+          '& .MuiDialog-container': {
+            alignItems: 'flex-start',
+            paddingTop: 'max(4px, var(--app-vvk-offset-top, 0px))',
+            overflowY: 'auto',
+          },
+          '& .MuiDialog-paper': {
+            margin: '6px 12px',
+            maxHeight: 'calc(var(--app-vh, 100dvh) - 12px)',
+            display: 'flex',
+            flexDirection: 'column',
+            '& > form': {
+              display: 'flex',
+              flexDirection: 'column',
+              flex: '1 1 auto',
+              minHeight: 0,
+              maxHeight: '100%',
+              overflow: 'hidden',
+            },
+          },
+        },
       },
       paper: {
         borderRadius: `${RADII.xl}px`,
         boxShadow: SHADOWS.overlay,
         border: `0.5px solid ${mode === 'light' ? 'rgba(15, 23, 42, 0.12)' : 'rgba(255, 255, 255, 0.12)'}`,
         overflow: 'hidden',
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          margin: '6px 12px',
+          maxHeight: 'calc(var(--app-vh, 100dvh) - 12px)',
+          display: 'flex',
+          flexDirection: 'column',
+        },
+        'html[data-keyboard-open="true"] & > form, html[data-compact-height="true"] & > form': {
+          display: 'flex',
+          flexDirection: 'column',
+          flex: '1 1 auto',
+          minHeight: 0,
+          maxHeight: '100%',
+          overflow: 'hidden',
+        },
+        '@media (max-height: 540px)': {
+          margin: '6px 12px',
+          maxHeight: 'calc(var(--app-vh, 100dvh) - 12px)',
+          display: 'flex',
+          flexDirection: 'column',
+          '& > form': {
+            display: 'flex',
+            flexDirection: 'column',
+            flex: '1 1 auto',
+            minHeight: 0,
+            maxHeight: '100%',
+            overflow: 'hidden',
+          },
+        },
       },
     },
   },
@@ -211,6 +265,14 @@ const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
         fontSize: '0.95rem',
         fontWeight: 700,
         borderBottom: `0.5px solid ${mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'}`,
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          padding: '8px 14px',
+          flexShrink: 0,
+        },
+        '@media (max-height: 540px)': {
+          padding: '8px 14px',
+          flexShrink: 0,
+        },
       },
     },
   },
@@ -218,6 +280,19 @@ const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
     styleOverrides: {
       root: {
         padding: '14px 16px',
+        overflowY: 'auto',
+        WebkitOverflowScrolling: 'touch',
+        overscrollBehavior: 'contain',
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          padding: '10px 14px',
+          flex: '1 1 auto',
+          minHeight: 0,
+        },
+        '@media (max-height: 540px)': {
+          padding: '10px 14px',
+          flex: '1 1 auto',
+          minHeight: 0,
+        },
       },
     },
   },
@@ -227,6 +302,35 @@ const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
         padding: '10px 16px',
         borderTop: `0.5px solid ${mode === 'light' ? 'rgba(0, 0, 0, 0.06)' : 'rgba(255, 255, 255, 0.06)'}`,
         gap: 6,
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          padding: '6px 14px',
+          flexShrink: 0,
+        },
+        '@media (max-height: 540px)': {
+          padding: '6px 14px',
+          flexShrink: 0,
+        },
+      },
+    },
+  },
+  MuiPopover: {
+    styleOverrides: {
+      paper: {
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          maxHeight: 'calc(var(--app-vh, 100dvh) - 16px)',
+        },
+        '@media (max-height: 540px)': {
+          maxHeight: 'calc(var(--app-vh, 100dvh) - 16px)',
+        },
+      },
+    },
+  },
+  MuiDrawer: {
+    styleOverrides: {
+      paper: {
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          maxHeight: 'var(--app-vh, 100dvh)',
+        },
       },
     },
   },

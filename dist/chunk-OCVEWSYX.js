@@ -287,13 +287,67 @@ var buildComponents = (mode) => ({
           backgroundColor: mode === "light" ? "rgba(0, 0, 0, 0.40)" : "rgba(0, 0, 0, 0.65)",
           backdropFilter: "blur(4px)",
           WebkitBackdropFilter: "blur(4px)"
+        },
+        'html[data-keyboard-open="true"] & .MuiDialog-container, html[data-compact-height="true"] & .MuiDialog-container': {
+          alignItems: "flex-start",
+          paddingTop: "max(4px, var(--app-vvk-offset-top, 0px))",
+          overflowY: "auto"
+        },
+        "@media (max-height: 540px)": {
+          "& .MuiDialog-container": {
+            alignItems: "flex-start",
+            paddingTop: "max(4px, var(--app-vvk-offset-top, 0px))",
+            overflowY: "auto"
+          },
+          "& .MuiDialog-paper": {
+            margin: "6px 12px",
+            maxHeight: "calc(var(--app-vh, 100dvh) - 12px)",
+            display: "flex",
+            flexDirection: "column",
+            "& > form": {
+              display: "flex",
+              flexDirection: "column",
+              flex: "1 1 auto",
+              minHeight: 0,
+              maxHeight: "100%",
+              overflow: "hidden"
+            }
+          }
         }
       },
       paper: {
         borderRadius: `${RADII.xl}px`,
         boxShadow: SHADOWS.overlay,
         border: `0.5px solid ${mode === "light" ? "rgba(15, 23, 42, 0.12)" : "rgba(255, 255, 255, 0.12)"}`,
-        overflow: "hidden"
+        overflow: "hidden",
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          margin: "6px 12px",
+          maxHeight: "calc(var(--app-vh, 100dvh) - 12px)",
+          display: "flex",
+          flexDirection: "column"
+        },
+        'html[data-keyboard-open="true"] & > form, html[data-compact-height="true"] & > form': {
+          display: "flex",
+          flexDirection: "column",
+          flex: "1 1 auto",
+          minHeight: 0,
+          maxHeight: "100%",
+          overflow: "hidden"
+        },
+        "@media (max-height: 540px)": {
+          margin: "6px 12px",
+          maxHeight: "calc(var(--app-vh, 100dvh) - 12px)",
+          display: "flex",
+          flexDirection: "column",
+          "& > form": {
+            display: "flex",
+            flexDirection: "column",
+            flex: "1 1 auto",
+            minHeight: 0,
+            maxHeight: "100%",
+            overflow: "hidden"
+          }
+        }
       }
     }
   },
@@ -303,14 +357,35 @@ var buildComponents = (mode) => ({
         padding: "12px 16px",
         fontSize: "0.95rem",
         fontWeight: 700,
-        borderBottom: `0.5px solid ${mode === "light" ? "rgba(0, 0, 0, 0.06)" : "rgba(255, 255, 255, 0.06)"}`
+        borderBottom: `0.5px solid ${mode === "light" ? "rgba(0, 0, 0, 0.06)" : "rgba(255, 255, 255, 0.06)"}`,
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          padding: "8px 14px",
+          flexShrink: 0
+        },
+        "@media (max-height: 540px)": {
+          padding: "8px 14px",
+          flexShrink: 0
+        }
       }
     }
   },
   MuiDialogContent: {
     styleOverrides: {
       root: {
-        padding: "14px 16px"
+        padding: "14px 16px",
+        overflowY: "auto",
+        WebkitOverflowScrolling: "touch",
+        overscrollBehavior: "contain",
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          padding: "10px 14px",
+          flex: "1 1 auto",
+          minHeight: 0
+        },
+        "@media (max-height: 540px)": {
+          padding: "10px 14px",
+          flex: "1 1 auto",
+          minHeight: 0
+        }
       }
     }
   },
@@ -319,7 +394,36 @@ var buildComponents = (mode) => ({
       root: {
         padding: "10px 16px",
         borderTop: `0.5px solid ${mode === "light" ? "rgba(0, 0, 0, 0.06)" : "rgba(255, 255, 255, 0.06)"}`,
-        gap: 6
+        gap: 6,
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          padding: "6px 14px",
+          flexShrink: 0
+        },
+        "@media (max-height: 540px)": {
+          padding: "6px 14px",
+          flexShrink: 0
+        }
+      }
+    }
+  },
+  MuiPopover: {
+    styleOverrides: {
+      paper: {
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          maxHeight: "calc(var(--app-vh, 100dvh) - 16px)"
+        },
+        "@media (max-height: 540px)": {
+          maxHeight: "calc(var(--app-vh, 100dvh) - 16px)"
+        }
+      }
+    }
+  },
+  MuiDrawer: {
+    styleOverrides: {
+      paper: {
+        'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
+          maxHeight: "var(--app-vh, 100dvh)"
+        }
       }
     }
   },
@@ -418,6 +522,166 @@ function createHotelOsTheme(mode, overrides) {
     overrides ?? {}
   );
 }
+
+// src/theme/viewportKeyboard.ts
+var NON_TEXT_INPUT_TYPES = /* @__PURE__ */ new Set([
+  "button",
+  "checkbox",
+  "color",
+  "file",
+  "hidden",
+  "image",
+  "radio",
+  "range",
+  "reset",
+  "submit"
+]);
+var isEditableElement = (el) => {
+  if (!el || typeof HTMLElement === "undefined") return false;
+  if (!(el instanceof HTMLElement)) {
+    const tag2 = el.tagName?.toUpperCase();
+    return tag2 === "INPUT" || tag2 === "TEXTAREA" || tag2 === "SELECT";
+  }
+  const tag = el.tagName.toUpperCase();
+  if (tag === "TEXTAREA" || tag === "SELECT") return true;
+  if (tag === "INPUT") {
+    const inputType = (el.type || "text").toLowerCase();
+    return !NON_TEXT_INPUT_TYPES.has(inputType);
+  }
+  if (el.isContentEditable || el.getAttribute("contenteditable") === "true") return true;
+  const role = el.getAttribute("role");
+  return role === "textbox" || role === "combobox" || role === "spinbutton";
+};
+var computeViewportKeyboardState = ({
+  innerHeight,
+  innerWidth,
+  visualHeight,
+  visualOffsetTop = 0,
+  baselineHeight,
+  editableFocused,
+  compactThresholdPx = 540
+}) => {
+  const safeInner = Math.max(0, innerHeight);
+  const safeVisual = typeof visualHeight === "number" && Number.isFinite(visualHeight) && visualHeight > 0 ? visualHeight : safeInner;
+  const viewportHeight = Math.round(Math.min(safeInner || safeVisual, safeVisual));
+  const offsetTop = Math.max(0, Math.round(visualOffsetTop));
+  const shrunkFromInner = safeInner > 0 && safeVisual < safeInner * 0.78 && safeInner - safeVisual > 120;
+  const effectiveBaseline = typeof baselineHeight === "number" && baselineHeight > 0 ? baselineHeight : safeInner;
+  const shrunkFromBaseline = editableFocused && effectiveBaseline - viewportHeight > 120 && viewportHeight <= compactThresholdPx;
+  const compactLandscapeFocus = editableFocused && innerWidth > innerHeight && viewportHeight > 0 && viewportHeight <= 480;
+  const keyboardOpen = shrunkFromInner || shrunkFromBaseline || compactLandscapeFocus;
+  const compactHeight = keyboardOpen || viewportHeight > 0 && viewportHeight <= compactThresholdPx;
+  return {
+    viewportHeight,
+    offsetTop,
+    keyboardOpen,
+    compactHeight
+  };
+};
+var scrollFocusedElementIntoView = (target) => {
+  if (!target || !target.isConnected) return;
+  if (typeof target.scrollIntoView !== "function") return;
+  try {
+    target.scrollIntoView({
+      block: "center",
+      inline: "nearest",
+      behavior: "smooth"
+    });
+  } catch {
+    target.scrollIntoView();
+  }
+};
+var initViewportKeyboardAdapter = (options = {}) => {
+  if (typeof window === "undefined" || typeof document === "undefined") {
+    return () => void 0;
+  }
+  const compactThresholdPx = options.compactThresholdPx ?? 540;
+  const scrollDelayMs = options.scrollDelayMs ?? 150;
+  const baselines = {
+    landscape: 0,
+    portrait: 0
+  };
+  let scrollTimer = null;
+  let focusOutTimer = null;
+  let wasKeyboardOpen = false;
+  const sync = (triggerScrollIfNewlyOpen = false) => {
+    const vv = window.visualViewport;
+    const innerWidth = window.innerWidth;
+    const innerHeight = window.innerHeight;
+    const orientation = innerWidth >= innerHeight ? "landscape" : "portrait";
+    const active = document.activeElement;
+    const editableFocused = isEditableElement(active);
+    if (!editableFocused) {
+      const candidate = Math.max(innerHeight, vv?.height ?? 0);
+      if (candidate > 0) {
+        baselines[orientation] = Math.max(baselines[orientation], candidate);
+      }
+    }
+    const state = computeViewportKeyboardState({
+      innerHeight,
+      innerWidth,
+      visualHeight: vv?.height,
+      visualOffsetTop: vv?.offsetTop,
+      baselineHeight: baselines[orientation] || innerHeight,
+      editableFocused,
+      compactThresholdPx
+    });
+    const root = document.documentElement;
+    if (state.viewportHeight > 0) {
+      root.style.setProperty("--app-vh", `${state.viewportHeight}px`);
+    }
+    root.style.setProperty("--app-vvk-offset-top", `${state.offsetTop}px`);
+    root.setAttribute("data-keyboard-open", state.keyboardOpen ? "true" : "false");
+    root.setAttribute("data-compact-height", state.compactHeight ? "true" : "false");
+    if (triggerScrollIfNewlyOpen && !wasKeyboardOpen && state.keyboardOpen && editableFocused) {
+      scrollFocusedElementIntoView(active);
+    }
+    wasKeyboardOpen = state.keyboardOpen;
+  };
+  const handleViewportChange = () => sync(true);
+  const handleFocusIn = (event) => {
+    if (focusOutTimer) {
+      clearTimeout(focusOutTimer);
+      focusOutTimer = null;
+    }
+    const target = event.target instanceof Element ? event.target : document.activeElement;
+    if (!isEditableElement(target)) {
+      sync(false);
+      return;
+    }
+    sync(false);
+    if (scrollTimer) clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      sync(false);
+      if (document.activeElement === target) {
+        const root = document.documentElement;
+        const isOpenOrCompact = root.getAttribute("data-keyboard-open") === "true" || root.getAttribute("data-compact-height") === "true";
+        if (isOpenOrCompact) {
+          scrollFocusedElementIntoView(target);
+        }
+      }
+    }, scrollDelayMs);
+  };
+  const handleFocusOut = () => {
+    if (focusOutTimer) clearTimeout(focusOutTimer);
+    focusOutTimer = setTimeout(() => sync(false), 120);
+  };
+  sync(false);
+  window.addEventListener("resize", handleViewportChange);
+  window.visualViewport?.addEventListener("resize", handleViewportChange);
+  window.visualViewport?.addEventListener("scroll", handleViewportChange);
+  document.addEventListener("focusin", handleFocusIn, true);
+  document.addEventListener("focusout", handleFocusOut, true);
+  return () => {
+    if (scrollTimer) clearTimeout(scrollTimer);
+    if (focusOutTimer) clearTimeout(focusOutTimer);
+    window.removeEventListener("resize", handleViewportChange);
+    window.visualViewport?.removeEventListener("resize", handleViewportChange);
+    window.visualViewport?.removeEventListener("scroll", handleViewportChange);
+    document.removeEventListener("focusin", handleFocusIn, true);
+    document.removeEventListener("focusout", handleFocusOut, true);
+  };
+};
 var HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 var readStoredBrandColor = () => {
   if (typeof window === "undefined") return null;
@@ -443,6 +707,7 @@ var ThemeModeProvider = ({ children, overrides }) => {
       window.removeEventListener("hotelos:brand-updated", syncBrand);
     };
   }, []);
+  useEffect(() => initViewportKeyboardAdapter(), []);
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.setAttribute("data-theme", mode);
@@ -491,6 +756,6 @@ var useThemeMode = () => {
   return ctx;
 };
 
-export { BORDERS, BRAND, FONT_FAMILY, GREY, MOTION, OUTLINES, RADII, SEMANTIC, SHADOWS, SPACING_UNIT, ThemeModeProvider, createHotelOsTheme, useThemeMode };
-//# sourceMappingURL=chunk-SUKP5I7X.js.map
-//# sourceMappingURL=chunk-SUKP5I7X.js.map
+export { BORDERS, BRAND, FONT_FAMILY, GREY, MOTION, OUTLINES, RADII, SEMANTIC, SHADOWS, SPACING_UNIT, ThemeModeProvider, computeViewportKeyboardState, createHotelOsTheme, initViewportKeyboardAdapter, isEditableElement, useThemeMode };
+//# sourceMappingURL=chunk-OCVEWSYX.js.map
+//# sourceMappingURL=chunk-OCVEWSYX.js.map

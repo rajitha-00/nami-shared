@@ -3,6 +3,7 @@ import { ThemeProvider, darken, getContrastRatio, lighten } from '@mui/material/
 import type { ThemeOptions } from '@mui/material/styles';
 import { STORAGE_KEYS } from '../constants/storage-keys';
 import { createHotelOsTheme, type ThemeMode } from './createHotelOsTheme';
+import { initViewportKeyboardAdapter } from './viewportKeyboard';
 
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
@@ -55,6 +56,8 @@ export const ThemeModeProvider = ({ children, overrides }: ThemeModeProviderProp
       window.removeEventListener('hotelos:brand-updated', syncBrand);
     };
   }, []);
+
+  useEffect(() => initViewportKeyboardAdapter(), []);
 
   useEffect(() => {
     if (typeof document !== 'undefined') {
