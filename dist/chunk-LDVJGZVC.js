@@ -2981,41 +2981,66 @@ var WizardDialog = ({
       TransitionComponent: AppleDialogTransition,
       PaperProps: {
         sx: {
-          maxWidth: { xs: "calc(100vw - 32px)", sm: 780, md: 960 },
+          maxWidth: { xs: "calc(100vw - 16px)", sm: 780, md: 980 },
           width: "100%",
-          borderRadius: "4px",
-          border: "0.5px solid rgba(0, 0, 0, 0.1)",
-          boxShadow: "0 12px 28px rgba(0, 0, 0, 0.12)",
+          margin: { xs: "8px", sm: "16px" },
+          maxHeight: "calc(var(--app-vh, 100dvh) - 16px)",
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: "12px",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "0 12px 28px rgba(0, 0, 0, 0.16)",
           ...paperSx
         }
       },
       children: [
-        /* @__PURE__ */ jsxs(DialogTitle, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", pb: 2, pt: 2.5, px: 3 }, children: [
-          /* @__PURE__ */ jsxs(Stack4, { direction: "row", alignItems: "center", spacing: 1.5, children: [
-            /* @__PURE__ */ jsx(Typography16, { variant: "h6", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: t(titleKey) }),
-            /* @__PURE__ */ jsx(
-              Chip,
-              {
-                label: `${activeStep + 1} / ${steps.length}`,
-                size: "small",
-                color: "primary",
-                variant: "outlined",
-                style: { fontWeight: 700, fontSize: "0.75rem", height: 22 }
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsx(IconButton8, { "aria-label": t("common:actions.close"), onClick: onCancel, size: "small", edge: "end", children: /* @__PURE__ */ jsx(CloseIcon4, { fontSize: "small" }) })
-        ] }),
+        /* @__PURE__ */ jsxs(
+          DialogTitle,
+          {
+            sx: {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              pb: 1.5,
+              pt: { xs: 1.5, sm: 2.25 },
+              px: { xs: 2, sm: 3 },
+              flexShrink: 0
+            },
+            children: [
+              /* @__PURE__ */ jsxs(Stack4, { direction: "row", alignItems: "center", spacing: 1.25, sx: { minWidth: 0 }, children: [
+                /* @__PURE__ */ jsx(Typography16, { variant: "h6", noWrap: true, sx: { fontWeight: 700, letterSpacing: "-0.01em", fontSize: { xs: "1rem", sm: "1.15rem" } }, children: t(titleKey) }),
+                /* @__PURE__ */ jsx(
+                  Chip,
+                  {
+                    label: `${activeStep + 1} / ${steps.length}`,
+                    size: "small",
+                    color: "primary",
+                    variant: "outlined",
+                    style: { fontWeight: 700, fontSize: "0.75rem", height: 22 }
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ jsx(IconButton8, { "aria-label": t("common:actions.close"), onClick: onCancel, size: "small", edge: "end", children: /* @__PURE__ */ jsx(CloseIcon4, { fontSize: "small" }) })
+            ]
+          }
+        ),
         /* @__PURE__ */ jsx(
           Stepper,
           {
             activeStep,
             sx: {
-              px: 3,
-              pb: 2.5,
+              px: { xs: 2, sm: 3 },
+              pb: { xs: 1.5, sm: 2 },
+              flexShrink: 0,
+              overflowX: "auto",
+              "& .MuiStep-root": {
+                flexShrink: 0
+              },
               "& .MuiStepLabel-label": {
-                fontSize: "0.8125rem",
+                fontSize: { xs: "0.72rem", sm: "0.8125rem" },
                 fontWeight: 500,
+                whiteSpace: "nowrap",
                 "&.Mui-active": {
                   fontWeight: 700,
                   color: "primary.main"
@@ -3039,11 +3064,11 @@ var WizardDialog = ({
             children: steps.map((step) => /* @__PURE__ */ jsx(Step, { children: /* @__PURE__ */ jsx(StepLabel, { children: t(step.labelKey) }) }, step.labelKey))
           }
         ),
-        /* @__PURE__ */ jsxs(DialogContent, { dividers: true, sx: { position: "relative", minHeight: 320, p: 3 }, children: [
+        /* @__PURE__ */ jsxs(DialogContent, { dividers: true, sx: { position: "relative", minHeight: 200, flex: "1 1 auto", overflowY: "auto", p: { xs: 2, sm: 3 } }, children: [
           children,
           /* @__PURE__ */ jsx(LoadingOverlay, { open: submitting })
         ] }),
-        /* @__PURE__ */ jsxs(DialogActions, { sx: { justifyContent: "space-between", px: 3, py: 2 }, children: [
+        /* @__PURE__ */ jsxs(DialogActions, { sx: { justifyContent: "space-between", px: { xs: 2, sm: 3 }, py: { xs: 1.25, sm: 1.75 }, flexShrink: 0, flexWrap: "wrap", gap: 1 }, children: [
           /* @__PURE__ */ jsx(Button4, { onClick: onCancel, color: "inherit", disabled: submitting, sx: { borderRadius: "3px" }, children: t("common:actions.cancel") }),
           /* @__PURE__ */ jsxs(Stack4, { direction: "row", spacing: 1.5, alignItems: "center", children: [
             /* @__PURE__ */ jsx(
@@ -7812,5 +7837,5 @@ function PropertyDigitalTwin({
 }
 
 export { APP_TILE_VARIANTS, Accordion, AccordionDetails, AccordionSummary, AdaptiveThemeProvider, Alert, AlertTitle, AnimatedBed, AnimatedBrush, AnimatedCalendar, AnimatedCreditCard, AnimatedDashboard, AnimatedDoorOpen, AnimatedFolderOpen, AnimatedInbox, AnimatedLayers, AnimatedRadio, AnimatedSearch, AnimatedSettings, AnimatedShieldCheck, AnimatedSparkles, AnimatedTrendingUp, AnimatedUsers, AppDialog, AppDrawer, AppFolderMiniPreview, AppFolderModal, AppLauncher, AppSideNav, AppTile, AppTopBar, AuthFormHeader, AuthFormShell, AuthLayout, Avatar, AvatarGroup, BACKDROP_TRANSITION, Badge, Box3 as Box, BrandLogo, Button2 as Button, CONTAINER_VARIANTS, Card, CardActions, CardContent, CardHeader, CardMedia, Checkbox, Chip, CircularProgress2 as CircularProgress, Container, ContextMenu, CursorGrid, DEFAULT_HOTELOS_APPS, DashboardLayout, DataTable, DateRangeButton, DescriptionList, Dialog2 as Dialog, DialogActions2 as DialogActions, DialogContent2 as DialogContent, DialogTitle2 as DialogTitle, Divider, Drawer, EmptyState, ErrorState, FOLDER_LAYOUT_SPRING, FormDialog, FormSelect, FormSwitch, FormTextField, Grid, IconButton2 as IconButton, IncomeExpenseReportView, IsometricBarOverview, KanbanBoard, LanguageSwitcher, LinearProgress, LoadingOverlay, MenuCard, NamiosLoader, NamiosMarkSvg, OtpInput, PRODUCTION_APP_URLS, PageHeader, PageSkeleton, Paper2 as Paper, PasswordField, PropertyDigitalTwin, Radio, RadioGroup, Rating, SearchField, SectionCard, Select, SelectField, Skeleton, Slider, SplitPaneLayout, Stack2 as Stack, StatCard, StatusChip, StatusFilterChips, Switch, TIMELINE_DIMENSIONS, Tab, Tabs, TextField, ThemeProvider, ThreeOverviewCanvas, TimelineMatrix, Tooltip, Typography3 as Typography, UserAvatar, VERCEL_APP_URLS, WizardDialog, adjustLightness, buildColorRole, clamp, cn, createMuiCompatiblePalette, createTheme, forwardRef, generateId, getAvatarBgColor, getContrastRatio, getContrastText, getRelativeLuminance, hexToRgb, injectThemeTokens, isInteractive, isPwa, isReachableUrl, mapRange, navigateApp, resolveAppUrl, rgbToHex, useMediaQuery, useTheme2 as useTheme, useWebGlSupport };
-//# sourceMappingURL=chunk-4SCBREFC.js.map
-//# sourceMappingURL=chunk-4SCBREFC.js.map
+//# sourceMappingURL=chunk-LDVJGZVC.js.map
+//# sourceMappingURL=chunk-LDVJGZVC.js.map

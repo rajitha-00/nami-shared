@@ -75,18 +75,33 @@ export const WizardDialog = ({
       TransitionComponent={AppleDialogTransition}
       PaperProps={{
         sx: {
-          maxWidth: { xs: 'calc(100vw - 32px)', sm: 780, md: 960 },
+          maxWidth: { xs: 'calc(100vw - 16px)', sm: 780, md: 980 },
           width: '100%',
-          borderRadius: '4px',
-          border: '0.5px solid rgba(0, 0, 0, 0.1)',
-          boxShadow: '0 12px 28px rgba(0, 0, 0, 0.12)',
+          margin: { xs: '8px', sm: '16px' },
+          maxHeight: 'calc(var(--app-vh, 100dvh) - 16px)',
+          display: 'flex',
+          flexDirection: 'column',
+          borderRadius: '12px',
+          border: '1px solid',
+          borderColor: 'divider',
+          boxShadow: '0 12px 28px rgba(0, 0, 0, 0.16)',
           ...paperSx,
         },
       }}
     >
-      <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pb: 2, pt: 2.5, px: 3 }}>
-        <Stack direction="row" alignItems="center" spacing={1.5}>
-          <Typography variant="h6" sx={{ fontWeight: 700, letterSpacing: '-0.01em' }}>
+      <DialogTitle
+        sx={{
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          pb: 1.5,
+          pt: { xs: 1.5, sm: 2.25 },
+          px: { xs: 2, sm: 3 },
+          flexShrink: 0,
+        }}
+      >
+        <Stack direction="row" alignItems="center" spacing={1.25} sx={{ minWidth: 0 }}>
+          <Typography variant="h6" noWrap sx={{ fontWeight: 700, letterSpacing: '-0.01em', fontSize: { xs: '1rem', sm: '1.15rem' } }}>
             {t(titleKey)}
           </Typography>
           <Chip
@@ -104,11 +119,17 @@ export const WizardDialog = ({
       <Stepper
         activeStep={activeStep}
         sx={{
-          px: 3,
-          pb: 2.5,
+          px: { xs: 2, sm: 3 },
+          pb: { xs: 1.5, sm: 2 },
+          flexShrink: 0,
+          overflowX: 'auto',
+          '& .MuiStep-root': {
+            flexShrink: 0,
+          },
           '& .MuiStepLabel-label': {
-            fontSize: '0.8125rem',
+            fontSize: { xs: '0.72rem', sm: '0.8125rem' },
             fontWeight: 500,
+            whiteSpace: 'nowrap',
             '&.Mui-active': {
               fontWeight: 700,
               color: 'primary.main',
@@ -136,11 +157,11 @@ export const WizardDialog = ({
           </Step>
         ))}
       </Stepper>
-      <DialogContent dividers sx={{ position: 'relative', minHeight: 320, p: 3 }}>
+      <DialogContent dividers sx={{ position: 'relative', minHeight: 200, flex: '1 1 auto', overflowY: 'auto', p: { xs: 2, sm: 3 } }}>
         {children}
         <LoadingOverlay open={submitting} />
       </DialogContent>
-      <DialogActions sx={{ justifyContent: 'space-between', px: 3, py: 2 }}>
+      <DialogActions sx={{ justifyContent: 'space-between', px: { xs: 2, sm: 3 }, py: { xs: 1.25, sm: 1.75 }, flexShrink: 0, flexWrap: 'wrap', gap: 1 }}>
         <Button onClick={onCancel} color="inherit" disabled={submitting} sx={{ borderRadius: '3px' }}>
           {t('common:actions.cancel')}
         </Button>

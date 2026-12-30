@@ -3523,41 +3523,66 @@ var WizardDialog = ({
       TransitionComponent: AppleDialogTransition,
       PaperProps: {
         sx: {
-          maxWidth: { xs: "calc(100vw - 32px)", sm: 780, md: 960 },
+          maxWidth: { xs: "calc(100vw - 16px)", sm: 780, md: 980 },
           width: "100%",
-          borderRadius: "4px",
-          border: "0.5px solid rgba(0, 0, 0, 0.1)",
-          boxShadow: "0 12px 28px rgba(0, 0, 0, 0.12)",
+          margin: { xs: "8px", sm: "16px" },
+          maxHeight: "calc(var(--app-vh, 100dvh) - 16px)",
+          display: "flex",
+          flexDirection: "column",
+          borderRadius: "12px",
+          border: "1px solid",
+          borderColor: "divider",
+          boxShadow: "0 12px 28px rgba(0, 0, 0, 0.16)",
           ...paperSx
         }
       },
       children: [
-        /* @__PURE__ */ jsxRuntime.jsxs(DialogTitle__default.default, { sx: { display: "flex", alignItems: "center", justifyContent: "space-between", pb: 2, pt: 2.5, px: 3 }, children: [
-          /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", alignItems: "center", spacing: 1.5, children: [
-            /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h6", sx: { fontWeight: 700, letterSpacing: "-0.01em" }, children: t(titleKey) }),
-            /* @__PURE__ */ jsxRuntime.jsx(
-              Chip,
-              {
-                label: `${activeStep + 1} / ${steps.length}`,
-                size: "small",
-                color: "primary",
-                variant: "outlined",
-                style: { fontWeight: 700, fontSize: "0.75rem", height: 22 }
-              }
-            )
-          ] }),
-          /* @__PURE__ */ jsxRuntime.jsx(IconButton9__default.default, { "aria-label": t("common:actions.close"), onClick: onCancel, size: "small", edge: "end", children: /* @__PURE__ */ jsxRuntime.jsx(CloseIcon5__default.default, { fontSize: "small" }) })
-        ] }),
+        /* @__PURE__ */ jsxRuntime.jsxs(
+          DialogTitle__default.default,
+          {
+            sx: {
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              pb: 1.5,
+              pt: { xs: 1.5, sm: 2.25 },
+              px: { xs: 2, sm: 3 },
+              flexShrink: 0
+            },
+            children: [
+              /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", alignItems: "center", spacing: 1.25, sx: { minWidth: 0 }, children: [
+                /* @__PURE__ */ jsxRuntime.jsx(Typography16__default.default, { variant: "h6", noWrap: true, sx: { fontWeight: 700, letterSpacing: "-0.01em", fontSize: { xs: "1rem", sm: "1.15rem" } }, children: t(titleKey) }),
+                /* @__PURE__ */ jsxRuntime.jsx(
+                  Chip,
+                  {
+                    label: `${activeStep + 1} / ${steps.length}`,
+                    size: "small",
+                    color: "primary",
+                    variant: "outlined",
+                    style: { fontWeight: 700, fontSize: "0.75rem", height: 22 }
+                  }
+                )
+              ] }),
+              /* @__PURE__ */ jsxRuntime.jsx(IconButton9__default.default, { "aria-label": t("common:actions.close"), onClick: onCancel, size: "small", edge: "end", children: /* @__PURE__ */ jsxRuntime.jsx(CloseIcon5__default.default, { fontSize: "small" }) })
+            ]
+          }
+        ),
         /* @__PURE__ */ jsxRuntime.jsx(
           Stepper__default.default,
           {
             activeStep,
             sx: {
-              px: 3,
-              pb: 2.5,
+              px: { xs: 2, sm: 3 },
+              pb: { xs: 1.5, sm: 2 },
+              flexShrink: 0,
+              overflowX: "auto",
+              "& .MuiStep-root": {
+                flexShrink: 0
+              },
               "& .MuiStepLabel-label": {
-                fontSize: "0.8125rem",
+                fontSize: { xs: "0.72rem", sm: "0.8125rem" },
                 fontWeight: 500,
+                whiteSpace: "nowrap",
                 "&.Mui-active": {
                   fontWeight: 700,
                   color: "primary.main"
@@ -3581,11 +3606,11 @@ var WizardDialog = ({
             children: steps.map((step) => /* @__PURE__ */ jsxRuntime.jsx(Step__default.default, { children: /* @__PURE__ */ jsxRuntime.jsx(StepLabel__default.default, { children: t(step.labelKey) }) }, step.labelKey))
           }
         ),
-        /* @__PURE__ */ jsxRuntime.jsxs(DialogContent__default.default, { dividers: true, sx: { position: "relative", minHeight: 320, p: 3 }, children: [
+        /* @__PURE__ */ jsxRuntime.jsxs(DialogContent__default.default, { dividers: true, sx: { position: "relative", minHeight: 200, flex: "1 1 auto", overflowY: "auto", p: { xs: 2, sm: 3 } }, children: [
           children,
           /* @__PURE__ */ jsxRuntime.jsx(LoadingOverlay, { open: submitting })
         ] }),
-        /* @__PURE__ */ jsxRuntime.jsxs(DialogActions__default.default, { sx: { justifyContent: "space-between", px: 3, py: 2 }, children: [
+        /* @__PURE__ */ jsxRuntime.jsxs(DialogActions__default.default, { sx: { justifyContent: "space-between", px: { xs: 2, sm: 3 }, py: { xs: 1.25, sm: 1.75 }, flexShrink: 0, flexWrap: "wrap", gap: 1 }, children: [
           /* @__PURE__ */ jsxRuntime.jsx(Button5__default.default, { onClick: onCancel, color: "inherit", disabled: submitting, sx: { borderRadius: "3px" }, children: t("common:actions.cancel") }),
           /* @__PURE__ */ jsxRuntime.jsxs(Stack4__default.default, { direction: "row", spacing: 1.5, alignItems: "center", children: [
             /* @__PURE__ */ jsxRuntime.jsx(
