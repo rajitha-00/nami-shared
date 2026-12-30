@@ -3,13 +3,40 @@ import { ThemeProvider, darken, getContrastRatio, lighten } from '@mui/material/
 import type { ThemeOptions } from '@mui/material/styles';
 import { STORAGE_KEYS } from '../constants/storage-keys';
 import { createHotelOsTheme, type ThemeMode } from './createHotelOsTheme';
+import { ThemeErrorBoundary } from './ThemeErrorBoundary';
 import { initViewportKeyboardAdapter } from './viewportKeyboard';
 
 const HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
 
-const readStoredBrandColor = (): string | null => {
+const safeReadStorage = (key: string): string | null => {
   if (typeof window === 'undefined') return null;
-  const val = window.localStorage.getItem('hotelos.brand_color');
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const safeWriteStorage = (key: string, value: string): void => {
+  if (typeof window === 'undefined') return;
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+    // Ignore storage quota or private-mode security errors.
+  }
+};
+
+const safePrefersDark = (): boolean => {
+  if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return false;
+  try {
+    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch {
+    return false;
+  }
+};
+
+const readStoredBrandColor = (): string | null => {
+  const val = safeReadStorage('hotelos.brand_color');
   return val && HEX_COLOR_PATTERN.test(val) ? val : null;
 };
 
@@ -22,10 +49,9 @@ export interface ThemeModeContextValue {
 const ThemeModeContext = createContext<ThemeModeContextValue | null>(null);
 
 const readInitialMode = (): ThemeMode => {
-  if (typeof window === 'undefined') return 'light';
-  const stored = window.localStorage.getItem(STORAGE_KEYS.THEME_MODE);
+  const stored = safeReadStorage(STORAGE_KEYS.THEME_MODE);
   if (stored === 'light' || stored === 'dark') return stored;
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return safePrefersDark() ? 'dark' : 'light';
 };
 
 export interface ThemeModeProviderProps {
@@ -71,32 +97,42 @@ export const ThemeModeProvider = ({ children, overrides }: ThemeModeProviderProp
   }, [mode]);
 
   const setMode = useCallback((next: ThemeMode) => {
-    setModeState(next);
-    window.localStorage.setItem(STORAGE_KEYS.THEME_MODE, next);
+    const validMode: ThemeMode = next === 'dark' ? 'dark' : 'light';
+    setModeState(validMode);
+    safeWriteStorage(STORAGE_KEYS.THEME_MODE, validMode);
   }, []);
 
   const toggleMode = useCallback(() => {
     setModeState((prev) => {
       const next = prev === 'light' ? 'dark' : 'light';
-      window.localStorage.setItem(STORAGE_KEYS.THEME_MODE, next);
+      safeWriteStorage(STORAGE_KEYS.THEME_MODE, next);
       return next;
     });
   }, []);
 
   const value = useMemo(() => ({ mode, toggleMode, setMode }), [mode, toggleMode, setMode]);
   const theme = useMemo(() => {
-    const baseOverrides = typeof overrides === 'function' ? overrides(mode) : overrides;
+    let baseOverrides: ThemeOptions | undefined;
+    try {
+      baseOverrides = typeof overrides === 'function' ? overrides(mode) : overrides;
+    } catch (err) {
+      console.error('Failed to derive theme overrides; falling back to base theme.', err);
+      baseOverrides = undefined;
+    }
+    const safeBrandColor =
+      brandColor && HEX_COLOR_PATTERN.test(brandColor) ? brandColor : undefined;
     const mergedOverrides: ThemeOptions | undefined =
-      brandColor && !baseOverrides?.palette?.primary
+      safeBrandColor && !baseOverrides?.palette?.primary
         ? {
             ...baseOverrides,
             palette: {
               ...baseOverrides?.palette,
               primary: {
-                main: brandColor,
-                dark: darken(brandColor, mode === 'light' ? 0.18 : 0.28),
-                light: lighten(brandColor, mode === 'light' ? 0.28 : 0.18),
-                contrastText: getContrastRatio(brandColor, '#FFFFFF') >= 4.5 ? '#FFFFFF' : '#0B0D12',
+                main: safeBrandColor,
+                dark: darken(safeBrandColor, mode === 'light' ? 0.18 : 0.28),
+                light: lighten(safeBrandColor, mode === 'light' ? 0.28 : 0.18),
+                contrastText:
+                  getContrastRatio(safeBrandColor, '#FFFFFF') >= 4.5 ? '#FFFFFF' : '#0B0D12',
               },
             },
           }
@@ -105,9 +141,13 @@ export const ThemeModeProvider = ({ children, overrides }: ThemeModeProviderProp
   }, [mode, overrides, brandColor]);
 
   return (
-    <ThemeModeContext.Provider value={value}>
-      <ThemeProvider theme={theme}>{children}</ThemeProvider>
-    </ThemeModeContext.Provider>
+    <ThemeErrorBoundary>
+      <ThemeModeContext.Provider value={value}>
+        <ThemeProvider theme={theme}>
+          <ThemeErrorBoundary>{children}</ThemeErrorBoundary>
+        </ThemeProvider>
+      </ThemeModeContext.Provider>
+    </ThemeErrorBoundary>
   );
 };
 

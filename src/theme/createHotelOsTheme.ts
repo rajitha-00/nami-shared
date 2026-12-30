@@ -34,12 +34,40 @@ const buildPalette = (mode: ThemeMode): ThemeOptions['palette'] => ({
       : { default: '#0F172A', paper: GREY[800] },
   text:
     mode === 'light'
-      ? { primary: GREY[900], secondary: GREY[500] }
-      : { primary: '#F8FAFC', secondary: '#94A3B8' },
+      ? { primary: GREY[900], secondary: GREY[600], disabled: 'rgba(15, 23, 42, 0.42)' }
+      : { primary: '#F8FAFC', secondary: '#94A3B8', disabled: 'rgba(248, 250, 252, 0.46)' },
   divider: mode === 'light' ? 'rgba(229, 229, 234, 0.8)' : 'rgba(51, 65, 85, 0.8)',
+  action:
+    mode === 'light'
+      ? {
+          hover: 'rgba(15, 23, 42, 0.04)',
+          selected: 'rgba(15, 23, 42, 0.08)',
+          disabled: 'rgba(15, 23, 42, 0.36)',
+          disabledBackground: 'rgba(15, 23, 42, 0.08)',
+        }
+      : {
+          hover: 'rgba(255, 255, 255, 0.06)',
+          selected: 'rgba(255, 255, 255, 0.12)',
+          disabled: 'rgba(248, 250, 252, 0.42)',
+          disabledBackground: 'rgba(255, 255, 255, 0.08)',
+        },
 });
 
 const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
+  MuiCssBaseline: {
+    styleOverrides: {
+      ':root, html, body': {
+        colorScheme: mode,
+      },
+      '@media print': {
+        ':root, html, body': {
+          colorScheme: 'light',
+          backgroundColor: '#FFFFFF !important',
+          color: '#0F172A !important',
+        },
+      },
+    },
+  },
   MuiButton: {
     defaultProps: { disableElevation: true },
     styleOverrides: {
@@ -115,12 +143,49 @@ const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
           '&:hover fieldset': {
             borderColor: mode === 'light' ? 'rgba(0, 0, 0, 0.20)' : 'rgba(255, 255, 255, 0.24)',
           },
+          '&.Mui-disabled': {
+            backgroundColor: mode === 'light' ? 'rgba(15, 23, 42, 0.03)' : 'rgba(255, 255, 255, 0.03)',
+            '& .MuiOutlinedInput-input': {
+              WebkitTextFillColor: theme.palette.text.disabled,
+            },
+          },
           '&.Mui-focused': {
             boxShadow: mode === 'light' ? '0 0 0 2px rgba(15, 23, 42, 0.08)' : '0 0 0 2px rgba(255, 255, 255, 0.12)',
             '& fieldset': {
               borderColor: theme.palette.primary.main,
               borderWidth: '1px',
             },
+          },
+        },
+      }),
+    },
+  },
+  MuiInputLabel: {
+    styleOverrides: {
+      root: ({ theme }: { theme: Theme }) => ({
+        color: theme.palette.text.secondary,
+        '&.Mui-disabled': {
+          color: theme.palette.text.disabled,
+        },
+      }),
+    },
+  },
+  MuiAutocomplete: {
+    styleOverrides: {
+      paper: ({ theme }: { theme: Theme }) => ({
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.text.primary,
+        border: `0.5px solid ${theme.palette.divider}`,
+        backgroundImage: 'none',
+      }),
+      listbox: ({ theme }: { theme: Theme }) => ({
+        '& .MuiAutocomplete-option': {
+          color: theme.palette.text.primary,
+          '&[aria-selected="true"]': {
+            backgroundColor: theme.palette.action.selected,
+          },
+          '&.Mui-focused': {
+            backgroundColor: theme.palette.action.hover,
           },
         },
       }),
@@ -315,14 +380,18 @@ const buildComponents = (mode: ThemeMode): ThemeOptions['components'] => ({
   },
   MuiPopover: {
     styleOverrides: {
-      paper: {
+      paper: ({ theme }: { theme: Theme }) => ({
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.text.primary,
+        backgroundImage: 'none',
+        border: `0.5px solid ${theme.palette.divider}`,
         'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
           maxHeight: 'calc(var(--app-vh, 100dvh) - 16px)',
         },
         '@media (max-height: 540px)': {
           maxHeight: 'calc(var(--app-vh, 100dvh) - 16px)',
         },
-      },
+      }),
     },
   },
   MuiDrawer: {
@@ -416,22 +485,55 @@ const typography: ThemeOptions['typography'] = {
  * Builds the NamiOS MUI theme for the given mode, deep-merging optional
  * per-app overrides. This is the single theming source for ALL NamiOS apps.
  */
+const isPlainObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null && !Array.isArray(value);
+
+const mergeDeep = <T extends Record<string, unknown>>(target: T, source: Record<string, unknown>): T => {
+  const result: Record<string, unknown> = { ...target };
+  for (const [key, srcVal] of Object.entries(source)) {
+    const tgtVal = result[key];
+    if (isPlainObject(tgtVal) && isPlainObject(srcVal)) {
+      result[key] = mergeDeep(tgtVal, srcVal);
+    } else if (srcVal !== undefined) {
+      result[key] = srcVal;
+    }
+  }
+  return result as T;
+};
+
 export function createHotelOsTheme(mode: ThemeMode, overrides?: ThemeOptions): Theme {
-  return createTheme(
-    {
-      palette: buildPalette(mode),
-      typography,
-      shape: { borderRadius: RADII.md },
-      spacing: SPACING_UNIT,
-      components: buildComponents(mode),
-      custom: {
-        sidebarWidth: 260,
-        topBarHeight: 64,
-        cardShadow: SHADOWS.card,
-        raisedShadow: SHADOWS.raised,
-        overlayShadow: SHADOWS.overlay,
-      },
+  const safeMode: ThemeMode = mode === 'dark' ? 'dark' : 'light';
+  const baseOptions: ThemeOptions & {
+    cssVariables?: { colorSchemeSelector: string; cssVarPrefix: string };
+  } = {
+    cssVariables: {
+      colorSchemeSelector: 'data-theme',
+      cssVarPrefix: 'mui',
     },
-    overrides ?? {},
-  );
+    palette: buildPalette(safeMode),
+    typography,
+    shape: { borderRadius: RADII.md },
+    spacing: SPACING_UNIT,
+    components: buildComponents(safeMode),
+    custom: {
+      sidebarWidth: 260,
+      topBarHeight: 64,
+      cardShadow: SHADOWS.card,
+      raisedShadow: SHADOWS.raised,
+      overlayShadow: SHADOWS.overlay,
+    },
+  };
+
+  try {
+    const mergedOptions = overrides
+      ? (mergeDeep(
+          baseOptions as unknown as Record<string, unknown>,
+          overrides as unknown as Record<string, unknown>,
+        ) as ThemeOptions)
+      : baseOptions;
+    return createTheme(mergedOptions);
+  } catch (err) {
+    console.error('Failed to merge per-app theme overrides; using safe base theme.', err);
+    return createTheme(baseOptions);
+  }
 }

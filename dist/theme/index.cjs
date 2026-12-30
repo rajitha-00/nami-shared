@@ -212,10 +212,35 @@ var buildPalette = (mode) => ({
     contrastText: "#FFFFFF"
   },
   background: mode === "light" ? { default: GREY[50], paper: "#FFFFFF" } : { default: "#0F172A", paper: GREY[800] },
-  text: mode === "light" ? { primary: GREY[900], secondary: GREY[500] } : { primary: "#F8FAFC", secondary: "#94A3B8" },
-  divider: mode === "light" ? "rgba(229, 229, 234, 0.8)" : "rgba(51, 65, 85, 0.8)"
+  text: mode === "light" ? { primary: GREY[900], secondary: GREY[600], disabled: "rgba(15, 23, 42, 0.42)" } : { primary: "#F8FAFC", secondary: "#94A3B8", disabled: "rgba(248, 250, 252, 0.46)" },
+  divider: mode === "light" ? "rgba(229, 229, 234, 0.8)" : "rgba(51, 65, 85, 0.8)",
+  action: mode === "light" ? {
+    hover: "rgba(15, 23, 42, 0.04)",
+    selected: "rgba(15, 23, 42, 0.08)",
+    disabled: "rgba(15, 23, 42, 0.36)",
+    disabledBackground: "rgba(15, 23, 42, 0.08)"
+  } : {
+    hover: "rgba(255, 255, 255, 0.06)",
+    selected: "rgba(255, 255, 255, 0.12)",
+    disabled: "rgba(248, 250, 252, 0.42)",
+    disabledBackground: "rgba(255, 255, 255, 0.08)"
+  }
 });
 var buildComponents = (mode) => ({
+  MuiCssBaseline: {
+    styleOverrides: {
+      ":root, html, body": {
+        colorScheme: mode
+      },
+      "@media print": {
+        ":root, html, body": {
+          colorScheme: "light",
+          backgroundColor: "#FFFFFF !important",
+          color: "#0F172A !important"
+        }
+      }
+    }
+  },
   MuiButton: {
     defaultProps: { disableElevation: true },
     styleOverrides: {
@@ -291,12 +316,49 @@ var buildComponents = (mode) => ({
           "&:hover fieldset": {
             borderColor: mode === "light" ? "rgba(0, 0, 0, 0.20)" : "rgba(255, 255, 255, 0.24)"
           },
+          "&.Mui-disabled": {
+            backgroundColor: mode === "light" ? "rgba(15, 23, 42, 0.03)" : "rgba(255, 255, 255, 0.03)",
+            "& .MuiOutlinedInput-input": {
+              WebkitTextFillColor: theme.palette.text.disabled
+            }
+          },
           "&.Mui-focused": {
             boxShadow: mode === "light" ? "0 0 0 2px rgba(15, 23, 42, 0.08)" : "0 0 0 2px rgba(255, 255, 255, 0.12)",
             "& fieldset": {
               borderColor: theme.palette.primary.main,
               borderWidth: "1px"
             }
+          }
+        }
+      })
+    }
+  },
+  MuiInputLabel: {
+    styleOverrides: {
+      root: ({ theme }) => ({
+        color: theme.palette.text.secondary,
+        "&.Mui-disabled": {
+          color: theme.palette.text.disabled
+        }
+      })
+    }
+  },
+  MuiAutocomplete: {
+    styleOverrides: {
+      paper: ({ theme }) => ({
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.text.primary,
+        border: `0.5px solid ${theme.palette.divider}`,
+        backgroundImage: "none"
+      }),
+      listbox: ({ theme }) => ({
+        "& .MuiAutocomplete-option": {
+          color: theme.palette.text.primary,
+          '&[aria-selected="true"]': {
+            backgroundColor: theme.palette.action.selected
+          },
+          "&.Mui-focused": {
+            backgroundColor: theme.palette.action.hover
           }
         }
       })
@@ -491,14 +553,18 @@ var buildComponents = (mode) => ({
   },
   MuiPopover: {
     styleOverrides: {
-      paper: {
+      paper: ({ theme }) => ({
+        backgroundColor: theme.palette.background.paper,
+        color: theme.palette.text.primary,
+        backgroundImage: "none",
+        border: `0.5px solid ${theme.palette.divider}`,
         'html[data-keyboard-open="true"] &, html[data-compact-height="true"] &': {
           maxHeight: "calc(var(--app-vh, 100dvh) - 16px)"
         },
         "@media (max-height: 540px)": {
           maxHeight: "calc(var(--app-vh, 100dvh) - 16px)"
         }
-      }
+      })
     }
   },
   MuiDrawer: {
@@ -586,29 +652,181 @@ var typography = {
   caption: { fontSize: 12, fontWeight: 500 },
   overline: { fontSize: 12, fontWeight: 700, letterSpacing: "0.08em" }
 };
+var isPlainObject = (value) => typeof value === "object" && value !== null && !Array.isArray(value);
+var mergeDeep = (target, source) => {
+  const result = { ...target };
+  for (const [key, srcVal] of Object.entries(source)) {
+    const tgtVal = result[key];
+    if (isPlainObject(tgtVal) && isPlainObject(srcVal)) {
+      result[key] = mergeDeep(tgtVal, srcVal);
+    } else if (srcVal !== void 0) {
+      result[key] = srcVal;
+    }
+  }
+  return result;
+};
 function createHotelOsTheme(mode, overrides) {
-  return styles.createTheme(
-    {
-      palette: buildPalette(mode),
-      typography,
-      shape: { borderRadius: RADII.md },
-      spacing: SPACING_UNIT,
-      components: buildComponents(mode),
-      custom: {
-        sidebarWidth: 260,
-        topBarHeight: 64,
-        cardShadow: SHADOWS.card,
-        raisedShadow: SHADOWS.raised,
-        overlayShadow: SHADOWS.overlay
-      }
+  const safeMode = mode === "dark" ? "dark" : "light";
+  const baseOptions = {
+    cssVariables: {
+      colorSchemeSelector: "data-theme",
+      cssVarPrefix: "mui"
     },
-    overrides ?? {}
-  );
+    palette: buildPalette(safeMode),
+    typography,
+    shape: { borderRadius: RADII.md },
+    spacing: SPACING_UNIT,
+    components: buildComponents(safeMode),
+    custom: {
+      sidebarWidth: 260,
+      topBarHeight: 64,
+      cardShadow: SHADOWS.card,
+      raisedShadow: SHADOWS.raised,
+      overlayShadow: SHADOWS.overlay
+    }
+  };
+  try {
+    const mergedOptions = overrides ? mergeDeep(
+      baseOptions,
+      overrides
+    ) : baseOptions;
+    return styles.createTheme(mergedOptions);
+  } catch (err) {
+    console.error("Failed to merge per-app theme overrides; using safe base theme.", err);
+    return styles.createTheme(baseOptions);
+  }
 }
 
 // src/constants/storage-keys.ts
 var STORAGE_KEYS = {
-  THEME_MODE: "hotelos.themeMode"};
+  AUTH_TOKEN: "hotelos.authToken",
+  LOCALE: "hotelos.locale",
+  THEME_MODE: "hotelos.themeMode",
+  SIDEBAR_STATE: "hotelos.sidebarState",
+  LIST_VIEW_MODE: "hotelos.listViewMode"
+};
+var ThemeErrorBoundary = class extends react.Component {
+  constructor() {
+    super(...arguments);
+    this.state = {
+      hasError: false,
+      errorMessage: ""
+    };
+    this.handleRetry = () => {
+      this.setState({ hasError: false, errorMessage: "" });
+    };
+    this.handleResetThemeAndReload = () => {
+      try {
+        window.localStorage.removeItem(STORAGE_KEYS.THEME_MODE);
+        window.localStorage.removeItem("hotelos.brand_color");
+        document.documentElement.setAttribute("data-theme", "light");
+        document.documentElement.classList.remove("mui-dark");
+      } catch {
+      }
+      this.props.onReset?.();
+      try {
+        window.location.reload();
+      } catch {
+        this.setState({ hasError: false, errorMessage: "" });
+      }
+    };
+  }
+  static getDerivedStateFromError(error) {
+    return {
+      hasError: true,
+      errorMessage: error?.message || "Unexpected rendering error"
+    };
+  }
+  componentDidCatch(error, info) {
+    console.error("Theme / UI boundary caught render error:", error, info);
+  }
+  render() {
+    if (!this.state.hasError) {
+      return this.props.children;
+    }
+    const isDark = typeof document !== "undefined" && (document.documentElement.getAttribute("data-theme") === "dark" || document.documentElement.classList.contains("mui-dark"));
+    return /* @__PURE__ */ jsxRuntime.jsx(
+      "div",
+      {
+        role: "alert",
+        style: {
+          minHeight: "100vh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          padding: 24,
+          backgroundColor: isDark ? "#0F172A" : "#F8FAFC",
+          color: isDark ? "#F8FAFC" : "#0F172A",
+          fontFamily: "Quicksand, Inter, system-ui, sans-serif"
+        },
+        children: /* @__PURE__ */ jsxRuntime.jsxs(
+          "div",
+          {
+            style: {
+              maxWidth: 440,
+              width: "100%",
+              padding: 24,
+              borderRadius: 12,
+              border: isDark ? "1px solid rgba(255,255,255,0.12)" : "1px solid rgba(15,23,42,0.12)",
+              backgroundColor: isDark ? "#111827" : "#FFFFFF",
+              textAlign: "center"
+            },
+            children: [
+              /* @__PURE__ */ jsxRuntime.jsx("h2", { style: { margin: "0 0 8px", fontSize: "1.15rem", fontWeight: 700 }, children: this.props.fallbackTitle || "Something went wrong while rendering the interface" }),
+              /* @__PURE__ */ jsxRuntime.jsx(
+                "p",
+                {
+                  style: {
+                    margin: "0 0 18px",
+                    fontSize: "0.875rem",
+                    color: isDark ? "#94A3B8" : "#475569"
+                  },
+                  children: this.state.errorMessage || "Please retry or reset display preferences."
+                }
+              ),
+              /* @__PURE__ */ jsxRuntime.jsxs("div", { style: { display: "flex", gap: 10, justifyContent: "center", flexWrap: "wrap" }, children: [
+                /* @__PURE__ */ jsxRuntime.jsx(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: this.handleRetry,
+                    style: {
+                      padding: "8px 16px",
+                      borderRadius: 6,
+                      border: isDark ? "1px solid rgba(255,255,255,0.2)" : "1px solid rgba(15,23,42,0.2)",
+                      backgroundColor: "transparent",
+                      color: isDark ? "#F8FAFC" : "#0F172A",
+                      fontWeight: 600,
+                      cursor: "pointer"
+                    },
+                    children: "Try Again"
+                  }
+                ),
+                /* @__PURE__ */ jsxRuntime.jsx(
+                  "button",
+                  {
+                    type: "button",
+                    onClick: this.handleResetThemeAndReload,
+                    style: {
+                      padding: "8px 16px",
+                      borderRadius: 6,
+                      border: "none",
+                      backgroundColor: "#007AFF",
+                      color: "#FFFFFF",
+                      fontWeight: 600,
+                      cursor: "pointer"
+                    },
+                    children: "Reset Theme & Reload"
+                  }
+                )
+              ] })
+            ]
+          }
+        )
+      }
+    );
+  }
+};
 
 // src/theme/viewportKeyboard.ts
 var NON_TEXT_INPUT_TYPES = /* @__PURE__ */ new Set([
@@ -770,17 +988,38 @@ var initViewportKeyboardAdapter = (options = {}) => {
   };
 };
 var HEX_COLOR_PATTERN = /^#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})$/;
-var readStoredBrandColor = () => {
+var safeReadStorage = (key) => {
   if (typeof window === "undefined") return null;
-  const val = window.localStorage.getItem("hotelos.brand_color");
+  try {
+    return window.localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+var safeWriteStorage = (key, value) => {
+  if (typeof window === "undefined") return;
+  try {
+    window.localStorage.setItem(key, value);
+  } catch {
+  }
+};
+var safePrefersDark = () => {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  try {
+    return window.matchMedia("(prefers-color-scheme: dark)").matches;
+  } catch {
+    return false;
+  }
+};
+var readStoredBrandColor = () => {
+  const val = safeReadStorage("hotelos.brand_color");
   return val && HEX_COLOR_PATTERN.test(val) ? val : null;
 };
 var ThemeModeContext = react.createContext(null);
 var readInitialMode = () => {
-  if (typeof window === "undefined") return "light";
-  const stored = window.localStorage.getItem(STORAGE_KEYS.THEME_MODE);
+  const stored = safeReadStorage(STORAGE_KEYS.THEME_MODE);
   if (stored === "light" || stored === "dark") return stored;
-  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  return safePrefersDark() ? "dark" : "light";
 };
 var ThemeModeProvider = ({ children, overrides }) => {
   const [mode, setModeState] = react.useState(readInitialMode);
@@ -806,34 +1045,42 @@ var ThemeModeProvider = ({ children, overrides }) => {
     }
   }, [mode]);
   const setMode = react.useCallback((next) => {
-    setModeState(next);
-    window.localStorage.setItem(STORAGE_KEYS.THEME_MODE, next);
+    const validMode = next === "dark" ? "dark" : "light";
+    setModeState(validMode);
+    safeWriteStorage(STORAGE_KEYS.THEME_MODE, validMode);
   }, []);
   const toggleMode = react.useCallback(() => {
     setModeState((prev) => {
       const next = prev === "light" ? "dark" : "light";
-      window.localStorage.setItem(STORAGE_KEYS.THEME_MODE, next);
+      safeWriteStorage(STORAGE_KEYS.THEME_MODE, next);
       return next;
     });
   }, []);
   const value = react.useMemo(() => ({ mode, toggleMode, setMode }), [mode, toggleMode, setMode]);
   const theme = react.useMemo(() => {
-    const baseOverrides = typeof overrides === "function" ? overrides(mode) : overrides;
-    const mergedOverrides = brandColor && !baseOverrides?.palette?.primary ? {
+    let baseOverrides;
+    try {
+      baseOverrides = typeof overrides === "function" ? overrides(mode) : overrides;
+    } catch (err) {
+      console.error("Failed to derive theme overrides; falling back to base theme.", err);
+      baseOverrides = void 0;
+    }
+    const safeBrandColor = brandColor && HEX_COLOR_PATTERN.test(brandColor) ? brandColor : void 0;
+    const mergedOverrides = safeBrandColor && !baseOverrides?.palette?.primary ? {
       ...baseOverrides,
       palette: {
         ...baseOverrides?.palette,
         primary: {
-          main: brandColor,
-          dark: styles.darken(brandColor, mode === "light" ? 0.18 : 0.28),
-          light: styles.lighten(brandColor, mode === "light" ? 0.28 : 0.18),
-          contrastText: styles.getContrastRatio(brandColor, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#0B0D12"
+          main: safeBrandColor,
+          dark: styles.darken(safeBrandColor, mode === "light" ? 0.18 : 0.28),
+          light: styles.lighten(safeBrandColor, mode === "light" ? 0.28 : 0.18),
+          contrastText: styles.getContrastRatio(safeBrandColor, "#FFFFFF") >= 4.5 ? "#FFFFFF" : "#0B0D12"
         }
       }
     } : baseOverrides;
     return createHotelOsTheme(mode, mergedOverrides);
   }, [mode, overrides, brandColor]);
-  return /* @__PURE__ */ jsxRuntime.jsx(ThemeModeContext.Provider, { value, children: /* @__PURE__ */ jsxRuntime.jsx(styles.ThemeProvider, { theme, children }) });
+  return /* @__PURE__ */ jsxRuntime.jsx(ThemeErrorBoundary, { children: /* @__PURE__ */ jsxRuntime.jsx(ThemeModeContext.Provider, { value, children: /* @__PURE__ */ jsxRuntime.jsx(styles.ThemeProvider, { theme, children: /* @__PURE__ */ jsxRuntime.jsx(ThemeErrorBoundary, { children }) }) }) });
 };
 var useThemeMode = () => {
   const ctx = react.useContext(ThemeModeContext);
@@ -853,6 +1100,7 @@ exports.RADII = RADII;
 exports.SEMANTIC = SEMANTIC;
 exports.SHADOWS = SHADOWS;
 exports.SPACING_UNIT = SPACING_UNIT;
+exports.ThemeErrorBoundary = ThemeErrorBoundary;
 exports.ThemeModeProvider = ThemeModeProvider;
 exports.computeViewportKeyboardState = computeViewportKeyboardState;
 exports.createHotelOsTheme = createHotelOsTheme;
